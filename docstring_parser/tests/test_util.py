@@ -1,5 +1,6 @@
 """Test for utility functions."""
 
+from docstring_parser import parse
 from docstring_parser.common import DocstringReturns
 from docstring_parser.util import combine_docstrings
 
@@ -62,3 +63,25 @@ def test_combine_docstrings() -> None:
         ":param arg_c: fun2\n"
         ":param arg_e: fun2"
     )
+
+
+def test_combine_docstrings_param_precedence() -> None:
+    """Test that the wrapper's params win, then the rightmost source's."""
+
+    def first(value, fallback):
+        """:param value: first value
+        :param fallback: first fallback
+        """
+
+    def second(value, fallback):
+        """:param value: second value
+        :param fallback: second fallback
+        """
+
+    @combine_docstrings(first, second)
+    def wrapped(value, fallback):
+        """:param value: wrapped value"""
+
+    params = parse(wrapped.__doc__ or "").params_by_name
+    assert params["value"].description == "wrapped value"
+    assert params["fallback"].description == "second fallback"

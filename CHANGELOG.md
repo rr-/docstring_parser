@@ -18,6 +18,7 @@
 - General: Auto-detect docstrings with no fields or sections about 47% faster
 - General: Raise `ValueError`, not `KeyError`, from `compose()` when no style is known
 - General: Stop `combine_docstrings` from taking a same-named attribute as a param
+- General: Prefer the wrapper's params in `combine_docstrings`, then the rightmost source's
 - General: Give every meta a `kind` that tells what it documents
 - General: Compose items by `kind`, so hand-made metas may need `kind=`
 - General: Add `docstring_parser.sections`, whose `SectionSpec` declares sections for any style
