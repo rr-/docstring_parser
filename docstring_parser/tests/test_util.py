@@ -97,3 +97,25 @@ def test_combine_docstrings_exclude(excluded: tuple, iterator: bool) -> None:
         doc = parse(decorator(wrapped).__doc__ or "")
         assert bool(doc.params) == (DocstringParam not in excluded)
         assert bool(doc.many_returns) == (DocstringReturns not in excluded)
+
+
+def test_combine_docstrings_param_precedence() -> None:
+    """Test that the wrapper's params win, then the rightmost source's."""
+
+    def first(value, fallback):
+        """:param value: first value
+        :param fallback: first fallback
+        """
+
+    def second(value, fallback):
+        """:param value: second value
+        :param fallback: second fallback
+        """
+
+    @combine_docstrings(first, second)
+    def wrapped(value, fallback):
+        """:param value: wrapped value"""
+
+    params = parse(wrapped.__doc__ or "").params_by_name
+    assert params["value"].description == "wrapped value"
+    assert params["fallback"].description == "second fallback"
