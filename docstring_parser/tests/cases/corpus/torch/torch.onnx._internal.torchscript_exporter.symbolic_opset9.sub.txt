@@ -1,0 +1,75 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+
+    Consumes sub function and returns the corresponding ONNX operator.
+
+    This function is not meant to be called directly by the user.
+
+    Args:
+        g (GraphContext): The graph context.
+        self (Tensor): The first operand.
+        other (Tensor): The second operand.
+        alpha (Optional[Tensor]): A scaling factor to apply to the second operand.
+            If `alpha` is not provided, it defaults to 1.
+
+    Returns:
+        ONNX operator
+    
+=== parse google
+short_description: 'Consumes sub function and returns the corresponding ONNX operator.'
+long_description: 'This function is not meant to be called directly by the user.'
+blank_after_short_description: True
+blank_after_long_description: True
+style: google
+- DocstringParam
+  description: 'The graph context.'
+  kind: param
+  key: 'param'
+  arg_name: 'g'
+  type_name: 'GraphContext'
+  is_optional: False
+- DocstringParam
+  description: 'The first operand.'
+  kind: param
+  key: 'param'
+  arg_name: 'self'
+  type_name: 'Tensor'
+  is_optional: False
+- DocstringParam
+  description: 'The second operand.'
+  kind: param
+  key: 'param'
+  arg_name: 'other'
+  type_name: 'Tensor'
+  is_optional: False
+- DocstringParam
+  description: |
+    A scaling factor to apply to the second operand.
+    If `alpha` is not provided, it defaults to 1.
+  kind: param
+  key: 'param'
+  arg_name: 'alpha'
+  type_name: 'Optional[Tensor]'
+  is_optional: True
+  default: '1'
+- DocstringReturns
+  description: 'ONNX operator'
+  kind: returns
+  key: 'returns'
+  is_generator: False
+=== detect
+google
+=== compose google
+Consumes sub function and returns the corresponding ONNX operator.
+
+This function is not meant to be called directly by the user.
+
+Args:
+    g (GraphContext): The graph context.
+    self (Tensor): The first operand.
+    other (Tensor): The second operand.
+    alpha (Optional[Tensor]): A scaling factor to apply to the second operand.
+        If `alpha` is not provided, it defaults to 1.
+
+Returns:
+    ONNX operator

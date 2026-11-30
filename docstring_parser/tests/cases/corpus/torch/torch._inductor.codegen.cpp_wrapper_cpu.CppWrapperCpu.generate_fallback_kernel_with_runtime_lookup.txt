@@ -1,0 +1,16 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+Generate a call to a kernel not contained in the C-shim.  This results in
+        different code paths for AOT Inductor vs cpp_wrapper Inductor mode.
+=== parse google
+short_description: |
+  Generate a call to a kernel not contained in the C-shim.  This results in
+  different code paths for AOT Inductor vs cpp_wrapper Inductor mode.
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+Generate a call to a kernel not contained in the C-shim.  This results in
+different code paths for AOT Inductor vs cpp_wrapper Inductor mode.

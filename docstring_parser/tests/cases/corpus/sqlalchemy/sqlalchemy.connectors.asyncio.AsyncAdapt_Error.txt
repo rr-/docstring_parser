@@ -1,0 +1,23 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Provide for the base of DBAPI ``Error`` base class for dialects
+    that need to emulate the DBAPI exception hierarchy.
+
+    .. versionadded:: 2.1
+
+    
+=== parse rest
+short_description: |
+  Provide for the base of DBAPI ``Error`` base class for dialects
+  that need to emulate the DBAPI exception hierarchy.
+long_description: '.. versionadded:: 2.1'
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Provide for the base of DBAPI ``Error`` base class for dialects
+that need to emulate the DBAPI exception hierarchy.
+
+.. versionadded:: 2.1

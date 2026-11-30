@@ -1,0 +1,18 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Produce a __repr__() based on direct association of the __init__()
+    specification vs. same-named attributes present.
+
+    
+=== parse rest
+short_description: |
+  Produce a __repr__() based on direct association of the __init__()
+  specification vs. same-named attributes present.
+blank_after_short_description: False
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Produce a __repr__() based on direct association of the __init__()
+specification vs. same-named attributes present.

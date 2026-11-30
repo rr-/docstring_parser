@@ -1,0 +1,21 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+        Creates a new method which acts as a functools.partial, passing
+        along the instance's low-level `client` to the new resource
+        class' constructor.
+        
+=== parse rest
+short_description: |
+  Creates a new method which acts as a functools.partial, passing
+  along the instance's low-level `client` to the new resource
+  class' constructor.
+blank_after_short_description: False
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Creates a new method which acts as a functools.partial, passing
+along the instance's low-level `client` to the new resource
+class' constructor.

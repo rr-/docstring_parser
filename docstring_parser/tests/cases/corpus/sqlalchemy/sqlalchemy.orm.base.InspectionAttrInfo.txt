@@ -1,0 +1,26 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Adds the ``.info`` attribute to :class:`.InspectionAttr`.
+
+    The rationale for :class:`.InspectionAttr` vs. :class:`.InspectionAttrInfo`
+    is that the former is compatible as a mixin for classes that specify
+    ``__slots__``; this is essentially an implementation artifact.
+
+    
+=== parse rest
+short_description: 'Adds the ``.info`` attribute to :class:`.InspectionAttr`.'
+long_description: |
+  The rationale for :class:`.InspectionAttr` vs. :class:`.InspectionAttrInfo`
+  is that the former is compatible as a mixin for classes that specify
+  ``__slots__``; this is essentially an implementation artifact.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Adds the ``.info`` attribute to :class:`.InspectionAttr`.
+
+The rationale for :class:`.InspectionAttr` vs. :class:`.InspectionAttrInfo`
+is that the former is compatible as a mixin for classes that specify
+``__slots__``; this is essentially an implementation artifact.

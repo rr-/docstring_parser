@@ -1,0 +1,21 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+
+    Special interpreter to run the split_gm in testing that detaches all inputs to
+    a module invocation. This is needed so that the values at the boundary are
+    leaf modules in autograd execution.
+    
+=== parse google
+short_description: |
+  Special interpreter to run the split_gm in testing that detaches all inputs to
+  a module invocation. This is needed so that the values at the boundary are
+  leaf modules in autograd execution.
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+Special interpreter to run the split_gm in testing that detaches all inputs to
+a module invocation. This is needed so that the values at the boundary are
+leaf modules in autograd execution.

@@ -1,0 +1,18 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+
+    This is just the reverse mapping of get_np_to_tnp_map() - mapping from
+    torch._numpy modules to numpy equivalents.
+    
+=== parse google
+short_description: |
+  This is just the reverse mapping of get_np_to_tnp_map() - mapping from
+  torch._numpy modules to numpy equivalents.
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+This is just the reverse mapping of get_np_to_tnp_map() - mapping from
+torch._numpy modules to numpy equivalents.

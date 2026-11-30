@@ -1,0 +1,57 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+Creates a transfer manager based on configuration
+
+    :type client: boto3.client
+    :param client: The S3 client to use
+
+    :type config: boto3.s3.transfer.TransferConfig
+    :param config: The transfer config to use
+
+    :type osutil: s3transfer.utils.OSUtils
+    :param osutil: The os utility to use
+
+    :rtype: s3transfer.manager.TransferManager
+    :returns: A transfer manager based on parameters provided
+    
+=== parse rest
+short_description: 'Creates a transfer manager based on configuration'
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringParam
+  description: 'The S3 client to use'
+  kind: param
+  key: 'param'
+  arg_name: 'client'
+  type_name: 'boto3.client'
+  is_optional: False
+- DocstringParam
+  description: 'The transfer config to use'
+  kind: param
+  key: 'param'
+  arg_name: 'config'
+  type_name: 'boto3.s3.transfer.TransferConfig'
+  is_optional: False
+- DocstringParam
+  description: 'The os utility to use'
+  kind: param
+  key: 'param'
+  arg_name: 'osutil'
+  type_name: 's3transfer.utils.OSUtils'
+  is_optional: False
+- DocstringReturns
+  description: 'A transfer manager based on parameters provided'
+  kind: returns
+  key: 'returns'
+  type_name: 's3transfer.manager.TransferManager'
+  is_generator: False
+=== detect
+rest
+=== compose rest
+Creates a transfer manager based on configuration
+
+:param boto3.client client: The S3 client to use
+:param boto3.s3.transfer.TransferConfig config: The transfer config to use
+:param s3transfer.utils.OSUtils osutil: The os utility to use
+:returns s3transfer.manager.TransferManager: A transfer manager based on parameters provided

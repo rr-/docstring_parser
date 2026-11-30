@@ -1,0 +1,16 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+Loads the MSA kernel from the hub and verifies it provides the necessary functions. This happens only once
+    because the kernel is then cached in a module-level global.
+=== parse google
+short_description: |
+  Loads the MSA kernel from the hub and verifies it provides the necessary functions. This happens only once
+  because the kernel is then cached in a module-level global.
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+Loads the MSA kernel from the hub and verifies it provides the necessary functions. This happens only once
+because the kernel is then cached in a module-level global.

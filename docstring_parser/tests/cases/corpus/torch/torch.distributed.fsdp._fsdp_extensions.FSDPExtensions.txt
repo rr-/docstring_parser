@@ -1,0 +1,21 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+
+    This enables some customizable hooks to enable composability with tensor
+    parallelism. To activate these hooks, use :func:`_set_fsdp_extensions` to
+    set a custom :class:`FSDPExtensions` that implements the hooks.
+    
+=== parse google
+short_description: |
+  This enables some customizable hooks to enable composability with tensor
+  parallelism. To activate these hooks, use :func:`_set_fsdp_extensions` to
+  set a custom :class:`FSDPExtensions` that implements the hooks.
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+This enables some customizable hooks to enable composability with tensor
+parallelism. To activate these hooks, use :func:`_set_fsdp_extensions` to
+set a custom :class:`FSDPExtensions` that implements the hooks.

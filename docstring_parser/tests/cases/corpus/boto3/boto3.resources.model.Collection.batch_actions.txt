@@ -1,0 +1,29 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+        Get a list of batch actions supported by the resource type
+        contained in this action. This is a shortcut for accessing
+        the same information through the resource model.
+
+        :rtype: list(:py:class:`Action`)
+        
+=== parse rest
+short_description: |
+  Get a list of batch actions supported by the resource type
+  contained in this action. This is a shortcut for accessing
+  the same information through the resource model.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringReturns
+  kind: returns
+  type_name: 'list(:py:class:`Action`)'
+  is_generator: False
+=== detect
+rest
+=== compose rest
+Get a list of batch actions supported by the resource type
+contained in this action. This is a shortcut for accessing
+the same information through the resource model.
+
+:rtype: list(:py:class:`Action`)

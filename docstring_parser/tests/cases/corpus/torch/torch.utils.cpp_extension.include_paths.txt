@@ -1,0 +1,37 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+
+    Get the include paths required to build a C++ or CUDA or SYCL extension.
+
+    Args:
+        device_type: Defaults to "cpu".
+    Returns:
+        A list of include path strings.
+    
+=== parse google
+short_description: 'Get the include paths required to build a C++ or CUDA or SYCL extension.'
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+- DocstringParam
+  description: 'Defaults to "cpu".'
+  kind: param
+  key: 'param'
+  arg_name: 'device_type'
+  is_optional: True
+  default: '"cpu"'
+- DocstringReturns
+  description: 'A list of include path strings.'
+  kind: returns
+  key: 'returns'
+  is_generator: False
+=== detect
+google
+=== compose google
+Get the include paths required to build a C++ or CUDA or SYCL extension.
+
+Args:
+    device_type: Defaults to "cpu".
+
+Returns:
+    A list of include path strings.

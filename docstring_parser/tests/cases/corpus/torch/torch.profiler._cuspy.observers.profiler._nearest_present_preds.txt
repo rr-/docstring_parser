@@ -1,0 +1,31 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+Predecessors of ``node`` collapsed to the nearest ones that render as spans.
+
+    Walks the recorded predecessor edges, stepping THROUGH nodes absent from ``present``
+    (event_record / wait_event / empty -- graph nodes CUPTI does not render as GPU-op spans, so
+    they can never be arrow endpoints) until it reaches present ancestors. This is what lets a
+    dependency arrow span a kernel -> event_record -> wait_event -> kernel chain (e.g. the nodes
+    NCCL inserts under NCCL_GRAPH_MIXING_SUPPORT) instead of vanishing at the non-rendered node.
+    
+=== parse google
+short_description: 'Predecessors of ``node`` collapsed to the nearest ones that render as spans.'
+long_description: |
+  Walks the recorded predecessor edges, stepping THROUGH nodes absent from ``present``
+  (event_record / wait_event / empty -- graph nodes CUPTI does not render as GPU-op spans, so
+  they can never be arrow endpoints) until it reaches present ancestors. This is what lets a
+  dependency arrow span a kernel -> event_record -> wait_event -> kernel chain (e.g. the nodes
+  NCCL inserts under NCCL_GRAPH_MIXING_SUPPORT) instead of vanishing at the non-rendered node.
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+Predecessors of ``node`` collapsed to the nearest ones that render as spans.
+
+Walks the recorded predecessor edges, stepping THROUGH nodes absent from ``present``
+(event_record / wait_event / empty -- graph nodes CUPTI does not render as GPU-op spans, so
+they can never be arrow endpoints) until it reaches present ancestors. This is what lets a
+dependency arrow span a kernel -> event_record -> wait_event -> kernel chain (e.g. the nodes
+NCCL inserts under NCCL_GRAPH_MIXING_SUPPORT) instead of vanishing at the non-rendered node.

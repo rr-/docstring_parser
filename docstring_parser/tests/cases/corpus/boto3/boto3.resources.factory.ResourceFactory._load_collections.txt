@@ -1,0 +1,24 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+        Load resource collections from the model. Each collection becomes
+        a :py:class:`~boto3.resources.collection.CollectionManager` instance
+        on the resource instance, which allows you to iterate and filter
+        through the collection's items.
+        
+=== parse rest
+short_description: |
+  Load resource collections from the model. Each collection becomes
+  a :py:class:`~boto3.resources.collection.CollectionManager` instance
+  on the resource instance, which allows you to iterate and filter
+  through the collection's items.
+blank_after_short_description: False
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Load resource collections from the model. Each collection becomes
+a :py:class:`~boto3.resources.collection.CollectionManager` instance
+on the resource instance, which allows you to iterate and filter
+through the collection's items.

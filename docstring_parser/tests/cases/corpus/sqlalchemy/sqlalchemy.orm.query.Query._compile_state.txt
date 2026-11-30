@@ -1,0 +1,50 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Create an out-of-compiler ORMCompileState object.
+
+        The ORMCompileState object is normally created directly as a result
+        of the SQLCompiler.process() method being handed a Select()
+        or FromStatement() object that uses the "orm" plugin.   This method
+        provides a means of creating this ORMCompileState object directly
+        without using the compiler.
+
+        This method is used only for deprecated cases, which include
+        the .from_self() method for a Query that has multiple levels
+        of .from_self() in use, as well as the instances() method.  It is
+        also used within the test suite to generate ORMCompileState objects
+        for test purposes.
+
+        
+=== parse rest
+short_description: 'Create an out-of-compiler ORMCompileState object.'
+long_description: |
+  The ORMCompileState object is normally created directly as a result
+  of the SQLCompiler.process() method being handed a Select()
+  or FromStatement() object that uses the "orm" plugin.   This method
+  provides a means of creating this ORMCompileState object directly
+  without using the compiler.
+  
+  This method is used only for deprecated cases, which include
+  the .from_self() method for a Query that has multiple levels
+  of .from_self() in use, as well as the instances() method.  It is
+  also used within the test suite to generate ORMCompileState objects
+  for test purposes.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Create an out-of-compiler ORMCompileState object.
+
+The ORMCompileState object is normally created directly as a result
+of the SQLCompiler.process() method being handed a Select()
+or FromStatement() object that uses the "orm" plugin.   This method
+provides a means of creating this ORMCompileState object directly
+without using the compiler.
+
+This method is used only for deprecated cases, which include
+the .from_self() method for a Query that has multiple levels
+of .from_self() in use, as well as the instances() method.  It is
+also used within the test suite to generate ORMCompileState objects
+for test purposes.

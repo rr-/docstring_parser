@@ -1,0 +1,41 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+    HF v5 quantizer for SINQ.
+
+    Modes:
+      - method="sinq" (default):
+          * weight-only SINQ
+          * param-level ConversionOps (`SinqQuantize`) during load for pure language models
+            (each Linear.weight is turned into a SINQLinear module)
+          * module-level quantization after load for multimodal models
+      - method="asinq":
+          * A-SINQ (activation-aware) SINQ quantization
+    
+=== parse google
+short_description: 'HF v5 quantizer for SINQ.'
+long_description: |
+  Modes:
+    - method="sinq" (default):
+        * weight-only SINQ
+        * param-level ConversionOps (`SinqQuantize`) during load for pure language models
+          (each Linear.weight is turned into a SINQLinear module)
+        * module-level quantization after load for multimodal models
+    - method="asinq":
+        * A-SINQ (activation-aware) SINQ quantization
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+HF v5 quantizer for SINQ.
+
+Modes:
+  - method="sinq" (default):
+      * weight-only SINQ
+      * param-level ConversionOps (`SinqQuantize`) during load for pure language models
+        (each Linear.weight is turned into a SINQLinear module)
+      * module-level quantization after load for multimodal models
+  - method="asinq":
+      * A-SINQ (activation-aware) SINQ quantization

@@ -1,0 +1,56 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+    A model representing a resource, defined via a JSON description
+    format. A resource has identifiers, attributes, actions,
+    sub-resources, references and collections. For more information
+    on resources, see :ref:`guide_resources`.
+
+    :type name: string
+    :param name: The name of this resource, e.g. ``sqs`` or ``Queue``
+    :type definition: dict
+    :param definition: The JSON definition
+    :type resource_defs: dict
+    :param resource_defs: All resources defined in the service
+    
+=== parse rest
+short_description: |
+  A model representing a resource, defined via a JSON description
+  format. A resource has identifiers, attributes, actions,
+  sub-resources, references and collections. For more information
+  on resources, see :ref:`guide_resources`.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringParam
+  description: 'The name of this resource, e.g. ``sqs`` or ``Queue``'
+  kind: param
+  key: 'param'
+  arg_name: 'name'
+  type_name: 'string'
+  is_optional: False
+- DocstringParam
+  description: 'The JSON definition'
+  kind: param
+  key: 'param'
+  arg_name: 'definition'
+  type_name: 'dict'
+  is_optional: False
+- DocstringParam
+  description: 'All resources defined in the service'
+  kind: param
+  key: 'param'
+  arg_name: 'resource_defs'
+  type_name: 'dict'
+  is_optional: False
+=== detect
+rest
+=== compose rest
+A model representing a resource, defined via a JSON description
+format. A resource has identifiers, attributes, actions,
+sub-resources, references and collections. For more information
+on resources, see :ref:`guide_resources`.
+
+:param string name: The name of this resource, e.g. ``sqs`` or ``Queue``
+:param dict definition: The JSON definition
+:param dict resource_defs: All resources defined in the service

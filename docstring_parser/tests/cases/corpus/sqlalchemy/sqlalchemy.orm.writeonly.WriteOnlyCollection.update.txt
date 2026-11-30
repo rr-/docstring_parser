@@ -1,0 +1,18 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Produce a :class:`_dml.Update` which will refer to rows in terms
+        of this instance-local :class:`_orm.WriteOnlyCollection`.
+
+        
+=== parse rest
+short_description: |
+  Produce a :class:`_dml.Update` which will refer to rows in terms
+  of this instance-local :class:`_orm.WriteOnlyCollection`.
+blank_after_short_description: False
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Produce a :class:`_dml.Update` which will refer to rows in terms
+of this instance-local :class:`_orm.WriteOnlyCollection`.

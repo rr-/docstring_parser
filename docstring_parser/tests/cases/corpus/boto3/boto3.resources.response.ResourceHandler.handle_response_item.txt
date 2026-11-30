@@ -1,0 +1,71 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+        Handles the creation of a single response item by setting
+        parameters and creating the appropriate resource instance.
+
+        :type resource_cls: ServiceResource subclass
+        :param resource_cls: The resource class to instantiate.
+        :type parent: ServiceResource
+        :param parent: The resource instance to which this action is attached.
+        :type identifiers: dict
+        :param identifiers: Map of identifier names to value or values.
+        :type resource_data: dict or None
+        :param resource_data: Data for resource attributes.
+        :rtype: ServiceResource
+        :return: New resource instance.
+        
+=== parse rest
+short_description: |
+  Handles the creation of a single response item by setting
+  parameters and creating the appropriate resource instance.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringParam
+  description: 'The resource class to instantiate.'
+  kind: param
+  key: 'param'
+  arg_name: 'resource_cls'
+  type_name: 'ServiceResource subclass'
+  is_optional: False
+- DocstringParam
+  description: 'The resource instance to which this action is attached.'
+  kind: param
+  key: 'param'
+  arg_name: 'parent'
+  type_name: 'ServiceResource'
+  is_optional: False
+- DocstringParam
+  description: 'Map of identifier names to value or values.'
+  kind: param
+  key: 'param'
+  arg_name: 'identifiers'
+  type_name: 'dict'
+  is_optional: False
+- DocstringParam
+  description: 'Data for resource attributes.'
+  kind: param
+  key: 'param'
+  arg_name: 'resource_data'
+  type_name: 'dict or None'
+  is_optional: False
+- DocstringReturns
+  description: 'New resource instance.'
+  kind: returns
+  key: 'return'
+  type_name: 'ServiceResource'
+  is_generator: False
+=== detect
+rest
+=== compose rest
+Handles the creation of a single response item by setting
+parameters and creating the appropriate resource instance.
+
+:param resource_cls: The resource class to instantiate.
+:type resource_cls: ServiceResource subclass
+:param ServiceResource parent: The resource instance to which this action is attached.
+:param dict identifiers: Map of identifier names to value or values.
+:param resource_data: Data for resource attributes.
+:type resource_data: dict or None
+:return ServiceResource: New resource instance.

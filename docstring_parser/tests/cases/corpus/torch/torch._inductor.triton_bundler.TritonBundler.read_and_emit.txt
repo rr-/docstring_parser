@@ -1,0 +1,42 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+
+        This is the main function called when a cache read happens. This function
+        converts the bundled format back into individual files and writes them
+        to the filesystem.
+
+        NOTE: When we are writing to the filesystem, we assume exclusive access
+        to the target directory.
+        This means that if the target folder already exists and is non-empty,
+        we bail out.
+        Exclusive access means that no other process should be writing to
+        or reading from the target directory.
+        
+=== parse google
+short_description: |
+  This is the main function called when a cache read happens. This function
+  converts the bundled format back into individual files and writes them
+  to the filesystem.
+long_description: |
+  NOTE: When we are writing to the filesystem, we assume exclusive access
+  to the target directory.
+  This means that if the target folder already exists and is non-empty,
+  we bail out.
+  Exclusive access means that no other process should be writing to
+  or reading from the target directory.
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+This is the main function called when a cache read happens. This function
+converts the bundled format back into individual files and writes them
+to the filesystem.
+
+NOTE: When we are writing to the filesystem, we assume exclusive access
+to the target directory.
+This means that if the target folder already exists and is non-empty,
+we bail out.
+Exclusive access means that no other process should be writing to
+or reading from the target directory.

@@ -1,0 +1,18 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+A list of Column objects that should be declaratively added to the
+        new Table object.
+
+        
+=== parse rest
+short_description: |
+  A list of Column objects that should be declaratively added to the
+  new Table object.
+blank_after_short_description: False
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+A list of Column objects that should be declaratively added to the
+new Table object.

@@ -1,0 +1,66 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+        Examples:
+
+        ```python
+        >>> from transformers import LwDetrViTConfig, LwDetrViTBackbone
+        >>> import torch
+
+        >>> config = LwDetrViTConfig()
+        >>> model = LwDetrViTBackbone(config)
+
+        >>> pixel_values = torch.randn(1, 3, 224, 224)
+
+        >>> with torch.no_grad():
+        ...     outputs = model(pixel_values)
+
+        >>> feature_maps = outputs.feature_maps
+        >>> list(feature_maps[-1].shape)
+        [1, 768, 14, 14]
+        ```
+=== parse google
+short_description: |
+  ```python
+  >>> from transformers import LwDetrViTConfig, LwDetrViTBackbone
+  >>> import torch
+long_description: |
+  >>> config = LwDetrViTConfig()
+  >>> model = LwDetrViTBackbone(config)
+  
+  >>> pixel_values = torch.randn(1, 3, 224, 224)
+  
+  >>> with torch.no_grad():
+  ...     outputs = model(pixel_values)
+  
+  >>> feature_maps = outputs.feature_maps
+  >>> list(feature_maps[-1].shape)
+  [1, 768, 14, 14]
+  ```
+blank_after_short_description: True
+blank_after_long_description: True
+style: google
+- DocstringExample
+  kind: examples
+  key: 'examples'
+=== detect
+google
+=== compose google
+```python
+>>> from transformers import LwDetrViTConfig, LwDetrViTBackbone
+>>> import torch
+
+>>> config = LwDetrViTConfig()
+>>> model = LwDetrViTBackbone(config)
+
+>>> pixel_values = torch.randn(1, 3, 224, 224)
+
+>>> with torch.no_grad():
+...     outputs = model(pixel_values)
+
+>>> feature_maps = outputs.feature_maps
+>>> list(feature_maps[-1].shape)
+[1, 768, 14, 14]
+```
+
+Examples:

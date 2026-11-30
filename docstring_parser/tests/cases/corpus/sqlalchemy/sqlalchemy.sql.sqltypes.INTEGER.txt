@@ -1,0 +1,26 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+The SQL INT or INTEGER type.
+
+    .. seealso::
+
+        :class:`_types.Integer` - documentation for the base type.
+
+    
+=== parse rest
+short_description: 'The SQL INT or INTEGER type.'
+long_description: |
+  .. seealso::
+  
+      :class:`_types.Integer` - documentation for the base type.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+The SQL INT or INTEGER type.
+
+.. seealso::
+
+    :class:`_types.Integer` - documentation for the base type.

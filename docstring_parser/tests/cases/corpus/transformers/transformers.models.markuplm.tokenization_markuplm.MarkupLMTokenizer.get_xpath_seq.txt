@@ -1,0 +1,18 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+        Given the xpath expression of one particular node (like "/html/body/div/li[1]/div/span[2]"), return a list of
+        tag IDs and corresponding subscripts, taking into account max depth.
+        
+=== parse google
+short_description: |
+  Given the xpath expression of one particular node (like "/html/body/div/li[1]/div/span[2]"), return a list of
+  tag IDs and corresponding subscripts, taking into account max depth.
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+Given the xpath expression of one particular node (like "/html/body/div/li[1]/div/span[2]"), return a list of
+tag IDs and corresponding subscripts, taking into account max depth.

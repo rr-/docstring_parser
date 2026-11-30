@@ -1,0 +1,54 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+    Example:
+
+    ```python
+    >>> from transformers import VideoLlama3VisionConfig, VideoLlama3VisionModel
+
+    >>> # Initializing a VideoLlama3VisionConfig with google/video_llama_3-base-patch16-224 style configuration
+    >>> configuration = VideoLlama3VisionConfig()
+
+    >>> # Initializing a VideoLlama3VisionModel (with random weights) from the google/video_llama_3-base-patch16-224 style configuration
+    >>> model = VideoLlama3VisionModel(configuration)
+
+    >>> # Accessing the model configuration
+    >>> configuration = model.config
+    ```
+=== parse google
+short_description: |
+  ```python
+  >>> from transformers import VideoLlama3VisionConfig, VideoLlama3VisionModel
+long_description: |
+  >>> # Initializing a VideoLlama3VisionConfig with google/video_llama_3-base-patch16-224 style configuration
+  >>> configuration = VideoLlama3VisionConfig()
+  
+  >>> # Initializing a VideoLlama3VisionModel (with random weights) from the google/video_llama_3-base-patch16-224 style configuration
+  >>> model = VideoLlama3VisionModel(configuration)
+  
+  >>> # Accessing the model configuration
+  >>> configuration = model.config
+  ```
+blank_after_short_description: True
+blank_after_long_description: True
+style: google
+- DocstringExample
+  kind: examples
+  key: 'examples'
+=== detect
+google
+=== compose google
+```python
+>>> from transformers import VideoLlama3VisionConfig, VideoLlama3VisionModel
+
+>>> # Initializing a VideoLlama3VisionConfig with google/video_llama_3-base-patch16-224 style configuration
+>>> configuration = VideoLlama3VisionConfig()
+
+>>> # Initializing a VideoLlama3VisionModel (with random weights) from the google/video_llama_3-base-patch16-224 style configuration
+>>> model = VideoLlama3VisionModel(configuration)
+
+>>> # Accessing the model configuration
+>>> configuration = model.config
+```
+
+Examples:

@@ -1,0 +1,45 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+    sliding_window (`int`, *optional*, defaults to 512):
+        Inclusive radius of the bidirectional sliding window: a `sliding_attention` layer attends to
+        every position with `abs(q_idx - kv_idx) <= sliding_window`. It is a radius and not the
+        one-sided width the causal Gemma models configure, because the mask here is symmetric, so
+        the default is half of the 1024-wide window the reference implementation states.
+    hidden_size_per_layer_input (`int`, *optional*, defaults to 512):
+        Dimensionality of the per-layer (PLE) residual signal. EmbeddingGemma 2 uses
+        *projection-only* PLE: the signal is derived from `inputs_embeds` alone, with no
+        auxiliary token lookup table.
+    embedding_dim (`int`, *optional*, defaults to 768):
+        Dimensionality of the sentence embedding produced by `embedding_projection`.
+    
+=== parse google
+short_description: 'sliding_window (`int`, *optional*, defaults to 512):'
+long_description: |
+      Inclusive radius of the bidirectional sliding window: a `sliding_attention` layer attends to
+      every position with `abs(q_idx - kv_idx) <= sliding_window`. It is a radius and not the
+      one-sided width the causal Gemma models configure, because the mask here is symmetric, so
+      the default is half of the 1024-wide window the reference implementation states.
+  hidden_size_per_layer_input (`int`, *optional*, defaults to 512):
+      Dimensionality of the per-layer (PLE) residual signal. EmbeddingGemma 2 uses
+      *projection-only* PLE: the signal is derived from `inputs_embeds` alone, with no
+      auxiliary token lookup table.
+  embedding_dim (`int`, *optional*, defaults to 768):
+      Dimensionality of the sentence embedding produced by `embedding_projection`.
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+sliding_window (`int`, *optional*, defaults to 512):
+    Inclusive radius of the bidirectional sliding window: a `sliding_attention` layer attends to
+    every position with `abs(q_idx - kv_idx) <= sliding_window`. It is a radius and not the
+    one-sided width the causal Gemma models configure, because the mask here is symmetric, so
+    the default is half of the 1024-wide window the reference implementation states.
+hidden_size_per_layer_input (`int`, *optional*, defaults to 512):
+    Dimensionality of the per-layer (PLE) residual signal. EmbeddingGemma 2 uses
+    *projection-only* PLE: the signal is derived from `inputs_embeds` alone, with no
+    auxiliary token lookup table.
+embedding_dim (`int`, *optional*, defaults to 768):
+    Dimensionality of the sentence embedding produced by `embedding_projection`.

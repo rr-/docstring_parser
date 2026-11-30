@@ -51,9 +51,13 @@ PACKAGES = [
     Package("rich", "15.0.0", "MIT", "google"),
     Package("pydantic", "2.14.2", "MIT", "google"),
     Package("google-auth", "2.62.0", "Apache-2.0", "google"),
+    Package("transformers", "5.24.1", "Apache-2.0", "google"),
+    Package("torch", "2.15.0", "BSD-3-Clause", "google"),
     Package("requests", "2.34.2", "Apache-2.0", "rest"),
     Package("flask", "3.1.3", "BSD-3-Clause", "rest"),
     Package("sphinx", "9.2.0", "BSD-2-Clause", "rest"),
+    Package("boto3", "1.44.15", "Apache-2.0", "rest"),
+    Package("sqlalchemy", "2.1.9", "MIT", "rest"),
     Package("twisted", "26.10.0", "MIT", "epydoc"),
 ]
 
@@ -112,6 +116,8 @@ def harvest(package: Package) -> T.List[T.Dict[str, str]]:
             not path.endswith(".py")
             or ".dist-info" in parts[0]
             or any(p in {"tests", "testing", "test"} for p in parts)
+            # Vendored code is another project's, under its own license.
+            or any(p in {"_vendor", "vendor", "_vendored"} for p in parts)
         ):
             continue
         try:

@@ -1,0 +1,21 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+
+    This is used as an input to PythonRefInfo. `torch.block_diag`
+    expects arguments splatted, but `aten.block_diag` expects only
+    one argument that is a list of Tensors.
+    
+=== parse google
+short_description: |
+  This is used as an input to PythonRefInfo. `torch.block_diag`
+  expects arguments splatted, but `aten.block_diag` expects only
+  one argument that is a list of Tensors.
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+This is used as an input to PythonRefInfo. `torch.block_diag`
+expects arguments splatted, but `aten.block_diag` expects only
+one argument that is a list of Tensors.

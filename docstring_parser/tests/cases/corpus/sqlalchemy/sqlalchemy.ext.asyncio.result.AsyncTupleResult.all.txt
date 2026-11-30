@@ -1,0 +1,26 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Return all scalar values in a list.
+
+            Equivalent to :meth:`_result.Result.all` except that
+            tuple values, rather than :class:`_engine.Row` objects,
+            are returned.
+
+            
+=== parse rest
+short_description: 'Return all scalar values in a list.'
+long_description: |
+  Equivalent to :meth:`_result.Result.all` except that
+  tuple values, rather than :class:`_engine.Row` objects,
+  are returned.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Return all scalar values in a list.
+
+Equivalent to :meth:`_result.Result.all` except that
+tuple values, rather than :class:`_engine.Row` objects,
+are returned.

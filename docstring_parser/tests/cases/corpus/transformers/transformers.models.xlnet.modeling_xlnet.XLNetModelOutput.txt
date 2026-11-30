@@ -1,0 +1,39 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+    last_hidden_state (`torch.Tensor` of shape `(batch_size, num_predict, hidden_size)`):
+        Sequence of hidden-states at the last layer of the model.
+
+        `num_predict` corresponds to `target_mapping.shape[1]`. If `target_mapping` is `None`, then `num_predict`
+        corresponds to `sequence_length`.
+    mems (`list[torch.Tensor]` of length `config.n_layers`):
+        Contains pre-computed hidden-states. Can be used (see `mems` input) to speed up sequential decoding. The
+        token ids which have their past given to this model should not be passed as `input_ids` as they have
+        already been computed.
+    
+=== parse google
+short_description: 'last_hidden_state (`torch.Tensor` of shape `(batch_size, num_predict, hidden_size)`):'
+long_description: |
+      Sequence of hidden-states at the last layer of the model.
+  
+      `num_predict` corresponds to `target_mapping.shape[1]`. If `target_mapping` is `None`, then `num_predict`
+      corresponds to `sequence_length`.
+  mems (`list[torch.Tensor]` of length `config.n_layers`):
+      Contains pre-computed hidden-states. Can be used (see `mems` input) to speed up sequential decoding. The
+      token ids which have their past given to this model should not be passed as `input_ids` as they have
+      already been computed.
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+last_hidden_state (`torch.Tensor` of shape `(batch_size, num_predict, hidden_size)`):
+    Sequence of hidden-states at the last layer of the model.
+
+    `num_predict` corresponds to `target_mapping.shape[1]`. If `target_mapping` is `None`, then `num_predict`
+    corresponds to `sequence_length`.
+mems (`list[torch.Tensor]` of length `config.n_layers`):
+    Contains pre-computed hidden-states. Can be used (see `mems` input) to speed up sequential decoding. The
+    token ids which have their past given to this model should not be passed as `input_ids` as they have
+    already been computed.

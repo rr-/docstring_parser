@@ -1,0 +1,32 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+The base for all string and character types.
+
+    In SQL, corresponds to VARCHAR.
+
+    The `length` field is usually required when the `String` type is
+    used within a CREATE TABLE statement, as VARCHAR requires a length
+    on most databases.
+
+    
+=== parse rest
+short_description: 'The base for all string and character types.'
+long_description: |
+  In SQL, corresponds to VARCHAR.
+  
+  The `length` field is usually required when the `String` type is
+  used within a CREATE TABLE statement, as VARCHAR requires a length
+  on most databases.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+The base for all string and character types.
+
+In SQL, corresponds to VARCHAR.
+
+The `length` field is usually required when the `String` type is
+used within a CREATE TABLE statement, as VARCHAR requires a length
+on most databases.

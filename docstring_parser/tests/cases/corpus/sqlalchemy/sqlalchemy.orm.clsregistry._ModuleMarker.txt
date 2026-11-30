@@ -1,0 +1,18 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Refers to a module name within
+    _decl_class_registry.
+
+    
+=== parse rest
+short_description: |
+  Refers to a module name within
+  _decl_class_registry.
+blank_after_short_description: False
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Refers to a module name within
+_decl_class_registry.

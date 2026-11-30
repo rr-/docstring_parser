@@ -1,0 +1,25 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+Replace `torch.histc` with a statically-shaped, deterministic `zeros` + `scatter_add_`.
+
+    torchlib's `aten_histc` rejects integer input and casting to float calls the nondeterministic
+    `_histc_cuda`; OV has no `aten.histc` lowering at all. `bincount`, the obvious replacement, has
+    an unbacked SymInt output that trips downstream meta-shape guards (grouped_mm's `offs` check).
+    
+=== parse google
+short_description: 'Replace `torch.histc` with a statically-shaped, deterministic `zeros` + `scatter_add_`.'
+long_description: |
+  torchlib's `aten_histc` rejects integer input and casting to float calls the nondeterministic
+  `_histc_cuda`; OV has no `aten.histc` lowering at all. `bincount`, the obvious replacement, has
+  an unbacked SymInt output that trips downstream meta-shape guards (grouped_mm's `offs` check).
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+Replace `torch.histc` with a statically-shaped, deterministic `zeros` + `scatter_add_`.
+
+torchlib's `aten_histc` rejects integer input and casting to float calls the nondeterministic
+`_histc_cuda`; OV has no `aten.histc` lowering at all. `bincount`, the obvious replacement, has
+an unbacked SymInt output that trips downstream meta-shape guards (grouped_mm's `offs` check).

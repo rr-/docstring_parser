@@ -1,0 +1,21 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+    The flow head: an MLP with adaptive layer norm conditioned on the backbone hidden state. With `flow_type="lsd"` it
+    predicts the velocity of a flow step from the current latent and the step's start and end times; with
+    `flow_type="drifting"` it maps Gaussian noise to the latent directly and has no time conditioning.
+    
+=== parse google
+short_description: |
+  The flow head: an MLP with adaptive layer norm conditioned on the backbone hidden state. With `flow_type="lsd"` it
+  predicts the velocity of a flow step from the current latent and the step's start and end times; with
+  `flow_type="drifting"` it maps Gaussian noise to the latent directly and has no time conditioning.
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+The flow head: an MLP with adaptive layer norm conditioned on the backbone hidden state. With `flow_type="lsd"` it
+predicts the velocity of a flow step from the current latent and the step's start and end times; with
+`flow_type="drifting"` it maps Gaussian noise to the latent directly and has no time conditioning.

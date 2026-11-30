@@ -1,0 +1,29 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+        Get a list of available services that can be loaded as low-level
+        clients via :py:meth:`Session.client`.
+
+        :rtype: list
+        :return: List of service names
+        
+=== parse rest
+short_description: |
+  Get a list of available services that can be loaded as low-level
+  clients via :py:meth:`Session.client`.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringReturns
+  description: 'List of service names'
+  kind: returns
+  key: 'return'
+  type_name: 'list'
+  is_generator: False
+=== detect
+rest
+=== compose rest
+Get a list of available services that can be loaded as low-level
+clients via :py:meth:`Session.client`.
+
+:return list: List of service names

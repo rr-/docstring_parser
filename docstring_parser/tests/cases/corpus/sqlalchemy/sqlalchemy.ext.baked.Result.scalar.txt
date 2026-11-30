@@ -1,0 +1,26 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Return the first element of the first result or None
+        if no rows present.  If multiple rows are returned,
+        raises MultipleResultsFound.
+
+        Equivalent to :meth:`_query.Query.scalar`.
+
+        
+=== parse rest
+short_description: |
+  Return the first element of the first result or None
+  if no rows present.  If multiple rows are returned,
+  raises MultipleResultsFound.
+long_description: 'Equivalent to :meth:`_query.Query.scalar`.'
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Return the first element of the first result or None
+if no rows present.  If multiple rows are returned,
+raises MultipleResultsFound.
+
+Equivalent to :meth:`_query.Query.scalar`.

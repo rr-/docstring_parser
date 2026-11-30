@@ -1,0 +1,45 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+Given a block mask, split the block mask along the batch dimension (dim0).
+
+    Args:
+        block_mask: Block mask to split
+        num_chunks: Number of chunks to split the block mask into
+
+    Returns:
+        chunk_block_masks: List of chunked block masks
+    
+=== parse google
+short_description: 'Given a block mask, split the block mask along the batch dimension (dim0).'
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+- DocstringParam
+  description: 'Block mask to split'
+  kind: param
+  key: 'param'
+  arg_name: 'block_mask'
+  is_optional: False
+- DocstringParam
+  description: 'Number of chunks to split the block mask into'
+  kind: param
+  key: 'param'
+  arg_name: 'num_chunks'
+  is_optional: False
+- DocstringReturns
+  description: 'List of chunked block masks'
+  kind: returns
+  key: 'returns'
+  type_name: 'chunk_block_masks'
+  is_generator: False
+=== detect
+google
+=== compose google
+Given a block mask, split the block mask along the batch dimension (dim0).
+
+Args:
+    block_mask: Block mask to split
+    num_chunks: Number of chunks to split the block mask into
+
+Returns:
+    chunk_block_masks: List of chunked block masks

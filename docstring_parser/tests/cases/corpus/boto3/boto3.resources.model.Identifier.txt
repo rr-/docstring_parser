@@ -1,0 +1,26 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+    A resource identifier, given by its name.
+
+    :type name: string
+    :param name: The name of the identifier
+    
+=== parse rest
+short_description: 'A resource identifier, given by its name.'
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringParam
+  description: 'The name of the identifier'
+  kind: param
+  key: 'param'
+  arg_name: 'name'
+  type_name: 'string'
+  is_optional: False
+=== detect
+rest
+=== compose rest
+A resource identifier, given by its name.
+
+:param string name: The name of the identifier

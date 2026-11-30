@@ -1,0 +1,27 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+        Removes all attributes from config which correspond to the default config attributes for better readability and
+        serializes to a Python dictionary.
+        Returns:
+            `dict[str, Any]`: Dictionary of all the attributes that make up this configuration instance,
+        
+=== parse google
+short_description: |
+  Removes all attributes from config which correspond to the default config attributes for better readability and
+  serializes to a Python dictionary.
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+- DocstringReturns
+  description: '`dict[str, Any]`: Dictionary of all the attributes that make up this configuration instance,'
+  kind: returns
+  key: 'returns'
+  is_generator: False
+=== detect
+google
+=== compose google
+Removes all attributes from config which correspond to the default config attributes for better readability and
+serializes to a Python dictionary.
+Returns:
+    `dict[str, Any]`: Dictionary of all the attributes that make up this configuration instance,

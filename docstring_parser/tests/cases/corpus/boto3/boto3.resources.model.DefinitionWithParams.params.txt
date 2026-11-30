@@ -1,0 +1,22 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+        Get a list of auto-filled parameters for this request.
+
+        :type: list(:py:class:`Parameter`)
+        
+=== parse rest
+short_description: 'Get a list of auto-filled parameters for this request.'
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringMeta
+  description: 'list(:py:class:`Parameter`)'
+  kind: text
+  key: 'type'
+=== detect
+rest
+=== compose rest
+Get a list of auto-filled parameters for this request.
+
+:type: list(:py:class:`Parameter`)

@@ -1,0 +1,21 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+        Populate required identifiers. These are arguments without which
+        the resource cannot be used. Identifiers become arguments for
+        operations on the resource.
+        
+=== parse rest
+short_description: |
+  Populate required identifiers. These are arguments without which
+  the resource cannot be used. Identifiers become arguments for
+  operations on the resource.
+blank_after_short_description: False
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Populate required identifiers. These are arguments without which
+the resource cannot be used. Identifiers become arguments for
+operations on the resource.

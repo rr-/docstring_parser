@@ -1,0 +1,21 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+    Snaps the words of one speaker, in time order, to its diarization `segments`: the first word of a segment starts
+    with it; a word ends where the next word of its segment starts, else with its segment; a word outside segments ends
+    where the next word starts. Shifts and durations are capped at `max_word_frames` frames of at most 80 ms.
+    
+=== parse google
+short_description: |
+  Snaps the words of one speaker, in time order, to its diarization `segments`: the first word of a segment starts
+  with it; a word ends where the next word of its segment starts, else with its segment; a word outside segments ends
+  where the next word starts. Shifts and durations are capped at `max_word_frames` frames of at most 80 ms.
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+Snaps the words of one speaker, in time order, to its diarization `segments`: the first word of a segment starts
+with it; a word ends where the next word of its segment starts, else with its segment; a word outside segments ends
+where the next word starts. Shifts and durations are capped at `max_word_frames` frames of at most 80 ms.

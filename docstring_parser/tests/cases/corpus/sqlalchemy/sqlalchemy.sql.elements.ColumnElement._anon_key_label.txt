@@ -1,0 +1,44 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Provides a constant 'anonymous key label' for this ColumnElement.
+
+        Compare to ``anon_label``, except that the "key" of the column,
+        if available, is used to generate the label.
+
+        This is used when a deduplicating key is placed into the columns
+        collection of a selectable.
+
+        .. versionchanged:: 1.4.9 - this attribute was not intended to be
+           public and is renamed to _anon_key_label.  anon_key_label exists
+           for backwards compat
+
+        
+=== parse rest
+short_description: "Provides a constant 'anonymous key label' for this ColumnElement."
+long_description: |
+  Compare to ``anon_label``, except that the "key" of the column,
+  if available, is used to generate the label.
+  
+  This is used when a deduplicating key is placed into the columns
+  collection of a selectable.
+  
+  .. versionchanged:: 1.4.9 - this attribute was not intended to be
+     public and is renamed to _anon_key_label.  anon_key_label exists
+     for backwards compat
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Provides a constant 'anonymous key label' for this ColumnElement.
+
+Compare to ``anon_label``, except that the "key" of the column,
+if available, is used to generate the label.
+
+This is used when a deduplicating key is placed into the columns
+collection of a selectable.
+
+.. versionchanged:: 1.4.9 - this attribute was not intended to be
+   public and is renamed to _anon_key_label.  anon_key_label exists
+   for backwards compat

@@ -1,0 +1,45 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+Documents a collection resource object
+
+    :param section: The section to write to
+
+    :param collection_model: The model of the collection
+
+    :param include_signature: Whether or not to include the signature.
+        It is useful for generating docstrings.
+    
+=== parse rest
+short_description: 'Documents a collection resource object'
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringParam
+  description: 'The section to write to'
+  kind: param
+  key: 'param'
+  arg_name: 'section'
+  is_optional: False
+- DocstringParam
+  description: 'The model of the collection'
+  kind: param
+  key: 'param'
+  arg_name: 'collection_model'
+  is_optional: False
+- DocstringParam
+  description: |
+    Whether or not to include the signature.
+    It is useful for generating docstrings.
+  kind: param
+  key: 'param'
+  arg_name: 'include_signature'
+  is_optional: False
+=== detect
+rest
+=== compose rest
+Documents a collection resource object
+
+:param section: The section to write to
+:param collection_model: The model of the collection
+:param include_signature: Whether or not to include the signature.
+    It is useful for generating docstrings.

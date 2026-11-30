@@ -1,0 +1,19 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+    Create a low-level service client by name using the default session.
+
+    See :py:meth:`boto3.session.Session.client`.
+    
+=== parse rest
+short_description: 'Create a low-level service client by name using the default session.'
+long_description: 'See :py:meth:`boto3.session.Session.client`.'
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Create a low-level service client by name using the default session.
+
+See :py:meth:`boto3.session.Session.client`.

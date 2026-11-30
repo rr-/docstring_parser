@@ -1,0 +1,27 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+A back-compat wrapper to invoke a provided callback via a subscriber
+
+    :param callback: A callable that takes a single positional argument for
+        how many bytes were transferred.
+    
+=== parse rest
+short_description: 'A back-compat wrapper to invoke a provided callback via a subscriber'
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringParam
+  description: |
+    A callable that takes a single positional argument for
+    how many bytes were transferred.
+  kind: param
+  key: 'param'
+  arg_name: 'callback'
+  is_optional: False
+=== detect
+rest
+=== compose rest
+A back-compat wrapper to invoke a provided callback via a subscriber
+
+:param callback: A callable that takes a single positional argument for
+    how many bytes were transferred.

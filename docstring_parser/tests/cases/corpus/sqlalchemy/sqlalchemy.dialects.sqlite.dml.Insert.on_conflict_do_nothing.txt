@@ -1,0 +1,98 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+
+        Specifies a DO NOTHING action for ON CONFLICT clause.
+
+        This method may be invoked more than once against the same
+        :class:`_sqlite.Insert` construct, and may be combined with
+        :meth:`_sqlite.Insert.on_conflict_do_update`, where each
+        ``ON CONFLICT`` clause renders in the order in which it was
+        established.  As SQLite allows only the last ``ON CONFLICT`` clause
+        of a statement to omit its conflict target, a call that omits
+        :paramref:`_sqlite.Insert.on_conflict_do_nothing.index_elements`
+        must be the last clause established, else
+        :class:`.InvalidRequestError` is raised.
+
+        .. versionadded:: 2.1  Multiple ``ON CONFLICT`` clauses may be
+           established on a single :class:`_sqlite.Insert` construct.
+
+        .. seealso::
+
+            :ref:`sqlite_on_conflict_multiple`
+
+        :param index_elements:
+         A sequence consisting of string column names, :class:`_schema.Column`
+         objects, or other column expression objects that will be used
+         to infer a target index or unique constraint.
+
+        :param index_where:
+         Additional WHERE criterion that can be used to infer a
+         conditional target index.
+
+        
+=== parse rest
+short_description: 'Specifies a DO NOTHING action for ON CONFLICT clause.'
+long_description: |
+  This method may be invoked more than once against the same
+  :class:`_sqlite.Insert` construct, and may be combined with
+  :meth:`_sqlite.Insert.on_conflict_do_update`, where each
+  ``ON CONFLICT`` clause renders in the order in which it was
+  established.  As SQLite allows only the last ``ON CONFLICT`` clause
+  of a statement to omit its conflict target, a call that omits
+  :paramref:`_sqlite.Insert.on_conflict_do_nothing.index_elements`
+  must be the last clause established, else
+  :class:`.InvalidRequestError` is raised.
+  
+  .. versionadded:: 2.1  Multiple ``ON CONFLICT`` clauses may be
+     established on a single :class:`_sqlite.Insert` construct.
+  
+  .. seealso::
+  
+      :ref:`sqlite_on_conflict_multiple`
+blank_after_short_description: True
+blank_after_long_description: True
+style: rest
+- DocstringParam
+  description: |
+    A sequence consisting of string column names, :class:`_schema.Column`
+    objects, or other column expression objects that will be used
+    to infer a target index or unique constraint.
+  kind: param
+  key: 'param'
+  arg_name: 'index_elements'
+  is_optional: False
+- DocstringParam
+  description: |
+    Additional WHERE criterion that can be used to infer a
+    conditional target index.
+  kind: param
+  key: 'param'
+  arg_name: 'index_where'
+  is_optional: False
+=== detect
+rest
+=== compose rest
+Specifies a DO NOTHING action for ON CONFLICT clause.
+
+This method may be invoked more than once against the same
+:class:`_sqlite.Insert` construct, and may be combined with
+:meth:`_sqlite.Insert.on_conflict_do_update`, where each
+``ON CONFLICT`` clause renders in the order in which it was
+established.  As SQLite allows only the last ``ON CONFLICT`` clause
+of a statement to omit its conflict target, a call that omits
+:paramref:`_sqlite.Insert.on_conflict_do_nothing.index_elements`
+must be the last clause established, else
+:class:`.InvalidRequestError` is raised.
+
+.. versionadded:: 2.1  Multiple ``ON CONFLICT`` clauses may be
+   established on a single :class:`_sqlite.Insert` construct.
+
+.. seealso::
+
+    :ref:`sqlite_on_conflict_multiple`
+
+:param index_elements: A sequence consisting of string column names, :class:`_schema.Column`
+    objects, or other column expression objects that will be used
+    to infer a target index or unique constraint.
+:param index_where: Additional WHERE criterion that can be used to infer a
+    conditional target index.

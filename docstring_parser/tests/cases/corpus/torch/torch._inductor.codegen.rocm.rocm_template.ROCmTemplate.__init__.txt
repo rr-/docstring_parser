@@ -1,0 +1,56 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+
+
+        Baseclass for ROCm C++ Templates, derived from KernelTemplate. Not to be instantiated directly.
+
+        Args:
+            name (str): The name of the ROCmTemplate object.
+            input_nodes (List[IRNode]): A list of input IRNodes.
+            layout (Layout): The layout of the output buffer / tensor.
+            input_reorder (Optional[List[int]]): An optional list that specifies the order of the input nodes.
+
+        
+=== parse google
+short_description: 'Baseclass for ROCm C++ Templates, derived from KernelTemplate. Not to be instantiated directly.'
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+- DocstringParam
+  description: 'The name of the ROCmTemplate object.'
+  kind: param
+  key: 'param'
+  arg_name: 'name'
+  type_name: 'str'
+  is_optional: False
+- DocstringParam
+  description: 'A list of input IRNodes.'
+  kind: param
+  key: 'param'
+  arg_name: 'input_nodes'
+  type_name: 'List[IRNode]'
+  is_optional: False
+- DocstringParam
+  description: 'The layout of the output buffer / tensor.'
+  kind: param
+  key: 'param'
+  arg_name: 'layout'
+  type_name: 'Layout'
+  is_optional: False
+- DocstringParam
+  description: 'An optional list that specifies the order of the input nodes.'
+  kind: param
+  key: 'param'
+  arg_name: 'input_reorder'
+  type_name: 'Optional[List[int]]'
+  is_optional: False
+=== detect
+google
+=== compose google
+Baseclass for ROCm C++ Templates, derived from KernelTemplate. Not to be instantiated directly.
+
+Args:
+    name (str): The name of the ROCmTemplate object.
+    input_nodes (List[IRNode]): A list of input IRNodes.
+    layout (Layout): The layout of the output buffer / tensor.
+    input_reorder (Optional[List[int]]): An optional list that specifies the order of the input nodes.

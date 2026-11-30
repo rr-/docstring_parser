@@ -1,0 +1,23 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Return the 'unwrapped' dialect impl for this type.
+
+        This is used by the :meth:`.DefaultDialect.set_input_sizes`
+        method.
+
+        
+=== parse rest
+short_description: "Return the 'unwrapped' dialect impl for this type."
+long_description: |
+  This is used by the :meth:`.DefaultDialect.set_input_sizes`
+  method.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Return the 'unwrapped' dialect impl for this type.
+
+This is used by the :meth:`.DefaultDialect.set_input_sizes`
+method.

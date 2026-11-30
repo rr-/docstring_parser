@@ -1,0 +1,50 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Called when a DBAPI connection is "detached" from a pool.
+
+        This event is emitted after the detach occurs.  The connection
+        is no longer associated with the given connection record.
+
+        :param dbapi_connection: a DBAPI connection.
+         The :attr:`.ConnectionPoolEntry.dbapi_connection` attribute.
+
+        :param connection_record: the :class:`.ConnectionPoolEntry` managing
+         the DBAPI connection.
+
+        
+=== parse rest
+short_description: 'Called when a DBAPI connection is "detached" from a pool.'
+long_description: |
+  This event is emitted after the detach occurs.  The connection
+  is no longer associated with the given connection record.
+blank_after_short_description: True
+blank_after_long_description: True
+style: rest
+- DocstringParam
+  description: |
+    a DBAPI connection.
+    The :attr:`.ConnectionPoolEntry.dbapi_connection` attribute.
+  kind: param
+  key: 'param'
+  arg_name: 'dbapi_connection'
+  is_optional: False
+- DocstringParam
+  description: |
+    the :class:`.ConnectionPoolEntry` managing
+    the DBAPI connection.
+  kind: param
+  key: 'param'
+  arg_name: 'connection_record'
+  is_optional: False
+=== detect
+rest
+=== compose rest
+Called when a DBAPI connection is "detached" from a pool.
+
+This event is emitted after the detach occurs.  The connection
+is no longer associated with the given connection record.
+
+:param dbapi_connection: a DBAPI connection.
+    The :attr:`.ConnectionPoolEntry.dbapi_connection` attribute.
+:param connection_record: the :class:`.ConnectionPoolEntry` managing
+    the DBAPI connection.

@@ -1,0 +1,27 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+A dictionary view of dialect-level arguments for a specific
+    dialect.
+
+    Maintains a separate collection of user-specified arguments
+    and dialect-specified default arguments.
+
+    
+=== parse rest
+short_description: |
+  A dictionary view of dialect-level arguments for a specific
+  dialect.
+long_description: |
+  Maintains a separate collection of user-specified arguments
+  and dialect-specified default arguments.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+A dictionary view of dialect-level arguments for a specific
+dialect.
+
+Maintains a separate collection of user-specified arguments
+and dialect-specified default arguments.

@@ -1,0 +1,74 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+Provides important service-wide, read-only information about a service
+
+    :type service_name: str
+    :param service_name: The name of the service
+
+    :type service_model: :py:class:`botocore.model.ServiceModel`
+    :param service_model: The model of the service.
+
+    :type service_waiter_model: :py:class:`botocore.waiter.WaiterModel` or
+        a waiter model-like object such as
+        :py:class:`boto3.utils.LazyLoadedWaiterModel`
+    :param service_waiter_model: The waiter model of the service.
+
+    :type resource_json_definitions: dict
+    :param resource_json_definitions: The loaded json models of all resource
+        shapes for a service. It is equivalient of loading a
+        ``resource-1.json`` and retrieving the value at the key "resources".
+    
+=== parse rest
+short_description: 'Provides important service-wide, read-only information about a service'
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringParam
+  description: 'The name of the service'
+  kind: param
+  key: 'param'
+  arg_name: 'service_name'
+  type_name: 'str'
+  is_optional: False
+- DocstringParam
+  description: 'The model of the service.'
+  kind: param
+  key: 'param'
+  arg_name: 'service_model'
+  type_name: ':py:class:`botocore.model.ServiceModel`'
+  is_optional: False
+- DocstringParam
+  description: 'The waiter model of the service.'
+  kind: param
+  key: 'param'
+  arg_name: 'service_waiter_model'
+  type_name: |
+    :py:class:`botocore.waiter.WaiterModel` or
+    a waiter model-like object such as
+    :py:class:`boto3.utils.LazyLoadedWaiterModel`
+  is_optional: False
+- DocstringParam
+  description: |
+    The loaded json models of all resource
+    shapes for a service. It is equivalient of loading a
+    ``resource-1.json`` and retrieving the value at the key "resources".
+  kind: param
+  key: 'param'
+  arg_name: 'resource_json_definitions'
+  type_name: 'dict'
+  is_optional: False
+=== detect
+rest
+=== compose rest
+Provides important service-wide, read-only information about a service
+
+:param str service_name: The name of the service
+:param service_model: The model of the service.
+:type service_model: :py:class:`botocore.model.ServiceModel`
+:param service_waiter_model: The waiter model of the service.
+:type service_waiter_model: :py:class:`botocore.waiter.WaiterModel` or
+    a waiter model-like object such as
+    :py:class:`boto3.utils.LazyLoadedWaiterModel`
+:param dict resource_json_definitions: The loaded json models of all resource
+    shapes for a service. It is equivalient of loading a
+    ``resource-1.json`` and retrieving the value at the key "resources".

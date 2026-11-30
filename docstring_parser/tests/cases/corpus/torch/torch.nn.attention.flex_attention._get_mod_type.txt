@@ -1,0 +1,26 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+Get the type of modification function.
+    This function inspects the number of positional arguments of the function to determine
+    the type of modification function. If the function has 5 positional arguments, it is
+    considered as a score_mod function. If the function has 4 positional arguments, it is
+    considered as a mask function.
+    
+=== parse google
+short_description: |
+  Get the type of modification function.
+  This function inspects the number of positional arguments of the function to determine
+  the type of modification function. If the function has 5 positional arguments, it is
+  considered as a score_mod function. If the function has 4 positional arguments, it is
+  considered as a mask function.
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+Get the type of modification function.
+This function inspects the number of positional arguments of the function to determine
+the type of modification function. If the function has 5 positional arguments, it is
+considered as a score_mod function. If the function has 4 positional arguments, it is
+considered as a mask function.

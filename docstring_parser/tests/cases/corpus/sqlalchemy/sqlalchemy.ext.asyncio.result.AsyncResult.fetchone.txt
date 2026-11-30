@@ -1,0 +1,54 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Fetch one row.
+
+        When all rows are exhausted, returns None.
+
+        This method is provided for backwards compatibility with
+        SQLAlchemy 1.x.x.
+
+        To fetch the first row of a result only, use the
+        :meth:`_asyncio.AsyncResult.first` method.  To iterate through all
+        rows, iterate the :class:`_asyncio.AsyncResult` object directly.
+
+        :return: a :class:`_engine.Row` object if no filters are applied,
+         or ``None`` if no rows remain.
+
+        
+=== parse rest
+short_description: 'Fetch one row.'
+long_description: |
+  When all rows are exhausted, returns None.
+  
+  This method is provided for backwards compatibility with
+  SQLAlchemy 1.x.x.
+  
+  To fetch the first row of a result only, use the
+  :meth:`_asyncio.AsyncResult.first` method.  To iterate through all
+  rows, iterate the :class:`_asyncio.AsyncResult` object directly.
+blank_after_short_description: True
+blank_after_long_description: True
+style: rest
+- DocstringReturns
+  description: |
+    a :class:`_engine.Row` object if no filters are applied,
+    or ``None`` if no rows remain.
+  kind: returns
+  key: 'return'
+  is_generator: False
+=== detect
+rest
+=== compose rest
+Fetch one row.
+
+When all rows are exhausted, returns None.
+
+This method is provided for backwards compatibility with
+SQLAlchemy 1.x.x.
+
+To fetch the first row of a result only, use the
+:meth:`_asyncio.AsyncResult.first` method.  To iterate through all
+rows, iterate the :class:`_asyncio.AsyncResult` object directly.
+
+:return: a :class:`_engine.Row` object if no filters are applied,
+    or ``None`` if no rows remain.

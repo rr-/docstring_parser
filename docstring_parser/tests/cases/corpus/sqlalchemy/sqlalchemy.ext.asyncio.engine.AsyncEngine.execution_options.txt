@@ -1,0 +1,30 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Return a new :class:`_asyncio.AsyncEngine` that will provide
+        :class:`_asyncio.AsyncConnection` objects with the given execution
+        options.
+
+        Proxied from :meth:`_engine.Engine.execution_options`.  See that
+        method for details.
+
+        
+=== parse rest
+short_description: |
+  Return a new :class:`_asyncio.AsyncEngine` that will provide
+  :class:`_asyncio.AsyncConnection` objects with the given execution
+  options.
+long_description: |
+  Proxied from :meth:`_engine.Engine.execution_options`.  See that
+  method for details.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Return a new :class:`_asyncio.AsyncEngine` that will provide
+:class:`_asyncio.AsyncConnection` objects with the given execution
+options.
+
+Proxied from :meth:`_engine.Engine.execution_options`.  See that
+method for details.

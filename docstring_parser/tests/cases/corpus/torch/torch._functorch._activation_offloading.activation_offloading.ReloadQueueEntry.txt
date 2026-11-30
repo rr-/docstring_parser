@@ -1,0 +1,34 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+
+    Entry in the reload queue for prefetch scheduling.
+
+    Attributes:
+        pattern: The reload pattern information
+        remaining_time_ms: Remaining overlap time needed in milliseconds
+    
+=== parse google
+short_description: 'Entry in the reload queue for prefetch scheduling.'
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+- DocstringParam
+  description: 'The reload pattern information'
+  kind: attribute
+  key: 'attribute'
+  arg_name: 'pattern'
+  is_optional: False
+- DocstringParam
+  description: 'Remaining overlap time needed in milliseconds'
+  kind: attribute
+  key: 'attribute'
+  arg_name: 'remaining_time_ms'
+  is_optional: False
+=== detect
+google
+=== compose google
+Entry in the reload queue for prefetch scheduling.
+
+Attributes:
+    pattern: The reload pattern information
+    remaining_time_ms: Remaining overlap time needed in milliseconds

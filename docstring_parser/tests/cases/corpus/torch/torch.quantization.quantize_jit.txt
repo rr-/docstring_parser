@@ -1,0 +1,27 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+
+This file is in the process of migration to `torch/ao/quantization`, and
+is kept here for compatibility while the migration process is ongoing.
+If you are adding a new entry/functionality, please, add it to the
+`torch/ao/quantization/quantize_jit.py`, while adding an import statement
+here.
+
+=== parse google
+short_description: |
+  This file is in the process of migration to `torch/ao/quantization`, and
+  is kept here for compatibility while the migration process is ongoing.
+  If you are adding a new entry/functionality, please, add it to the
+  `torch/ao/quantization/quantize_jit.py`, while adding an import statement
+  here.
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+This file is in the process of migration to `torch/ao/quantization`, and
+is kept here for compatibility while the migration process is ongoing.
+If you are adding a new entry/functionality, please, add it to the
+`torch/ao/quantization/quantize_jit.py`, while adding an import statement
+here.

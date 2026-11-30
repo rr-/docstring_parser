@@ -1,0 +1,18 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+        Batch actions on the collection become methods on both
+        the collection manager and iterators.
+        
+=== parse rest
+short_description: |
+  Batch actions on the collection become methods on both
+  the collection manager and iterators.
+blank_after_short_description: False
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Batch actions on the collection become methods on both
+the collection manager and iterators.

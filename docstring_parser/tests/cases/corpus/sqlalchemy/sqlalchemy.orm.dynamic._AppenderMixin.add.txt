@@ -1,0 +1,38 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Add an item to this :class:`_orm.AppenderQuery`.
+
+        The given item will be persisted to the database in terms of
+        the parent instance's collection on the next flush.
+
+        This method is provided to assist in delivering forwards-compatibility
+        with the :class:`_orm.WriteOnlyCollection` collection class.
+
+        .. versionadded:: 2.0
+
+        
+=== parse rest
+short_description: 'Add an item to this :class:`_orm.AppenderQuery`.'
+long_description: |
+  The given item will be persisted to the database in terms of
+  the parent instance's collection on the next flush.
+  
+  This method is provided to assist in delivering forwards-compatibility
+  with the :class:`_orm.WriteOnlyCollection` collection class.
+  
+  .. versionadded:: 2.0
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Add an item to this :class:`_orm.AppenderQuery`.
+
+The given item will be persisted to the database in terms of
+the parent instance's collection on the next flush.
+
+This method is provided to assist in delivering forwards-compatibility
+with the :class:`_orm.WriteOnlyCollection` collection class.
+
+.. versionadded:: 2.0

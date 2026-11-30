@@ -1,0 +1,35 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+    This class computes the losses for D-FINE. The process happens in two steps: 1) we compute hungarian assignment
+    between ground truth boxes and the outputs of the model 2) we supervise each pair of matched ground-truth /
+    prediction (supervise class and box).
+
+    Args:
+        config (`DFineConfig`):
+            Configuration object holding the matcher settings, loss weights and class counts.
+    
+=== parse google
+short_description: |
+  This class computes the losses for D-FINE. The process happens in two steps: 1) we compute hungarian assignment
+  between ground truth boxes and the outputs of the model 2) we supervise each pair of matched ground-truth /
+  prediction (supervise class and box).
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+- DocstringParam
+  description: 'Configuration object holding the matcher settings, loss weights and class counts.'
+  kind: param
+  key: 'param'
+  arg_name: 'config'
+  type_name: '`DFineConfig`'
+  is_optional: False
+=== detect
+google
+=== compose google
+This class computes the losses for D-FINE. The process happens in two steps: 1) we compute hungarian assignment
+between ground truth boxes and the outputs of the model 2) we supervise each pair of matched ground-truth /
+prediction (supervise class and box).
+
+Args:
+    config (`DFineConfig`): Configuration object holding the matcher settings, loss weights and class counts.

@@ -1,0 +1,120 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+Applies a 1D convolution over a quantized input signal composed of
+    several quantized input planes.
+
+    For details on input arguments, parameters, and implementation see
+    :class:`~torch.nn.Conv1d`.
+
+    .. note::
+        Only `zeros` is supported for the :attr:`padding_mode` argument.
+
+    .. note::
+        Only `torch.quint8` is supported for the input data type.
+
+
+    Attributes:
+        weight (Tensor):     packed tensor derived from the learnable weight
+                             parameter.
+        scale (Tensor):      scalar for the output scale
+        zero_point (Tensor): scalar for the output zero point
+
+    See :class:`~torch.nn.Conv1d` for other attributes.
+
+    Examples::
+
+        >>> # xdoctest: +REQUIRES(env:TORCH_DOCTEST_QENGINE)
+        >>> m = nn.quantized.Conv1d(16, 33, 3, stride=2)
+        >>> input = torch.randn(20, 16, 100)
+        >>> # quantize input to quint8
+        >>> # xdoctest: +SKIP
+        >>> q_input = torch.quantize_per_tensor(input, scale=1.0, zero_point=0,
+        ...                                     dtype=torch.quint8)
+        >>> output = m(q_input)
+
+    
+=== parse google
+short_description: |
+  Applies a 1D convolution over a quantized input signal composed of
+  several quantized input planes.
+long_description: |
+  For details on input arguments, parameters, and implementation see
+  :class:`~torch.nn.Conv1d`.
+  
+  .. note::
+      Only `zeros` is supported for the :attr:`padding_mode` argument.
+  
+  .. note::
+      Only `torch.quint8` is supported for the input data type.
+  
+  See :class:`~torch.nn.Conv1d` for other attributes.
+  
+  Examples::
+  
+      >>> # xdoctest: +REQUIRES(env:TORCH_DOCTEST_QENGINE)
+      >>> m = nn.quantized.Conv1d(16, 33, 3, stride=2)
+      >>> input = torch.randn(20, 16, 100)
+      >>> # quantize input to quint8
+      >>> # xdoctest: +SKIP
+      >>> q_input = torch.quantize_per_tensor(input, scale=1.0, zero_point=0,
+      ...                                     dtype=torch.quint8)
+      >>> output = m(q_input)
+blank_after_short_description: True
+blank_after_long_description: True
+style: google
+- DocstringParam
+  description: |
+    packed tensor derived from the learnable weight
+    parameter.
+  kind: attribute
+  key: 'attribute'
+  arg_name: 'weight'
+  type_name: 'Tensor'
+  is_optional: False
+- DocstringParam
+  description: 'scalar for the output scale'
+  kind: attribute
+  key: 'attribute'
+  arg_name: 'scale'
+  type_name: 'Tensor'
+  is_optional: False
+- DocstringParam
+  description: 'scalar for the output zero point'
+  kind: attribute
+  key: 'attribute'
+  arg_name: 'zero_point'
+  type_name: 'Tensor'
+  is_optional: False
+=== detect
+google
+=== compose google
+Applies a 1D convolution over a quantized input signal composed of
+several quantized input planes.
+
+For details on input arguments, parameters, and implementation see
+:class:`~torch.nn.Conv1d`.
+
+.. note::
+    Only `zeros` is supported for the :attr:`padding_mode` argument.
+
+.. note::
+    Only `torch.quint8` is supported for the input data type.
+
+See :class:`~torch.nn.Conv1d` for other attributes.
+
+Examples::
+
+    >>> # xdoctest: +REQUIRES(env:TORCH_DOCTEST_QENGINE)
+    >>> m = nn.quantized.Conv1d(16, 33, 3, stride=2)
+    >>> input = torch.randn(20, 16, 100)
+    >>> # quantize input to quint8
+    >>> # xdoctest: +SKIP
+    >>> q_input = torch.quantize_per_tensor(input, scale=1.0, zero_point=0,
+    ...                                     dtype=torch.quint8)
+    >>> output = m(q_input)
+
+Attributes:
+    weight (Tensor): packed tensor derived from the learnable weight
+        parameter.
+    scale (Tensor): scalar for the output scale
+    zero_point (Tensor): scalar for the output zero point

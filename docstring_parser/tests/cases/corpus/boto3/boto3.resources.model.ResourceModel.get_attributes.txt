@@ -1,0 +1,54 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+        Get a dictionary of attribute names to original name and shape
+        models that represent the attributes of this resource. Looks
+        like the following:
+
+            {
+                'some_name': ('SomeName', <Shape...>)
+            }
+
+        :type shape: botocore.model.Shape
+        :param shape: The underlying shape for this resource.
+        :rtype: dict
+        :return: Mapping of resource attributes.
+        
+=== parse rest
+short_description: |
+  Get a dictionary of attribute names to original name and shape
+  models that represent the attributes of this resource. Looks
+  like the following:
+long_description: |
+      {
+          'some_name': ('SomeName', <Shape...>)
+      }
+blank_after_short_description: True
+blank_after_long_description: True
+style: rest
+- DocstringParam
+  description: 'The underlying shape for this resource.'
+  kind: param
+  key: 'param'
+  arg_name: 'shape'
+  type_name: 'botocore.model.Shape'
+  is_optional: False
+- DocstringReturns
+  description: 'Mapping of resource attributes.'
+  kind: returns
+  key: 'return'
+  type_name: 'dict'
+  is_generator: False
+=== detect
+rest
+=== compose rest
+Get a dictionary of attribute names to original name and shape
+models that represent the attributes of this resource. Looks
+like the following:
+
+    {
+        'some_name': ('SomeName', <Shape...>)
+    }
+
+:param botocore.model.Shape shape: The underlying shape for this resource.
+:return dict: Mapping of resource attributes.

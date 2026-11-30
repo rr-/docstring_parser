@@ -1,0 +1,19 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+A compiler-only column element used for ad-hoc string compilations.
+
+    .. versionadded:: 2.0
+
+    
+=== parse rest
+short_description: 'A compiler-only column element used for ad-hoc string compilations.'
+long_description: '.. versionadded:: 2.0'
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+A compiler-only column element used for ad-hoc string compilations.
+
+.. versionadded:: 2.0

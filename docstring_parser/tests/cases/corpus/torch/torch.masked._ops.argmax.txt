@@ -1,0 +1,25 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+{reduction_signature}
+{reduction_descr}
+{reduction_identity_dtype}
+{reduction_args}
+{reduction_example}
+=== parse google
+short_description: |
+  {reduction_signature}
+  {reduction_descr}
+  {reduction_identity_dtype}
+  {reduction_args}
+  {reduction_example}
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+{reduction_signature}
+{reduction_descr}
+{reduction_identity_dtype}
+{reduction_args}
+{reduction_example}

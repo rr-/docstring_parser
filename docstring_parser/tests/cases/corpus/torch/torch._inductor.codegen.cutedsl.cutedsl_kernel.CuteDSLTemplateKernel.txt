@@ -1,0 +1,21 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+
+    Template kernel implementation for CuteDSL (CUTLASS Python DSL).
+    Handles code generation and argument management for CuteDSL CUDA kernels.
+    Provides CuteDSL-specific functionality for tensor conversion and kernel configuration.
+    
+=== parse google
+short_description: |
+  Template kernel implementation for CuteDSL (CUTLASS Python DSL).
+  Handles code generation and argument management for CuteDSL CUDA kernels.
+  Provides CuteDSL-specific functionality for tensor conversion and kernel configuration.
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+Template kernel implementation for CuteDSL (CUTLASS Python DSL).
+Handles code generation and argument management for CuteDSL CUDA kernels.
+Provides CuteDSL-specific functionality for tensor conversion and kernel configuration.

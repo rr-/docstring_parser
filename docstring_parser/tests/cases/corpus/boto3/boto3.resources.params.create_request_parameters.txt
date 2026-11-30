@@ -1,0 +1,86 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+    Handle request parameters that can be filled in from identifiers,
+    resource data members or constants.
+
+    By passing ``params``, you can invoke this method multiple times and
+    build up a parameter dict over time, which is particularly useful
+    for reverse JMESPath expressions that append to lists.
+
+    :type parent: ServiceResource
+    :param parent: The resource instance to which this action is attached.
+    :type request_model: :py:class:`~boto3.resources.model.Request`
+    :param request_model: The action request model.
+    :type params: dict
+    :param params: If set, then add to this existing dict. It is both
+                   edited in-place and returned.
+    :type index: int
+    :param index: The position of an item within a list
+    :rtype: dict
+    :return: Pre-filled parameters to be sent to the request operation.
+    
+=== parse rest
+short_description: |
+  Handle request parameters that can be filled in from identifiers,
+  resource data members or constants.
+long_description: |
+  By passing ``params``, you can invoke this method multiple times and
+  build up a parameter dict over time, which is particularly useful
+  for reverse JMESPath expressions that append to lists.
+blank_after_short_description: True
+blank_after_long_description: True
+style: rest
+- DocstringParam
+  description: 'The resource instance to which this action is attached.'
+  kind: param
+  key: 'param'
+  arg_name: 'parent'
+  type_name: 'ServiceResource'
+  is_optional: False
+- DocstringParam
+  description: 'The action request model.'
+  kind: param
+  key: 'param'
+  arg_name: 'request_model'
+  type_name: ':py:class:`~boto3.resources.model.Request`'
+  is_optional: False
+- DocstringParam
+  description: |
+    If set, then add to this existing dict. It is both
+    edited in-place and returned.
+  kind: param
+  key: 'param'
+  arg_name: 'params'
+  type_name: 'dict'
+  is_optional: False
+- DocstringParam
+  description: 'The position of an item within a list'
+  kind: param
+  key: 'param'
+  arg_name: 'index'
+  type_name: 'int'
+  is_optional: False
+- DocstringReturns
+  description: 'Pre-filled parameters to be sent to the request operation.'
+  kind: returns
+  key: 'return'
+  type_name: 'dict'
+  is_generator: False
+=== detect
+rest
+=== compose rest
+Handle request parameters that can be filled in from identifiers,
+resource data members or constants.
+
+By passing ``params``, you can invoke this method multiple times and
+build up a parameter dict over time, which is particularly useful
+for reverse JMESPath expressions that append to lists.
+
+:param ServiceResource parent: The resource instance to which this action is attached.
+:param request_model: The action request model.
+:type request_model: :py:class:`~boto3.resources.model.Request`
+:param dict params: If set, then add to this existing dict. It is both
+    edited in-place and returned.
+:param int index: The position of an item within a list
+:return dict: Pre-filled parameters to be sent to the request operation.

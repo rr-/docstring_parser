@@ -1,0 +1,64 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+    A class representing a callable action on a resource, for example
+    ``sqs.get_queue_by_name(...)`` or ``s3.Bucket('foo').delete()``.
+    The action may construct parameters from existing resource identifiers
+    and may return either a raw response or a new resource instance.
+
+    :type action_model: :py:class`~boto3.resources.model.Action`
+    :param action_model: The action model.
+
+    :type factory: ResourceFactory
+    :param factory: The factory that created the resource class to which
+                    this action is attached.
+
+    :type service_context: :py:class:`~boto3.utils.ServiceContext`
+    :param service_context: Context about the AWS service
+    
+=== parse rest
+short_description: |
+  A class representing a callable action on a resource, for example
+  ``sqs.get_queue_by_name(...)`` or ``s3.Bucket('foo').delete()``.
+  The action may construct parameters from existing resource identifiers
+  and may return either a raw response or a new resource instance.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringParam
+  description: 'The action model.'
+  kind: param
+  key: 'param'
+  arg_name: 'action_model'
+  type_name: ':py:class`~boto3.resources.model.Action`'
+  is_optional: False
+- DocstringParam
+  description: |
+    The factory that created the resource class to which
+    this action is attached.
+  kind: param
+  key: 'param'
+  arg_name: 'factory'
+  type_name: 'ResourceFactory'
+  is_optional: False
+- DocstringParam
+  description: 'Context about the AWS service'
+  kind: param
+  key: 'param'
+  arg_name: 'service_context'
+  type_name: ':py:class:`~boto3.utils.ServiceContext`'
+  is_optional: False
+=== detect
+rest
+=== compose rest
+A class representing a callable action on a resource, for example
+``sqs.get_queue_by_name(...)`` or ``s3.Bucket('foo').delete()``.
+The action may construct parameters from existing resource identifiers
+and may return either a raw response or a new resource instance.
+
+:param action_model: The action model.
+:type action_model: :py:class`~boto3.resources.model.Action`
+:param ResourceFactory factory: The factory that created the resource class to which
+    this action is attached.
+:param service_context: Context about the AWS service
+:type service_context: :py:class:`~boto3.utils.ServiceContext`

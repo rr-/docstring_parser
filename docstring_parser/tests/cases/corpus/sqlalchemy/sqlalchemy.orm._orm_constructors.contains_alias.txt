@@ -1,0 +1,21 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Return a :class:`.MapperOption` that will indicate to the
+    :class:`_query.Query`
+    that the main table has been aliased.
+
+    
+=== parse rest
+short_description: |
+  Return a :class:`.MapperOption` that will indicate to the
+  :class:`_query.Query`
+  that the main table has been aliased.
+blank_after_short_description: False
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Return a :class:`.MapperOption` that will indicate to the
+:class:`_query.Query`
+that the main table has been aliased.

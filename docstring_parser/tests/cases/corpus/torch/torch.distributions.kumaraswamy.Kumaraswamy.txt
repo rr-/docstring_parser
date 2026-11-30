@@ -1,0 +1,65 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+
+    Samples from a Kumaraswamy distribution.
+
+    Example::
+
+        >>> # xdoctest: +IGNORE_WANT("non-deterministic")
+        >>> m = Kumaraswamy(torch.tensor([1.0]), torch.tensor([1.0]))
+        >>> m.sample()  # sample from a Kumaraswamy distribution with concentration alpha=1 and beta=1
+        tensor([ 0.1729])
+
+    Args:
+        concentration1 (float or Tensor): 1st concentration parameter of the distribution
+            (often referred to as alpha)
+        concentration0 (float or Tensor): 2nd concentration parameter of the distribution
+            (often referred to as beta)
+    
+=== parse google
+short_description: 'Samples from a Kumaraswamy distribution.'
+long_description: |
+  Example::
+  
+      >>> # xdoctest: +IGNORE_WANT("non-deterministic")
+      >>> m = Kumaraswamy(torch.tensor([1.0]), torch.tensor([1.0]))
+      >>> m.sample()  # sample from a Kumaraswamy distribution with concentration alpha=1 and beta=1
+      tensor([ 0.1729])
+blank_after_short_description: True
+blank_after_long_description: True
+style: google
+- DocstringParam
+  description: |
+    1st concentration parameter of the distribution
+    (often referred to as alpha)
+  kind: param
+  key: 'param'
+  arg_name: 'concentration1'
+  type_name: 'float or Tensor'
+  is_optional: False
+- DocstringParam
+  description: |
+    2nd concentration parameter of the distribution
+    (often referred to as beta)
+  kind: param
+  key: 'param'
+  arg_name: 'concentration0'
+  type_name: 'float or Tensor'
+  is_optional: False
+=== detect
+google
+=== compose google
+Samples from a Kumaraswamy distribution.
+
+Example::
+
+    >>> # xdoctest: +IGNORE_WANT("non-deterministic")
+    >>> m = Kumaraswamy(torch.tensor([1.0]), torch.tensor([1.0]))
+    >>> m.sample()  # sample from a Kumaraswamy distribution with concentration alpha=1 and beta=1
+    tensor([ 0.1729])
+
+Args:
+    concentration1 (float or Tensor): 1st concentration parameter of the distribution
+        (often referred to as alpha)
+    concentration0 (float or Tensor): 2nd concentration parameter of the distribution
+        (often referred to as beta)

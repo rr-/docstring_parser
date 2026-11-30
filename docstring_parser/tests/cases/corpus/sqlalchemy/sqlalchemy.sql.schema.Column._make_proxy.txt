@@ -1,0 +1,29 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Create a *proxy* for this column.
+
+        This is a copy of this ``Column`` referenced by a different parent
+        (such as an alias or select statement).  The column should
+        be used only in select scenarios, as its full DDL/default
+        information is not transferred.
+
+        
+=== parse rest
+short_description: 'Create a *proxy* for this column.'
+long_description: |
+  This is a copy of this ``Column`` referenced by a different parent
+  (such as an alias or select statement).  The column should
+  be used only in select scenarios, as its full DDL/default
+  information is not transferred.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Create a *proxy* for this column.
+
+This is a copy of this ``Column`` referenced by a different parent
+(such as an alias or select statement).  The column should
+be used only in select scenarios, as its full DDL/default
+information is not transferred.

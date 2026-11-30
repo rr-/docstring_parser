@@ -1,0 +1,39 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+    Decompose the scaling factor into mantissa and twos exponent.
+
+    Args:
+        scaling_factor (`torch.Tensor`):
+            Target scaling factor to decompose.
+
+    Returns:
+        ``Tuple(torch.Tensor, torch.Tensor)`: mantisa and exponent
+    
+=== parse google
+short_description: 'Decompose the scaling factor into mantissa and twos exponent.'
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+- DocstringParam
+  description: 'Target scaling factor to decompose.'
+  kind: param
+  key: 'param'
+  arg_name: 'scaling_factor'
+  type_name: '`torch.Tensor`'
+  is_optional: False
+- DocstringReturns
+  description: '``Tuple(torch.Tensor, torch.Tensor)`: mantisa and exponent'
+  kind: returns
+  key: 'returns'
+  is_generator: False
+=== detect
+google
+=== compose google
+Decompose the scaling factor into mantissa and twos exponent.
+
+Args:
+    scaling_factor (`torch.Tensor`): Target scaling factor to decompose.
+
+Returns:
+    ``Tuple(torch.Tensor, torch.Tensor)`: mantisa and exponent

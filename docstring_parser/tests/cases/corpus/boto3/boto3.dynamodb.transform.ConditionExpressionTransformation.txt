@@ -1,0 +1,22 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+Provides a transformation for condition expressions
+
+    The ``ParameterTransformer`` class can call this class directly
+    to transform the condition expressions in the parameters provided.
+    
+=== parse rest
+short_description: 'Provides a transformation for condition expressions'
+long_description: |
+  The ``ParameterTransformer`` class can call this class directly
+  to transform the condition expressions in the parameters provided.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Provides a transformation for condition expressions
+
+The ``ParameterTransformer`` class can call this class directly
+to transform the condition expressions in the parameters provided.

@@ -1,0 +1,17 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+If `mod` is in `module_fetch_book`, fetch the mod's attributes that in the `module_fetch_book`
+    after checking module's version is compatible with the `module_fetch_book`.
+    
+=== parse google
+short_description: |
+  If `mod` is in `module_fetch_book`, fetch the mod's attributes that in the `module_fetch_book`
+  after checking module's version is compatible with the `module_fetch_book`.
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+If `mod` is in `module_fetch_book`, fetch the mod's attributes that in the `module_fetch_book`
+after checking module's version is compatible with the `module_fetch_book`.

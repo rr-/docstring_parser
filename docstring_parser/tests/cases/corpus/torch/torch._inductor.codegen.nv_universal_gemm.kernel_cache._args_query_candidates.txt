@@ -1,0 +1,25 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+Compatible operators via an args-filtered get_operators query (~0.05s).
+
+    cutlass prunes by supports(args) and the device target internally. Only
+    valid for the dense GEMM path: for that path this returns the identical set
+    as the full-manifest scan (verified), avoiding the ~14s manifest build.
+    
+=== parse google
+short_description: 'Compatible operators via an args-filtered get_operators query (~0.05s).'
+long_description: |
+  cutlass prunes by supports(args) and the device target internally. Only
+  valid for the dense GEMM path: for that path this returns the identical set
+  as the full-manifest scan (verified), avoiding the ~14s manifest build.
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+Compatible operators via an args-filtered get_operators query (~0.05s).
+
+cutlass prunes by supports(args) and the device target internally. Only
+valid for the dense GEMM path: for that path this returns the identical set
+as the full-manifest scan (verified), avoiding the ~14s manifest build.

@@ -1,0 +1,18 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+    Python version being used is scheduled to become unsupported
+    in an future release. See warning for specifics.
+    
+=== parse rest
+short_description: |
+  Python version being used is scheduled to become unsupported
+  in an future release. See warning for specifics.
+blank_after_short_description: False
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Python version being used is scheduled to become unsupported
+in an future release. See warning for specifics.

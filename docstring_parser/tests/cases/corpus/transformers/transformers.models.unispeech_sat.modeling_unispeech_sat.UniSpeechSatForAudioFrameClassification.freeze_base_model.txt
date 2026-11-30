@@ -1,0 +1,18 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+        Calling this function will disable the gradient computation for the base model so that its parameters will not
+        be updated during training. Only the classification head will be updated.
+        
+=== parse google
+short_description: |
+  Calling this function will disable the gradient computation for the base model so that its parameters will not
+  be updated during training. Only the classification head will be updated.
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+Calling this function will disable the gradient computation for the base model so that its parameters will not
+be updated during training. Only the classification head will be updated.

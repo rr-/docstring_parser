@@ -1,0 +1,29 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Boolean expression.  Test if keys (or array) are a superset
+            of/contained the keys of the argument jsonb expression
+            (equivalent of the ``@>`` operator).
+
+            kwargs may be ignored by this operator but are required for API
+            conformance.
+            
+=== parse rest
+short_description: |
+  Boolean expression.  Test if keys (or array) are a superset
+  of/contained the keys of the argument jsonb expression
+  (equivalent of the ``@>`` operator).
+long_description: |
+  kwargs may be ignored by this operator but are required for API
+  conformance.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Boolean expression.  Test if keys (or array) are a superset
+of/contained the keys of the argument jsonb expression
+(equivalent of the ``@>`` operator).
+
+kwargs may be ignored by this operator but are required for API
+conformance.

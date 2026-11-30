@@ -1,0 +1,60 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+        Get all items from the collection, optionally with a custom
+        page size and item count limit.
+
+        This method returns an iterable generator which yields
+        individual resource instances. Example use::
+
+            # Iterate through items
+            >>> for queue in sqs.queues.all():
+            ...     print(queue.url)
+            'https://url1'
+            'https://url2'
+
+            # Convert to list
+            >>> queues = list(sqs.queues.all())
+            >>> len(queues)
+            2
+        
+=== parse rest
+short_description: |
+  Get all items from the collection, optionally with a custom
+  page size and item count limit.
+long_description: |
+  This method returns an iterable generator which yields
+  individual resource instances. Example use::
+  
+      # Iterate through items
+      >>> for queue in sqs.queues.all():
+      ...     print(queue.url)
+      'https://url1'
+      'https://url2'
+  
+      # Convert to list
+      >>> queues = list(sqs.queues.all())
+      >>> len(queues)
+      2
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Get all items from the collection, optionally with a custom
+page size and item count limit.
+
+This method returns an iterable generator which yields
+individual resource instances. Example use::
+
+    # Iterate through items
+    >>> for queue in sqs.queues.all():
+    ...     print(queue.url)
+    'https://url1'
+    'https://url2'
+
+    # Convert to list
+    >>> queues = list(sqs.queues.all())
+    >>> len(queues)
+    2

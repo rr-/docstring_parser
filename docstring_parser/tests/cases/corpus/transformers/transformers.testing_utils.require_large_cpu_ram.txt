@@ -1,0 +1,26 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+    Decorator marking a test that requires a CPU RAM with more than `memory` GiB of memory.
+
+    Usable bare (`@require_large_cpu_ram`) or with a budget (`@require_large_cpu_ram(memory=48)`). The default 80
+    is not an estimate of any particular model: it was picked as "more than the 60 GiB of our GPU runners", so a
+    bare use means "do not run this on a CI GPU runner". Pass `memory=` when the test has a real footprint.
+    
+=== parse google
+short_description: 'Decorator marking a test that requires a CPU RAM with more than `memory` GiB of memory.'
+long_description: |
+  Usable bare (`@require_large_cpu_ram`) or with a budget (`@require_large_cpu_ram(memory=48)`). The default 80
+  is not an estimate of any particular model: it was picked as "more than the 60 GiB of our GPU runners", so a
+  bare use means "do not run this on a CI GPU runner". Pass `memory=` when the test has a real footprint.
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+Decorator marking a test that requires a CPU RAM with more than `memory` GiB of memory.
+
+Usable bare (`@require_large_cpu_ram`) or with a budget (`@require_large_cpu_ram(memory=48)`). The default 80
+is not an estimate of any particular model: it was picked as "more than the 60 GiB of our GPU runners", so a
+bare use means "do not run this on a CI GPU runner". Pass `memory=` when the test has a real footprint.

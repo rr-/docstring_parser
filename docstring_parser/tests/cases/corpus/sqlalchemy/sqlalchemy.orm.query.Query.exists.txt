@@ -1,0 +1,108 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+A convenience method that turns a query into an EXISTS subquery
+        of the form EXISTS (SELECT 1 FROM ... WHERE ...).
+
+        e.g.::
+
+            q = session.query(User).filter(User.name == "fred")
+            session.query(q.exists())
+
+        Producing SQL similar to:
+
+        .. sourcecode:: sql
+
+            SELECT EXISTS (
+                SELECT 1 FROM users WHERE users.name = :name_1
+            ) AS anon_1
+
+        The EXISTS construct is usually used in the WHERE clause::
+
+            session.query(User.id).filter(q.exists()).scalar()
+
+        Note that some databases such as SQL Server don't allow an
+        EXISTS expression to be present in the columns clause of a
+        SELECT.    To select a simple boolean value based on the exists
+        as a WHERE, use :func:`.literal`::
+
+            from sqlalchemy import literal
+
+            session.query(literal(True)).filter(q.exists()).scalar()
+
+        .. seealso::
+
+            :meth:`_sql.Select.exists` - v2 comparable method.
+
+        
+=== parse rest
+short_description: |
+  A convenience method that turns a query into an EXISTS subquery
+  of the form EXISTS (SELECT 1 FROM ... WHERE ...).
+long_description: |
+  e.g.::
+  
+      q = session.query(User).filter(User.name == "fred")
+      session.query(q.exists())
+  
+  Producing SQL similar to:
+  
+  .. sourcecode:: sql
+  
+      SELECT EXISTS (
+          SELECT 1 FROM users WHERE users.name = :name_1
+      ) AS anon_1
+  
+  The EXISTS construct is usually used in the WHERE clause::
+  
+      session.query(User.id).filter(q.exists()).scalar()
+  
+  Note that some databases such as SQL Server don't allow an
+  EXISTS expression to be present in the columns clause of a
+  SELECT.    To select a simple boolean value based on the exists
+  as a WHERE, use :func:`.literal`::
+  
+      from sqlalchemy import literal
+  
+      session.query(literal(True)).filter(q.exists()).scalar()
+  
+  .. seealso::
+  
+      :meth:`_sql.Select.exists` - v2 comparable method.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+A convenience method that turns a query into an EXISTS subquery
+of the form EXISTS (SELECT 1 FROM ... WHERE ...).
+
+e.g.::
+
+    q = session.query(User).filter(User.name == "fred")
+    session.query(q.exists())
+
+Producing SQL similar to:
+
+.. sourcecode:: sql
+
+    SELECT EXISTS (
+        SELECT 1 FROM users WHERE users.name = :name_1
+    ) AS anon_1
+
+The EXISTS construct is usually used in the WHERE clause::
+
+    session.query(User.id).filter(q.exists()).scalar()
+
+Note that some databases such as SQL Server don't allow an
+EXISTS expression to be present in the columns clause of a
+SELECT.    To select a simple boolean value based on the exists
+as a WHERE, use :func:`.literal`::
+
+    from sqlalchemy import literal
+
+    session.query(literal(True)).filter(q.exists()).scalar()
+
+.. seealso::
+
+    :meth:`_sql.Select.exists` - v2 comparable method.

@@ -1,0 +1,16 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Return True if the given column element compares to this one
+        when targeting within a result row.
+=== parse rest
+short_description: |
+  Return True if the given column element compares to this one
+  when targeting within a result row.
+blank_after_short_description: False
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Return True if the given column element compares to this one
+when targeting within a result row.

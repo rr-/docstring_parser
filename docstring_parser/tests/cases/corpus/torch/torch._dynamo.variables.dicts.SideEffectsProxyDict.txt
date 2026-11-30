@@ -1,0 +1,18 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+
+    A proxy dict that allows us to track mutations to the dict using side
+    effects table as storage.
+    
+=== parse google
+short_description: |
+  A proxy dict that allows us to track mutations to the dict using side
+  effects table as storage.
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+A proxy dict that allows us to track mutations to the dict using side
+effects table as storage.

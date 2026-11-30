@@ -1,0 +1,26 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+    A service operation action request.
+
+    :type definition: dict
+    :param definition: The JSON definition
+    
+=== parse rest
+short_description: 'A service operation action request.'
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringParam
+  description: 'The JSON definition'
+  kind: param
+  key: 'param'
+  arg_name: 'definition'
+  type_name: 'dict'
+  is_optional: False
+=== detect
+rest
+=== compose rest
+A service operation action request.
+
+:param dict definition: The JSON definition

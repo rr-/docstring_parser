@@ -1,0 +1,22 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+Normalize schema type strings for direct and foreach element matching.
+
+    In foreach matching, a `List[Tensor]` argument represents one per-element
+    `Tensor` argument to the scalar strategy function.
+    
+=== parse google
+short_description: 'Normalize schema type strings for direct and foreach element matching.'
+long_description: |
+  In foreach matching, a `List[Tensor]` argument represents one per-element
+  `Tensor` argument to the scalar strategy function.
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+Normalize schema type strings for direct and foreach element matching.
+
+In foreach matching, a `List[Tensor]` argument represents one per-element
+`Tensor` argument to the scalar strategy function.

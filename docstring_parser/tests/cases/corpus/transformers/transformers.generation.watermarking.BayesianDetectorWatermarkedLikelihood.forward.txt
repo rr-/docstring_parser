@@ -1,0 +1,38 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+Computes the likelihoods P(g_values|watermarked).
+
+        Args:
+            g_values (`torch.Tensor` of shape `(batch_size, seq_len, watermarking_depth)`):
+                g-values (values 0 or 1)
+
+        Returns:
+            p(g_values|watermarked) of shape [batch_size, seq_len, watermarking_depth].
+        
+=== parse google
+short_description: 'Computes the likelihoods P(g_values|watermarked).'
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+- DocstringParam
+  description: 'g-values (values 0 or 1)'
+  kind: param
+  key: 'param'
+  arg_name: 'g_values'
+  type_name: '`torch.Tensor` of shape `(batch_size, seq_len, watermarking_depth)`'
+  is_optional: False
+- DocstringReturns
+  description: 'p(g_values|watermarked) of shape [batch_size, seq_len, watermarking_depth].'
+  kind: returns
+  key: 'returns'
+  is_generator: False
+=== detect
+google
+=== compose google
+Computes the likelihoods P(g_values|watermarked).
+
+Args:
+    g_values (`torch.Tensor` of shape `(batch_size, seq_len, watermarking_depth)`): g-values (values 0 or 1)
+
+Returns:
+    p(g_values|watermarked) of shape [batch_size, seq_len, watermarking_depth].

@@ -1,0 +1,30 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+        Parameters:
+            patch_input (`torch.Tensor` of shape `(batch_size, num_channels, num_patches, patch_length)`, *required*):
+                Patch input for embedding
+        return:
+            `torch.Tensor` of shape `(batch_size, num_channels, num_patches, d_model)`
+        
+=== parse google
+short_description: 'return:'
+long_description: '    `torch.Tensor` of shape `(batch_size, num_channels, num_patches, d_model)`'
+blank_after_short_description: False
+blank_after_long_description: True
+style: google
+- DocstringParam
+  description: 'Patch input for embedding'
+  kind: param
+  key: 'param'
+  arg_name: 'patch_input'
+  type_name: '`torch.Tensor` of shape `(batch_size, num_channels, num_patches, patch_length)`, *required*'
+  is_optional: False
+=== detect
+google
+=== compose google
+    return:
+    `torch.Tensor` of shape `(batch_size, num_channels, num_patches, d_model)`
+
+Args:
+    patch_input (`torch.Tensor` of shape `(batch_size, num_channels, num_patches, patch_length)`, *required*): Patch input for embedding

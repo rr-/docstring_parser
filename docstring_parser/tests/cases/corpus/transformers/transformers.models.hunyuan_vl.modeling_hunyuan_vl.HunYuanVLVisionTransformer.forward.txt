@@ -1,0 +1,24 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+        pixel_values (`torch.Tensor` of shape `(num_patches, num_channels * patch_size * patch_size)`):
+            Flat per-patch pixel features produced by the image processor.
+        grid_thw (`torch.LongTensor` of shape `(num_images, 3)`):
+            The temporal, height and width dimensions for each image. Each row contains `[t, h, w]` patch counts.
+        
+=== parse google
+short_description: 'pixel_values (`torch.Tensor` of shape `(num_patches, num_channels * patch_size * patch_size)`):'
+long_description: |
+      Flat per-patch pixel features produced by the image processor.
+  grid_thw (`torch.LongTensor` of shape `(num_images, 3)`):
+      The temporal, height and width dimensions for each image. Each row contains `[t, h, w]` patch counts.
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+pixel_values (`torch.Tensor` of shape `(num_patches, num_channels * patch_size * patch_size)`):
+    Flat per-patch pixel features produced by the image processor.
+grid_thw (`torch.LongTensor` of shape `(num_images, 3)`):
+    The temporal, height and width dimensions for each image. Each row contains `[t, h, w]` patch counts.

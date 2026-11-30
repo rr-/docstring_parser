@@ -1,0 +1,22 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+Creates a condition for the attribute size.
+
+        Note another AttributeBase method must be called on the returned
+        size condition to be a valid DynamoDB condition.
+        
+=== parse rest
+short_description: 'Creates a condition for the attribute size.'
+long_description: |
+  Note another AttributeBase method must be called on the returned
+  size condition to be a valid DynamoDB condition.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Creates a condition for the attribute size.
+
+Note another AttributeBase method must be called on the returned
+size condition to be a valid DynamoDB condition.

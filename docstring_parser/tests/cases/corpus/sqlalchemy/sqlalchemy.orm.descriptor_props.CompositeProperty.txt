@@ -1,0 +1,39 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Defines a "composite" mapped attribute, representing a collection
+    of columns as one attribute.
+
+    :class:`.CompositeProperty` is constructed using the :func:`.composite`
+    function.
+
+    .. seealso::
+
+        :ref:`mapper_composite`
+
+    
+=== parse rest
+short_description: |
+  Defines a "composite" mapped attribute, representing a collection
+  of columns as one attribute.
+long_description: |
+  :class:`.CompositeProperty` is constructed using the :func:`.composite`
+  function.
+  
+  .. seealso::
+  
+      :ref:`mapper_composite`
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Defines a "composite" mapped attribute, representing a collection
+of columns as one attribute.
+
+:class:`.CompositeProperty` is constructed using the :func:`.composite`
+function.
+
+.. seealso::
+
+    :ref:`mapper_composite`

@@ -1,0 +1,25 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+Context provider for runtime configuration and environment settings.
+
+    Collects configuration settings that affect runtime behavior but not
+    compilation, such as Inductor configs, determinism settings, and CUDA
+    matmul precision configurations.
+    
+=== parse google
+short_description: 'Context provider for runtime configuration and environment settings.'
+long_description: |
+  Collects configuration settings that affect runtime behavior but not
+  compilation, such as Inductor configs, determinism settings, and CUDA
+  matmul precision configurations.
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+Context provider for runtime configuration and environment settings.
+
+Collects configuration settings that affect runtime behavior but not
+compilation, such as Inductor configs, determinism settings, and CUDA
+matmul precision configurations.

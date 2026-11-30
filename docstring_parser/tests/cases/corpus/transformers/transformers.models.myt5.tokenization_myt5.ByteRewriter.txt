@@ -1,0 +1,33 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+    Byte rewriter class for MyT5 tokenizer.
+    This class is used to rewrite bytes using a hash tree. The hash tree is constructed from a set of rewriting rules.
+
+    Args:
+        rewriting_rules (`str` or `dict[str, str]`):
+            A path to a json file containing the rewriting rules or a dictionary containing the rewriting rules.
+
+    
+=== parse google
+short_description: |
+  Byte rewriter class for MyT5 tokenizer.
+  This class is used to rewrite bytes using a hash tree. The hash tree is constructed from a set of rewriting rules.
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+- DocstringParam
+  description: 'A path to a json file containing the rewriting rules or a dictionary containing the rewriting rules.'
+  kind: param
+  key: 'param'
+  arg_name: 'rewriting_rules'
+  type_name: '`str` or `dict[str, str]`'
+  is_optional: False
+=== detect
+google
+=== compose google
+Byte rewriter class for MyT5 tokenizer.
+This class is used to rewrite bytes using a hash tree. The hash tree is constructed from a set of rewriting rules.
+
+Args:
+    rewriting_rules (`str` or `dict[str, str]`): A path to a json file containing the rewriting rules or a dictionary containing the rewriting rules.

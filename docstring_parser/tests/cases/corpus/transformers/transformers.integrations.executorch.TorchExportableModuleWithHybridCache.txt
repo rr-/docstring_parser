@@ -1,0 +1,21 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+    A recipe module designed to make a `PreTrainedModel` exportable with `torch.export`,
+    specifically for decoder-only LM to hybrid `StaticCache`. This module ensures that the
+    exported model is compatible with further lowering and execution in `ExecuTorch`.
+    
+=== parse google
+short_description: |
+  A recipe module designed to make a `PreTrainedModel` exportable with `torch.export`,
+  specifically for decoder-only LM to hybrid `StaticCache`. This module ensures that the
+  exported model is compatible with further lowering and execution in `ExecuTorch`.
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+A recipe module designed to make a `PreTrainedModel` exportable with `torch.export`,
+specifically for decoder-only LM to hybrid `StaticCache`. This module ensures that the
+exported model is compatible with further lowering and execution in `ExecuTorch`.

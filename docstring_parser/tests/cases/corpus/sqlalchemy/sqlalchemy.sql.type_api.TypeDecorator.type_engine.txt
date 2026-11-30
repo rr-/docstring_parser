@@ -1,0 +1,36 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Return a dialect-specific :class:`.TypeEngine` instance
+        for this :class:`.TypeDecorator`.
+
+        In most cases this returns a dialect-adapted form of
+        the :class:`.TypeEngine` type represented by ``self.impl``.
+        Makes usage of :meth:`dialect_impl`.
+        Behavior can be customized here by overriding
+        :meth:`load_dialect_impl`.
+
+        
+=== parse rest
+short_description: |
+  Return a dialect-specific :class:`.TypeEngine` instance
+  for this :class:`.TypeDecorator`.
+long_description: |
+  In most cases this returns a dialect-adapted form of
+  the :class:`.TypeEngine` type represented by ``self.impl``.
+  Makes usage of :meth:`dialect_impl`.
+  Behavior can be customized here by overriding
+  :meth:`load_dialect_impl`.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Return a dialect-specific :class:`.TypeEngine` instance
+for this :class:`.TypeDecorator`.
+
+In most cases this returns a dialect-adapted form of
+the :class:`.TypeEngine` type represented by ``self.impl``.
+Makes usage of :meth:`dialect_impl`.
+Behavior can be customized here by overriding
+:meth:`load_dialect_impl`.

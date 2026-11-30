@@ -1,0 +1,24 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+    loc (`torch.Tensor` of shape `(batch_size, )`):
+        The mean of the time series inputs.
+    scale (`torch.Tensor` of shape `(batch_size,)`):
+        The scale of the time series inputs.
+    
+=== parse google
+short_description: 'loc (`torch.Tensor` of shape `(batch_size, )`):'
+long_description: |
+      The mean of the time series inputs.
+  scale (`torch.Tensor` of shape `(batch_size,)`):
+      The scale of the time series inputs.
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+loc (`torch.Tensor` of shape `(batch_size, )`):
+    The mean of the time series inputs.
+scale (`torch.Tensor` of shape `(batch_size,)`):
+    The scale of the time series inputs.

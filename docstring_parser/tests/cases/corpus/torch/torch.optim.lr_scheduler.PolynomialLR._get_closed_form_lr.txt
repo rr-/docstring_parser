@@ -1,0 +1,48 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+Compute learning rates for each of the optimizer's
+        :attr:`~torch.optim.Optimizer.param_groups` at :attr:`last_epoch` using
+        a closed-form formula.
+
+        Uses :attr:`base_lrs` to compute learning rates. This method is called
+        when an epoch is passed to :meth:`step`.
+
+        Returns:
+            list[float | Tensor]: A :class:`list` of learning rates for each of
+            the optimizer's :attr:`~torch.optim.Optimizer.param_groups` with the
+            same types as their current ``group["lr"]``\s.
+        
+=== parse google
+short_description: |
+  Compute learning rates for each of the optimizer's
+  :attr:`~torch.optim.Optimizer.param_groups` at :attr:`last_epoch` using
+  a closed-form formula.
+long_description: |
+  Uses :attr:`base_lrs` to compute learning rates. This method is called
+  when an epoch is passed to :meth:`step`.
+blank_after_short_description: True
+blank_after_long_description: True
+style: google
+- DocstringReturns
+  description: |
+    A :class:`list` of learning rates for each of
+    the optimizer's :attr:`~torch.optim.Optimizer.param_groups` with the
+    same types as their current ``group["lr"]``\s.
+  kind: returns
+  key: 'returns'
+  type_name: 'list[float | Tensor]'
+  is_generator: False
+=== detect
+google
+=== compose google
+Compute learning rates for each of the optimizer's
+:attr:`~torch.optim.Optimizer.param_groups` at :attr:`last_epoch` using
+a closed-form formula.
+
+Uses :attr:`base_lrs` to compute learning rates. This method is called
+when an epoch is passed to :meth:`step`.
+
+Returns:
+    list[float | Tensor]: A :class:`list` of learning rates for each of
+        the optimizer's :attr:`~torch.optim.Optimizer.param_groups` with the
+        same types as their current ``group["lr"]``\s.

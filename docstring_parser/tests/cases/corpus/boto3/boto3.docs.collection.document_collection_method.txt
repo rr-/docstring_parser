@@ -1,0 +1,85 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+Documents a collection method
+
+    :param section: The section to write to
+
+    :param resource_name: The name of the resource
+
+    :param action_name: The name of collection action. Currently only
+        can be all, filter, limit, or page_size
+
+    :param event_emitter: The event emitter to use to emit events
+
+    :param collection_model: The model of the collection
+
+    :param service_model: The model of the service
+
+    :param include_signature: Whether or not to include the signature.
+        It is useful for generating docstrings.
+    
+=== parse rest
+short_description: 'Documents a collection method'
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringParam
+  description: 'The section to write to'
+  kind: param
+  key: 'param'
+  arg_name: 'section'
+  is_optional: False
+- DocstringParam
+  description: 'The name of the resource'
+  kind: param
+  key: 'param'
+  arg_name: 'resource_name'
+  is_optional: False
+- DocstringParam
+  description: |
+    The name of collection action. Currently only
+    can be all, filter, limit, or page_size
+  kind: param
+  key: 'param'
+  arg_name: 'action_name'
+  is_optional: False
+- DocstringParam
+  description: 'The event emitter to use to emit events'
+  kind: param
+  key: 'param'
+  arg_name: 'event_emitter'
+  is_optional: False
+- DocstringParam
+  description: 'The model of the collection'
+  kind: param
+  key: 'param'
+  arg_name: 'collection_model'
+  is_optional: False
+- DocstringParam
+  description: 'The model of the service'
+  kind: param
+  key: 'param'
+  arg_name: 'service_model'
+  is_optional: False
+- DocstringParam
+  description: |
+    Whether or not to include the signature.
+    It is useful for generating docstrings.
+  kind: param
+  key: 'param'
+  arg_name: 'include_signature'
+  is_optional: False
+=== detect
+rest
+=== compose rest
+Documents a collection method
+
+:param section: The section to write to
+:param resource_name: The name of the resource
+:param action_name: The name of collection action. Currently only
+    can be all, filter, limit, or page_size
+:param event_emitter: The event emitter to use to emit events
+:param collection_model: The model of the collection
+:param service_model: The model of the service
+:param include_signature: Whether or not to include the signature.
+    It is useful for generating docstrings.

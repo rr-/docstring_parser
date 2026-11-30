@@ -1,0 +1,17 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Supported kw arguments are: ``dblink`` to reflect via a db link;
+        ``oracle_resolve_synonyms`` to resolve names to synonyms
+        
+=== parse rest
+short_description: |
+  Supported kw arguments are: ``dblink`` to reflect via a db link;
+  ``oracle_resolve_synonyms`` to resolve names to synonyms
+blank_after_short_description: False
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Supported kw arguments are: ``dblink`` to reflect via a db link;
+``oracle_resolve_synonyms`` to resolve names to synonyms

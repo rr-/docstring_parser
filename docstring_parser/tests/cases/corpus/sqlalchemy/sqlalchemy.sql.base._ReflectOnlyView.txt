@@ -1,0 +1,27 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+A read-only dictionary view of reflection-only dialect-level
+    arguments, keyed to <dialectname>, then <argument_name>.
+
+    A dialect name that has no reflection-only arguments present returns
+    an empty mapping.
+
+    
+=== parse rest
+short_description: |
+  A read-only dictionary view of reflection-only dialect-level
+  arguments, keyed to <dialectname>, then <argument_name>.
+long_description: |
+  A dialect name that has no reflection-only arguments present returns
+  an empty mapping.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+A read-only dictionary view of reflection-only dialect-level
+arguments, keyed to <dialectname>, then <argument_name>.
+
+A dialect name that has no reflection-only arguments present returns
+an empty mapping.

@@ -1,0 +1,30 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+Loads the ShardedOptimizer state.
+
+        Args:
+            state_dict (dict): ShardedOptimizer state. Should be an object returned
+                from a call to :meth:`state_dict`.
+        
+=== parse google
+short_description: 'Loads the ShardedOptimizer state.'
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+- DocstringParam
+  description: |
+    ShardedOptimizer state. Should be an object returned
+    from a call to :meth:`state_dict`.
+  kind: param
+  key: 'param'
+  arg_name: 'state_dict'
+  type_name: 'dict'
+  is_optional: False
+=== detect
+google
+=== compose google
+Loads the ShardedOptimizer state.
+
+Args:
+    state_dict (dict): ShardedOptimizer state. Should be an object returned
+        from a call to :meth:`state_dict`.

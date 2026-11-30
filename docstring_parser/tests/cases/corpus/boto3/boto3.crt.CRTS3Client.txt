@@ -1,0 +1,30 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+    This wrapper keeps track of our underlying CRT client, the lock used to
+    acquire it and the region we've used to instantiate the client.
+
+    Due to limitations in the existing CRT interfaces, we can only make calls
+    in a single region and does not support redirects. We track the region to
+    ensure we don't use the CRT client when a successful request cannot be made.
+    
+=== parse rest
+short_description: |
+  This wrapper keeps track of our underlying CRT client, the lock used to
+  acquire it and the region we've used to instantiate the client.
+long_description: |
+  Due to limitations in the existing CRT interfaces, we can only make calls
+  in a single region and does not support redirects. We track the region to
+  ensure we don't use the CRT client when a successful request cannot be made.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+This wrapper keeps track of our underlying CRT client, the lock used to
+acquire it and the region we've used to instantiate the client.
+
+Due to limitations in the existing CRT interfaces, we can only make calls
+in a single region and does not support redirects. We track the region to
+ensure we don't use the CRT client when a successful request cannot be made.

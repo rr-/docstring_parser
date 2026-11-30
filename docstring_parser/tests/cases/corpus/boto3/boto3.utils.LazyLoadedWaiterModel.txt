@@ -1,0 +1,31 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+A lazily loaded waiter model
+
+    This does not load the service waiter model until an attempt is made
+    to retrieve the waiter model for a specific waiter. This is helpful
+    in docstring generation where we do not need to actually need to grab
+    the waiter-2.json until it is accessed through a ``get_waiter`` call
+    when the docstring is generated/accessed.
+    
+=== parse rest
+short_description: 'A lazily loaded waiter model'
+long_description: |
+  This does not load the service waiter model until an attempt is made
+  to retrieve the waiter model for a specific waiter. This is helpful
+  in docstring generation where we do not need to actually need to grab
+  the waiter-2.json until it is accessed through a ``get_waiter`` call
+  when the docstring is generated/accessed.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+A lazily loaded waiter model
+
+This does not load the service waiter model until an attempt is made
+to retrieve the waiter model for a specific waiter. This is helpful
+in docstring generation where we do not need to actually need to grab
+the waiter-2.json until it is accessed through a ``get_waiter`` call
+when the docstring is generated/accessed.

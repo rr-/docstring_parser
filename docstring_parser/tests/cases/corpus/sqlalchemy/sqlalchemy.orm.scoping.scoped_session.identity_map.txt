@@ -1,0 +1,18 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Proxy for the :attr:`_orm.Session.identity_map` attribute
+        on behalf of the :class:`_orm.scoping.scoped_session` class.
+
+        
+=== parse rest
+short_description: |
+  Proxy for the :attr:`_orm.Session.identity_map` attribute
+  on behalf of the :class:`_orm.scoping.scoped_session` class.
+blank_after_short_description: False
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Proxy for the :attr:`_orm.Session.identity_map` attribute
+on behalf of the :class:`_orm.scoping.scoped_session` class.

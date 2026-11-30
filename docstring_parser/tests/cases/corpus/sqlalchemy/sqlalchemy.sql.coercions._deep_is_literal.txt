@@ -1,0 +1,30 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Return whether or not the element is a "literal" in the context
+    of a SQL expression construct.
+
+    does a deeper more esoteric check than _is_literal.   is used
+    for lambda elements that have to distinguish values that would
+    be bound vs. not without any context.
+
+    
+=== parse rest
+short_description: |
+  Return whether or not the element is a "literal" in the context
+  of a SQL expression construct.
+long_description: |
+  does a deeper more esoteric check than _is_literal.   is used
+  for lambda elements that have to distinguish values that would
+  be bound vs. not without any context.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Return whether or not the element is a "literal" in the context
+of a SQL expression construct.
+
+does a deeper more esoteric check than _is_literal.   is used
+for lambda elements that have to distinguish values that would
+be bound vs. not without any context.

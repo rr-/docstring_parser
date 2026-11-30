@@ -1,0 +1,25 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+Creates a condition where the attribute is in the value,
+
+        :type value: list
+        :param value: The value that the attribute is in.
+        
+=== parse rest
+short_description: 'Creates a condition where the attribute is in the value,'
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringParam
+  description: 'The value that the attribute is in.'
+  kind: param
+  key: 'param'
+  arg_name: 'value'
+  type_name: 'list'
+  is_optional: False
+=== detect
+rest
+=== compose rest
+Creates a condition where the attribute is in the value,
+
+:param list value: The value that the attribute is in.

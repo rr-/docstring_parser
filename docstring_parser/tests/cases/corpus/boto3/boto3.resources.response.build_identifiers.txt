@@ -1,0 +1,79 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+    Builds a mapping of identifier names to values based on the
+    identifier source location, type, and target. Identifier
+    values may be scalars or lists depending on the source type
+    and location.
+
+    :type identifiers: list
+    :param identifiers: List of :py:class:`~boto3.resources.model.Parameter`
+                        definitions
+    :type parent: ServiceResource
+    :param parent: The resource instance to which this action is attached.
+    :type params: dict
+    :param params: Request parameters sent to the service.
+    :type raw_response: dict
+    :param raw_response: Low-level operation response.
+    :rtype: list
+    :return: An ordered list of ``(name, value)`` identifier tuples.
+    
+=== parse rest
+short_description: |
+  Builds a mapping of identifier names to values based on the
+  identifier source location, type, and target. Identifier
+  values may be scalars or lists depending on the source type
+  and location.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringParam
+  description: |
+    List of :py:class:`~boto3.resources.model.Parameter`
+    definitions
+  kind: param
+  key: 'param'
+  arg_name: 'identifiers'
+  type_name: 'list'
+  is_optional: False
+- DocstringParam
+  description: 'The resource instance to which this action is attached.'
+  kind: param
+  key: 'param'
+  arg_name: 'parent'
+  type_name: 'ServiceResource'
+  is_optional: False
+- DocstringParam
+  description: 'Request parameters sent to the service.'
+  kind: param
+  key: 'param'
+  arg_name: 'params'
+  type_name: 'dict'
+  is_optional: False
+- DocstringParam
+  description: 'Low-level operation response.'
+  kind: param
+  key: 'param'
+  arg_name: 'raw_response'
+  type_name: 'dict'
+  is_optional: False
+- DocstringReturns
+  description: 'An ordered list of ``(name, value)`` identifier tuples.'
+  kind: returns
+  key: 'return'
+  type_name: 'list'
+  is_generator: False
+=== detect
+rest
+=== compose rest
+Builds a mapping of identifier names to values based on the
+identifier source location, type, and target. Identifier
+values may be scalars or lists depending on the source type
+and location.
+
+:param list identifiers: List of :py:class:`~boto3.resources.model.Parameter`
+    definitions
+:param ServiceResource parent: The resource instance to which this action is attached.
+:param dict params: Request parameters sent to the service.
+:param dict raw_response: Low-level operation response.
+:return list: An ordered list of ``(name, value)`` identifier tuples.

@@ -1,0 +1,39 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Executes a SQL statement construct and returns a scalar object.
+
+        This method is shorthand for invoking the
+        :meth:`_engine.Result.scalar` method after invoking the
+        :meth:`_engine.Connection.execute` method.  Parameters are equivalent.
+
+        :return: a scalar Python value representing the first column of the
+         first row returned.
+
+        
+=== parse rest
+short_description: 'Executes a SQL statement construct and returns a scalar object.'
+long_description: |
+  This method is shorthand for invoking the
+  :meth:`_engine.Result.scalar` method after invoking the
+  :meth:`_engine.Connection.execute` method.  Parameters are equivalent.
+blank_after_short_description: True
+blank_after_long_description: True
+style: rest
+- DocstringReturns
+  description: |
+    a scalar Python value representing the first column of the
+    first row returned.
+  kind: returns
+  key: 'return'
+  is_generator: False
+=== detect
+rest
+=== compose rest
+Executes a SQL statement construct and returns a scalar object.
+
+This method is shorthand for invoking the
+:meth:`_engine.Result.scalar` method after invoking the
+:meth:`_engine.Connection.execute` method.  Parameters are equivalent.
+
+:return: a scalar Python value representing the first column of the
+    first row returned.

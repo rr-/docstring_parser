@@ -1,0 +1,23 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+
+    This is the metadata for a DTensor that is used to transfer checkpoints.
+    It contains the metadata for the local tensor and the spec of the DTensor.
+
+    This must be pickleable so that it can be sent over the wire.
+    
+=== parse google
+short_description: |
+  This is the metadata for a DTensor that is used to transfer checkpoints.
+  It contains the metadata for the local tensor and the spec of the DTensor.
+long_description: 'This must be pickleable so that it can be sent over the wire.'
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+This is the metadata for a DTensor that is used to transfer checkpoints.
+It contains the metadata for the local tensor and the spec of the DTensor.
+
+This must be pickleable so that it can be sent over the wire.

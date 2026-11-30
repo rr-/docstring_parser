@@ -1,0 +1,26 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+Helper method to determine which parameters to ignore for actions
+
+    :returns: A list of the parameter names that does not need to be
+        included in a resource's method call for documentation purposes.
+    
+=== parse rest
+short_description: 'Helper method to determine which parameters to ignore for actions'
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringReturns
+  description: |
+    A list of the parameter names that does not need to be
+    included in a resource's method call for documentation purposes.
+  kind: returns
+  key: 'returns'
+  is_generator: False
+=== detect
+rest
+=== compose rest
+Helper method to determine which parameters to ignore for actions
+
+:returns: A list of the parameter names that does not need to be
+    included in a resource's method call for documentation purposes.

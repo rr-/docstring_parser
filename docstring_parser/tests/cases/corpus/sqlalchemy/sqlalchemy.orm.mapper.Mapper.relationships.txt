@@ -1,0 +1,72 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+A namespace of all :class:`.Relationship` properties
+        maintained by this :class:`_orm.Mapper`.
+
+        .. warning::
+
+            the :attr:`_orm.Mapper.relationships` accessor namespace is an
+            instance of :class:`.OrderedProperties`.  This is
+            a dictionary-like object which includes a small number of
+            named methods such as :meth:`.OrderedProperties.items`
+            and :meth:`.OrderedProperties.values`.  When
+            accessing attributes dynamically, favor using the dict-access
+            scheme, e.g. ``mapper.relationships[somename]`` over
+            ``getattr(mapper.relationships, somename)`` to avoid name
+            collisions.
+
+        .. seealso::
+
+            :attr:`_orm.Mapper.attrs` - namespace of all
+            :class:`.MapperProperty`
+            objects.
+
+        
+=== parse rest
+short_description: |
+  A namespace of all :class:`.Relationship` properties
+  maintained by this :class:`_orm.Mapper`.
+long_description: |
+  .. warning::
+  
+      the :attr:`_orm.Mapper.relationships` accessor namespace is an
+      instance of :class:`.OrderedProperties`.  This is
+      a dictionary-like object which includes a small number of
+      named methods such as :meth:`.OrderedProperties.items`
+      and :meth:`.OrderedProperties.values`.  When
+      accessing attributes dynamically, favor using the dict-access
+      scheme, e.g. ``mapper.relationships[somename]`` over
+      ``getattr(mapper.relationships, somename)`` to avoid name
+      collisions.
+  
+  .. seealso::
+  
+      :attr:`_orm.Mapper.attrs` - namespace of all
+      :class:`.MapperProperty`
+      objects.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+A namespace of all :class:`.Relationship` properties
+maintained by this :class:`_orm.Mapper`.
+
+.. warning::
+
+    the :attr:`_orm.Mapper.relationships` accessor namespace is an
+    instance of :class:`.OrderedProperties`.  This is
+    a dictionary-like object which includes a small number of
+    named methods such as :meth:`.OrderedProperties.items`
+    and :meth:`.OrderedProperties.values`.  When
+    accessing attributes dynamically, favor using the dict-access
+    scheme, e.g. ``mapper.relationships[somename]`` over
+    ``getattr(mapper.relationships, somename)`` to avoid name
+    collisions.
+
+.. seealso::
+
+    :attr:`_orm.Mapper.attrs` - namespace of all
+    :class:`.MapperProperty`
+    objects.

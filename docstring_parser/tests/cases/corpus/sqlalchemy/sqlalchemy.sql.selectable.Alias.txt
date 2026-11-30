@@ -1,0 +1,53 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Represents an table or selectable alias (AS).
+
+    Represents an alias, as typically applied to any table or
+    sub-select within a SQL statement using the ``AS`` keyword (or
+    without the keyword on certain databases such as Oracle Database).
+
+    This object is constructed from the :func:`_expression.alias` module
+    level function as well as the :meth:`_expression.FromClause.alias`
+    method available
+    on all :class:`_expression.FromClause` subclasses.
+
+    .. seealso::
+
+        :meth:`_expression.FromClause.alias`
+
+    
+=== parse rest
+short_description: 'Represents an table or selectable alias (AS).'
+long_description: |
+  Represents an alias, as typically applied to any table or
+  sub-select within a SQL statement using the ``AS`` keyword (or
+  without the keyword on certain databases such as Oracle Database).
+  
+  This object is constructed from the :func:`_expression.alias` module
+  level function as well as the :meth:`_expression.FromClause.alias`
+  method available
+  on all :class:`_expression.FromClause` subclasses.
+  
+  .. seealso::
+  
+      :meth:`_expression.FromClause.alias`
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Represents an table or selectable alias (AS).
+
+Represents an alias, as typically applied to any table or
+sub-select within a SQL statement using the ``AS`` keyword (or
+without the keyword on certain databases such as Oracle Database).
+
+This object is constructed from the :func:`_expression.alias` module
+level function as well as the :meth:`_expression.FromClause.alias`
+method available
+on all :class:`_expression.FromClause` subclasses.
+
+.. seealso::
+
+    :meth:`_expression.FromClause.alias`

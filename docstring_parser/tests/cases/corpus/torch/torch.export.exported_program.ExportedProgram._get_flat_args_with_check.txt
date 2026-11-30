@@ -1,0 +1,54 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+Flatten args, kwargs using pytree, then, check specs.
+
+        Args:
+            args: List[Any] original args passed to __call__
+            kwargs: Dict[str, Any] original kwargs passed to __call
+
+        Returns:
+            A tuple of (flat_args, received_spec)
+            flat_args is flattened args / kwargs
+            received_spec is the pytree spec produced while flattening the
+            tuple (args, kwargs)
+        
+=== parse google
+short_description: 'Flatten args, kwargs using pytree, then, check specs.'
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+- DocstringParam
+  description: 'List[Any] original args passed to __call__'
+  kind: param
+  key: 'param'
+  arg_name: 'args'
+  is_optional: False
+- DocstringParam
+  description: 'Dict[str, Any] original kwargs passed to __call'
+  kind: param
+  key: 'param'
+  arg_name: 'kwargs'
+  is_optional: False
+- DocstringReturns
+  description: |
+    A tuple of (flat_args, received_spec)
+    flat_args is flattened args / kwargs
+    received_spec is the pytree spec produced while flattening the
+    tuple (args, kwargs)
+  kind: returns
+  key: 'returns'
+  is_generator: False
+=== detect
+google
+=== compose google
+Flatten args, kwargs using pytree, then, check specs.
+
+Args:
+    args: List[Any] original args passed to __call__
+    kwargs: Dict[str, Any] original kwargs passed to __call
+
+Returns:
+    A tuple of (flat_args, received_spec)
+    flat_args is flattened args / kwargs
+    received_spec is the pytree spec produced while flattening the
+    tuple (args, kwargs)

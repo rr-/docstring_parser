@@ -1,0 +1,25 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+Pre-activation (v2) bottleneck block.
+    Follows the implementation of "Identity Mappings in Deep Residual Networks":
+    https://github.com/KaimingHe/resnet-1k-layers/blob/master/resnet-pre-act.lua
+
+    Except it puts the stride on 3x3 conv when available.
+    
+=== parse google
+short_description: |
+  Pre-activation (v2) bottleneck block.
+  Follows the implementation of "Identity Mappings in Deep Residual Networks":
+  https://github.com/KaimingHe/resnet-1k-layers/blob/master/resnet-pre-act.lua
+long_description: 'Except it puts the stride on 3x3 conv when available.'
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+Pre-activation (v2) bottleneck block.
+Follows the implementation of "Identity Mappings in Deep Residual Networks":
+https://github.com/KaimingHe/resnet-1k-layers/blob/master/resnet-pre-act.lua
+
+Except it puts the stride on 3x3 conv when available.

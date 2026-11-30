@@ -1,0 +1,25 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+Barrier bound to the current accelerator device.
+
+    Passing `device_ids` is required when the process group was initialized without a
+    `device_id`; with it, the call is a no-op compared to plain `barrier()`. Safe to call
+    when torch.distributed has not been initialized — returns immediately.
+    
+=== parse google
+short_description: 'Barrier bound to the current accelerator device.'
+long_description: |
+  Passing `device_ids` is required when the process group was initialized without a
+  `device_id`; with it, the call is a no-op compared to plain `barrier()`. Safe to call
+  when torch.distributed has not been initialized — returns immediately.
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+Barrier bound to the current accelerator device.
+
+Passing `device_ids` is required when the process group was initialized without a
+`device_id`; with it, the call is a no-op compared to plain `barrier()`. Safe to call
+when torch.distributed has not been initialized — returns immediately.

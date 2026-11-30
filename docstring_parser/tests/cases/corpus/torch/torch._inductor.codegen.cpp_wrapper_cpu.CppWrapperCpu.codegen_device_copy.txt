@@ -1,0 +1,16 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+This function is overridden by cpp_wrapper_cpu_array_ref, so we don't need to
+        handle cases where dst is not an AtenTensorHandle.
+=== parse google
+short_description: |
+  This function is overridden by cpp_wrapper_cpu_array_ref, so we don't need to
+  handle cases where dst is not an AtenTensorHandle.
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+This function is overridden by cpp_wrapper_cpu_array_ref, so we don't need to
+handle cases where dst is not an AtenTensorHandle.

@@ -1,0 +1,18 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+        Masks extracted features along time axis and/or along feature axis according to
+        [SpecAugment](https://huggingface.co/papers/1904.08779).
+        
+=== parse google
+short_description: |
+  Masks extracted features along time axis and/or along feature axis according to
+  [SpecAugment](https://huggingface.co/papers/1904.08779).
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+Masks extracted features along time axis and/or along feature axis according to
+[SpecAugment](https://huggingface.co/papers/1904.08779).
