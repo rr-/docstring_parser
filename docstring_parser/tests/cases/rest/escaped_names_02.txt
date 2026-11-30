@@ -1,0 +1,29 @@
+# Test parsing a name with an escaped trailing underscore, as SQLAlchemy
+# writes names that would otherwise be Python keywords.
+=== input
+Short.
+
+:param class\_: The class.
+:param set\_: The values.
+=== parse rest
+short_description: 'Short.'
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringParam
+  description: 'The class.'
+  kind: param
+  key: 'param'
+  arg_name: 'class_'
+  is_optional: False
+- DocstringParam
+  description: 'The values.'
+  kind: param
+  key: 'param'
+  arg_name: 'set_'
+  is_optional: False
+=== compose rest
+Short.
+
+:param class\_: The class.
+:param set\_: The values.
