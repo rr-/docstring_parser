@@ -1,0 +1,47 @@
+# Test parsing return types that start with a role, as SciPy writes them.
+=== input
+Short description
+
+Returns
+-------
+:class:`numpy.ndarray`
+    The array.
+B : :class:`numpy.ndarray`
+    The named array.
+:py:class:`int` or None
+    The count.
+=== parse numpydoc
+short_description: 'Short description'
+blank_after_short_description: True
+blank_after_long_description: False
+style: numpydoc
+- DocstringReturns
+  description: 'The array.'
+  kind: returns
+  key: 'returns'
+  type_name: ':class:`numpy.ndarray`'
+  is_generator: False
+- DocstringReturns
+  description: 'The named array.'
+  kind: returns
+  key: 'returns'
+  type_name: ':class:`numpy.ndarray`'
+  is_generator: False
+  return_name: 'B'
+- DocstringReturns
+  description: 'The count.'
+  kind: returns
+  key: 'returns'
+  type_name: ':py:class:`int` or None'
+  is_generator: False
+=== compose numpydoc
+Short description
+
+Returns
+-------
+:class:`numpy.ndarray`
+    The array.
+B : :class:`numpy.ndarray`
+    The named array.
+:py:class:`int` or None
+    The count.
