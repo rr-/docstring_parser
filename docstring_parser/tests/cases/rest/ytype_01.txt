@@ -18,7 +18,8 @@ style: rest
 === compose rest
 Short description.
 
-:yields int: Each value.
+:yields: Each value.
+:ytype: int
 === compose rest expanded
 Short description.
 

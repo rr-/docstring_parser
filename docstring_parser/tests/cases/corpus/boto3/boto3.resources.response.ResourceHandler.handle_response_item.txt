@@ -68,4 +68,5 @@ parameters and creating the appropriate resource instance.
 :param dict identifiers: Map of identifier names to value or values.
 :param resource_data: Data for resource attributes.
 :type resource_data: dict or None
-:return ServiceResource: New resource instance.
+:return: New resource instance.
+:rtype: ServiceResource

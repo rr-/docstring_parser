@@ -93,8 +93,10 @@ style: rest
 === compose rest
 :param int a: description
 :param int b: description
-:returns int: The return value
-:yield str: The yielded value
+:returns: The return value
+:rtype: int
+:yield: The yielded value
+:ytype: str
 :raises ValueError: If something goes wrong.
 :raises TypeError: If something else goes wrong.
 :raises IOError: If something else goes wrong.

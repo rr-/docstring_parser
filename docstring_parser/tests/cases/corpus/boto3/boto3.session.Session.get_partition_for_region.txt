@@ -36,4 +36,5 @@ Lists the partition name of a particular region.
 
 :param string region_name: Name of the region to list partition for (e.g.,
     us-east-1).
-:return string: Returns the respective partition name (e.g., aws).
+:return: Returns the respective partition name (e.g., aws).
+:rtype: string

@@ -51,4 +51,5 @@ like the following:
     }
 
 :param botocore.model.Shape shape: The underlying shape for this resource.
-:return dict: Mapping of resource attributes.
+:return: Mapping of resource attributes.
+:rtype: dict

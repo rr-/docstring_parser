@@ -26,4 +26,5 @@ rest
 Get a list of available services that can be loaded as low-level
 clients via :py:meth:`Session.client`.
 
-:return list: List of service names
+:return: List of service names
+:rtype: list

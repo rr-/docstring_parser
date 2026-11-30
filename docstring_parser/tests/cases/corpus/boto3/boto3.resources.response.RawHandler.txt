@@ -39,4 +39,5 @@ dictionary, optionally after performing a JMESPath search if one
 has been defined for the action.
 
 :param string search_path: JMESPath expression to search in the response
-:return dict: Service response
+:return: Service response
+:rtype: dict
