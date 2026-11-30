@@ -9,6 +9,13 @@ module_attr: int = 1
 """Description for module_attr"""
 
 
+class ModuleChild:
+    """A class whose attributes must stay out of the module's."""
+
+    module_attr = 2
+    """Description for ModuleChild.module_attr"""
+
+
 def test_from_module_attribute_docstrings() -> None:
     """Test the parse of attribute docstrings from a module."""
     docstring = parse_from_object(sys.modules[__name__])
@@ -20,6 +27,30 @@ def test_from_module_attribute_docstrings() -> None:
     assert docstring.attrs[0].arg_name == "module_attr"
     assert docstring.attrs[0].type_name == "int"
     assert docstring.attrs[0].description == "Description for module_attr"
+
+
+def test_from_class_skips_nested_class_attributes() -> None:
+    """Test that a nested class keeps its attributes to itself."""
+
+    class Outer:
+        value = 1
+        """The outer value."""
+
+        class Inner:
+            value = 2
+            """The inner value."""
+            inner_only = 3
+            """Inner only."""
+
+        last = 4
+        """The last outer attribute."""
+
+    outer = parse_from_object(Outer)
+    assert list(outer.attrs_by_name) == ["value", "last"]
+    assert outer.attrs_by_name["value"].description == "The outer value."
+    inner = parse_from_object(Outer.Inner)
+    assert list(inner.attrs_by_name) == ["value", "inner_only"]
+    assert inner.attrs_by_name["value"].description == "The inner value."
 
 
 def test_from_class_attribute_docstrings() -> None:
