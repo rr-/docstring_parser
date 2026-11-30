@@ -20,10 +20,13 @@ from docstring_parser.tests.generated import generated_inputs
 
 CASES = sorted(CASES_DIR.rglob("*.txt"))
 WORD = re.compile(r"\w+")
+# Backslashes before a word character, as in an escaped name such as
+# ``class\\_``, which parses as ``class_``, or in a dump's repr.
+ESCAPES = re.compile(r"\\+(?=\w)")
 
 
 def _words(text: str) -> T.Set[str]:
-    return set(WORD.findall(text))
+    return set(WORD.findall(ESCAPES.sub("", text)))
 
 
 # Words a style reads as syntax rather than keeping: section titles, the
