@@ -1,6 +1,9 @@
 """Test for utility functions."""
 
-from docstring_parser.common import DocstringReturns
+import pytest
+
+from docstring_parser import parse
+from docstring_parser.common import DocstringParam, DocstringReturns
 from docstring_parser.util import combine_docstrings
 
 
@@ -62,3 +65,35 @@ def test_combine_docstrings() -> None:
         ":param arg_c: fun2\n"
         ":param arg_e: fun2"
     )
+
+
+@pytest.mark.parametrize(
+    "excluded",
+    [
+        (DocstringParam,),
+        (DocstringReturns,),
+        (DocstringParam, DocstringReturns),
+    ],
+)
+@pytest.mark.parametrize("iterator", [False, True])
+def test_combine_docstrings_exclude(excluded: tuple, iterator: bool) -> None:
+    """Test that every excluded type stays out, on each use."""
+
+    def source(value):
+        """Source.
+
+        :param value: The value.
+        :return: The result.
+        """
+
+    decorator = combine_docstrings(
+        source, exclude=iter(excluded) if iterator else excluded
+    )
+    for _ in range(2):
+
+        def wrapped(value):
+            pass
+
+        doc = parse(decorator(wrapped).__doc__ or "")
+        assert bool(doc.params) == (DocstringParam not in excluded)
+        assert bool(doc.many_returns) == (DocstringReturns not in excluded)
