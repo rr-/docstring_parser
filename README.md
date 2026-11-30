@@ -43,12 +43,12 @@ description, and lists a problem for each part, with its line:
 >>> from docstring_parser import try_parse
 >>>
 >>> result = try_parse(
-...     "Short.\n\nArgs:\n    x: X.\n    no colon here\n", "google"
+...     "Short.\n\nArgs:\n    x (int) the x.\n    y: Y.\n", "google"
 ... )
 >>> result.docstring.params[0].arg_name
-'x'
+'y'
 >>> result.problems
-[Problem(line=5, code='missing-colon', message="Expected a colon in 'no colon here'.")]
+[Problem(line=4, code='missing-colon', message="Expected a colon in 'x (int) the x.'.")]
 ```
 
 A problem's `code` names what is wrong and stays the same between versions,
