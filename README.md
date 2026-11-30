@@ -55,6 +55,9 @@ A problem's `code` names what is wrong and stays the same between versions,
 while its message may change. The `Problem` class documents every code.
 
 Read [API Documentation](https://rr-.github.io/docstring_parser/).
+[BEHAVIOR.md](BEHAVIOR.md) states what the output promises and lists every
+problem code, and [MIGRATING.md](MIGRATING.md) says what to change for each
+breaking change since 0.18.
 
 # Custom sections
 
@@ -112,16 +115,8 @@ and each takes `sections` and has a `parse(text)` method:
 'keyword'
 ```
 
-These replace the ways parsers used to be customised. The attributes and
-methods those used are gone or private now, and may change in any release:
-
-| Instead of | Use |
-| --- | --- |
-| overriding `GoogleParser._setup` to set `titles_re` | `SectionSpec` titles, with `bare=True` for titles with no colon |
-| overriding `numpydoc.Section.title_pattern` | `SectionSpec` titles, with `bare=True` for titles with no underline |
-| replacing `numpydoc.KV_REGEX` | `parse_item` |
-| overriding `GoogleParser._build_meta`, `numpydoc.Section.parse` or `numpydoc._KVSection._parse_item` | `parse_item` |
-| changing `google.DEFAULT_SECTIONS` or `numpydoc.DEFAULT_SECTIONS` | passing `sections` |
+These replace the ways parsers used to be customised by overriding
+their internals; [MIGRATING.md](MIGRATING.md) lists what replaces each.
 
 # Installation
 
