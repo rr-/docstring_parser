@@ -21,6 +21,7 @@
 - General: Apply every `exclude` type in `combine_docstrings`, params too, on each use
 - General: Leave nested class attributes out of `parse_from_object()`
 - General: Prefer the wrapper's params in `combine_docstrings`, then the rightmost source's
+- General: Keep `*args` and `**kwargs` documented in `combine_docstrings`
 - General: Give every meta a `kind` that tells what it documents
 - General: Compose items by `kind`, so hand-made metas may need `kind=`
 - General: Add `docstring_parser.sections`, whose `SectionSpec` declares sections for any style

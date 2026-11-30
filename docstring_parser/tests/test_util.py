@@ -119,3 +119,64 @@ def test_combine_docstrings_param_precedence() -> None:
     params = parse(wrapped.__doc__ or "").params_by_name
     assert params["value"].description == "wrapped value"
     assert params["fallback"].description == "second fallback"
+
+
+@pytest.mark.parametrize(
+    ("source_doc", "arg_prefix", "kw_prefix"),
+    [
+        (
+            ":param unused: Not part of the target signature.\n"
+            ":param args: Positional values.\n"
+            ":param kwargs: Named values.\n",
+            "",
+            "",
+        ),
+        (
+            ":param unused: Not part of the target signature.\n"
+            ":param *args: Positional values.\n"
+            ":param **kwargs: Named values.\n",
+            "*",
+            "**",
+        ),
+        (
+            "Args:\n"
+            "    unused: Not part of the target signature.\n"
+            "    *args: Positional values.\n"
+            "    **kwargs: Named values.\n",
+            "*",
+            "**",
+        ),
+        (
+            "Parameters\n"
+            "----------\n"
+            "unused\n"
+            "    Not part of the target signature.\n"
+            "*args\n"
+            "    Positional values.\n"
+            "**kwargs\n"
+            "    Named values.\n",
+            "*",
+            "**",
+        ),
+    ],
+    ids=["rest", "rest-starred", "google", "numpydoc"],
+)
+def test_combine_docstrings_variadic_params(
+    source_doc: str, arg_prefix: str, kw_prefix: str
+) -> None:
+    """Test that *args and **kwargs keep their documentation."""
+
+    def source(unused, *args, **kwargs):
+        pass
+
+    source.__doc__ = source_doc
+
+    @combine_docstrings(source)
+    def wrapped(*args, **kwargs):
+        pass
+
+    params = parse(wrapped.__doc__ or "").params
+    assert [(param.arg_name, param.description) for param in params] == [
+        (arg_prefix + "args", "Positional values."),
+        (kw_prefix + "kwargs", "Named values."),
+    ]
