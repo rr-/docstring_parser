@@ -1,0 +1,44 @@
+# Test composing an empty return field typed by an rtype field, as
+# PyCharm's stubs write it.
+=== input
+Short description
+
+:param x: description 1
+:type x: int
+:return:
+:rtype: int
+=== parse rest
+short_description: 'Short description'
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringParam
+  description: 'description 1'
+  kind: param
+  key: 'param'
+  arg_name: 'x'
+  type_name: 'int'
+  is_optional: False
+- DocstringReturns
+  kind: returns
+  key: 'return'
+  type_name: 'int'
+  is_generator: False
+=== compose rest
+Short description
+
+:param int x: description 1
+:return int:
+=== compose rest clean
+Short description
+
+:param int x: description 1
+:return int:
+=== compose rest expanded
+Short description
+
+:param x:
+    description 1
+:type x: int
+:return:
+:rtype: int

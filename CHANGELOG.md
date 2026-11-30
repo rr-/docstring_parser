@@ -65,6 +65,7 @@
 - ReST: Unescape types and `.. attribute::` names, and escape a trailing `_`
 - ReST: Read `:key:` as a param, and `:kwarg:` and `:kwparam:` as keywords
 - ReST: Ignore an empty `:rtype:` or `:ytype:` instead of giving an empty type
+- ReST: Compose an empty `:return:` field typed by `:rtype:` instead of dropping it
 - Google: Parse union return and yield types such as `dict[str, int] | None` (thanks to @binggao1230)
 - Google: Parse param types without slow regex backtracking
 - Google: Parse docstrings that open with a section title (thanks to @HardMax71)

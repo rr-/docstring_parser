@@ -737,9 +737,17 @@ def compose(
             if meta.return_name:
                 type_key += f" {_escape(meta.return_name)}"
 
-            if meta.description is None and meta.type_name:
+            if (
+                meta.description is None
+                and meta.type_name
+                and not (
+                    docstring.style == DocstringStyle.REST
+                    and _KIND_OF_FIELD.get(meta.key or "") is meta.kind
+                )
+            ):
                 # A type field alone, which reads back as a return with no
-                # description.
+                # description. One read from an empty return field, as
+                # PyCharm's stubs write, keeps the field, as below.
                 parts.append(_type_field(indent, type_key, meta.type_name))
             elif meta.return_name:
                 # ReST names a return value only in its type field, which
