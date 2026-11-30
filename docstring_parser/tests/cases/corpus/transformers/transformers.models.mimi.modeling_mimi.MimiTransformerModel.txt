@@ -1,0 +1,26 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+    Transformer decoder consisting of *config.num_hidden_layers* layers. Each layer is a [`MimiTransformerLayer`]
+
+    Args:
+        config: MimiConfig
+    
+=== parse google
+short_description: 'Transformer decoder consisting of *config.num_hidden_layers* layers. Each layer is a [`MimiTransformerLayer`]'
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+- DocstringParam
+  description: 'MimiConfig'
+  kind: param
+  key: 'param'
+  arg_name: 'config'
+  is_optional: False
+=== detect
+google
+=== compose google
+Transformer decoder consisting of *config.num_hidden_layers* layers. Each layer is a [`MimiTransformerLayer`]
+
+Args:
+    config: MimiConfig

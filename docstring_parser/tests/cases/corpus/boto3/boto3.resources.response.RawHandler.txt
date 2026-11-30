@@ -1,0 +1,42 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+    A raw action response handler. This passed through the response
+    dictionary, optionally after performing a JMESPath search if one
+    has been defined for the action.
+
+    :type search_path: string
+    :param search_path: JMESPath expression to search in the response
+    :rtype: dict
+    :return: Service response
+    
+=== parse rest
+short_description: |
+  A raw action response handler. This passed through the response
+  dictionary, optionally after performing a JMESPath search if one
+  has been defined for the action.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringParam
+  description: 'JMESPath expression to search in the response'
+  kind: param
+  key: 'param'
+  arg_name: 'search_path'
+  type_name: 'string'
+  is_optional: False
+- DocstringReturns
+  description: 'Service response'
+  kind: returns
+  key: 'return'
+  type_name: 'dict'
+  is_generator: False
+=== detect
+rest
+=== compose rest
+A raw action response handler. This passed through the response
+dictionary, optionally after performing a JMESPath search if one
+has been defined for the action.
+
+:param string search_path: JMESPath expression to search in the response
+:return dict: Service response

@@ -1,0 +1,98 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+    A session stores configuration state and allows you to create service
+    clients and resources.
+
+    :type aws_access_key_id: string
+    :param aws_access_key_id: AWS access key ID
+    :type aws_secret_access_key: string
+    :param aws_secret_access_key: AWS secret access key
+    :type aws_session_token: string
+    :param aws_session_token: AWS temporary session token
+    :type region_name: string
+    :param region_name: Default region when creating new connections
+    :type botocore_session: botocore.session.Session
+    :param botocore_session: Use this Botocore session instead of creating
+                             a new default one.
+    :type profile_name: string
+    :param profile_name: The name of a profile to use. If not given, then
+                         the default profile is used.
+    :type aws_account_id: string
+    :param aws_account_id: AWS account ID
+    
+=== parse rest
+short_description: |
+  A session stores configuration state and allows you to create service
+  clients and resources.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringParam
+  description: 'AWS access key ID'
+  kind: param
+  key: 'param'
+  arg_name: 'aws_access_key_id'
+  type_name: 'string'
+  is_optional: False
+- DocstringParam
+  description: 'AWS secret access key'
+  kind: param
+  key: 'param'
+  arg_name: 'aws_secret_access_key'
+  type_name: 'string'
+  is_optional: False
+- DocstringParam
+  description: 'AWS temporary session token'
+  kind: param
+  key: 'param'
+  arg_name: 'aws_session_token'
+  type_name: 'string'
+  is_optional: False
+- DocstringParam
+  description: 'Default region when creating new connections'
+  kind: param
+  key: 'param'
+  arg_name: 'region_name'
+  type_name: 'string'
+  is_optional: False
+- DocstringParam
+  description: |
+    Use this Botocore session instead of creating
+    a new default one.
+  kind: param
+  key: 'param'
+  arg_name: 'botocore_session'
+  type_name: 'botocore.session.Session'
+  is_optional: False
+- DocstringParam
+  description: |
+    The name of a profile to use. If not given, then
+    the default profile is used.
+  kind: param
+  key: 'param'
+  arg_name: 'profile_name'
+  type_name: 'string'
+  is_optional: False
+- DocstringParam
+  description: 'AWS account ID'
+  kind: param
+  key: 'param'
+  arg_name: 'aws_account_id'
+  type_name: 'string'
+  is_optional: False
+=== detect
+rest
+=== compose rest
+A session stores configuration state and allows you to create service
+clients and resources.
+
+:param string aws_access_key_id: AWS access key ID
+:param string aws_secret_access_key: AWS secret access key
+:param string aws_session_token: AWS temporary session token
+:param string region_name: Default region when creating new connections
+:param botocore.session.Session botocore_session: Use this Botocore session instead of creating
+    a new default one.
+:param string profile_name: The name of a profile to use. If not given, then
+    the default profile is used.
+:param string aws_account_id: AWS account ID

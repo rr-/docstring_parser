@@ -1,0 +1,30 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+        image_seq_len (`int`, *optional*, defaults to 64):
+            The length of the image sequence i.e. the number of <image> tokens per image in the input.
+        visual_prompt_prefix (`str`, *optional*):
+            A string that gets tokenized and prepended to the image tokens.
+        query_prefix (`str`, *optional*):
+            A prefix to be used for the query.
+        
+=== parse google
+short_description: 'image_seq_len (`int`, *optional*, defaults to 64):'
+long_description: |
+      The length of the image sequence i.e. the number of <image> tokens per image in the input.
+  visual_prompt_prefix (`str`, *optional*):
+      A string that gets tokenized and prepended to the image tokens.
+  query_prefix (`str`, *optional*):
+      A prefix to be used for the query.
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+image_seq_len (`int`, *optional*, defaults to 64):
+    The length of the image sequence i.e. the number of <image> tokens per image in the input.
+visual_prompt_prefix (`str`, *optional*):
+    A string that gets tokenized and prepended to the image tokens.
+query_prefix (`str`, *optional*):
+    A prefix to be used for the query.

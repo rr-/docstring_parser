@@ -1,0 +1,44 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+Set `TransferConfig.use_threads` to `False` if file-like
+        object is in append mode.
+
+    :type config: boto3.s3.transfer.TransferConfig
+    :param config: The transfer configuration to be used when performing the
+        download.
+
+    :type fileobj: A file-like object
+    :param fileobj: A file-like object to inspect for append mode.
+    
+=== parse rest
+short_description: 'Set `TransferConfig.use_threads` to `False` if file-like'
+long_description: '    object is in append mode.'
+blank_after_short_description: False
+blank_after_long_description: True
+style: rest
+- DocstringParam
+  description: |
+    The transfer configuration to be used when performing the
+    download.
+  kind: param
+  key: 'param'
+  arg_name: 'config'
+  type_name: 'boto3.s3.transfer.TransferConfig'
+  is_optional: False
+- DocstringParam
+  description: 'A file-like object to inspect for append mode.'
+  kind: param
+  key: 'param'
+  arg_name: 'fileobj'
+  type_name: 'A file-like object'
+  is_optional: False
+=== detect
+rest
+=== compose rest
+Set `TransferConfig.use_threads` to `False` if file-like
+    object is in append mode.
+
+:param boto3.s3.transfer.TransferConfig config: The transfer configuration to be used when performing the
+    download.
+:param fileobj: A file-like object to inspect for append mode.
+:type fileobj: A file-like object

@@ -1,0 +1,25 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+The inferred computation dtype, or ``None`` if no single dtype
+        was inferred. Populated whenever TensorIterator can resolve a
+        common dtype -- under promotion flags, or when every input
+        already shares a dtype. ``None`` does not mean "promotion was
+        not requested"; it means inference produced no answer.
+=== parse google
+short_description: |
+  The inferred computation dtype, or ``None`` if no single dtype
+  was inferred. Populated whenever TensorIterator can resolve a
+  common dtype -- under promotion flags, or when every input
+  already shares a dtype. ``None`` does not mean "promotion was
+  not requested"; it means inference produced no answer.
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+The inferred computation dtype, or ``None`` if no single dtype
+was inferred. Populated whenever TensorIterator can resolve a
+common dtype -- under promotion flags, or when every input
+already shares a dtype. ``None`` does not mean "promotion was
+not requested"; it means inference produced no answer.

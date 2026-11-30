@@ -1,0 +1,99 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Construct a LONGTEXT.
+
+        :param charset: Optional, a column-level character set for this string
+          value.  Takes precedence to 'ascii' or 'unicode' short-hand.
+
+        :param collation: Optional, a column-level collation for this string
+          value.  Takes precedence to 'binary' short-hand.
+
+        :param ascii: Defaults to False: short-hand for the ``latin1``
+          character set, generates ASCII in schema.
+
+        :param unicode: Defaults to False: short-hand for the ``ucs2``
+          character set, generates UNICODE in schema.
+
+        :param national: Optional. If true, use the server's configured
+          national character set.
+
+        :param binary: Defaults to False: short-hand, pick the binary
+          collation type that matches the column's character set.  Generates
+          BINARY in schema.  This does not affect the type of data stored,
+          only the collation of character data.
+
+        
+=== parse rest
+short_description: 'Construct a LONGTEXT.'
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringParam
+  description: |
+    Optional, a column-level character set for this string
+    value.  Takes precedence to 'ascii' or 'unicode' short-hand.
+  kind: param
+  key: 'param'
+  arg_name: 'charset'
+  is_optional: False
+- DocstringParam
+  description: |
+    Optional, a column-level collation for this string
+    value.  Takes precedence to 'binary' short-hand.
+  kind: param
+  key: 'param'
+  arg_name: 'collation'
+  is_optional: False
+- DocstringParam
+  description: |
+    Defaults to False: short-hand for the ``latin1``
+    character set, generates ASCII in schema.
+  kind: param
+  key: 'param'
+  arg_name: 'ascii'
+  is_optional: False
+- DocstringParam
+  description: |
+    Defaults to False: short-hand for the ``ucs2``
+    character set, generates UNICODE in schema.
+  kind: param
+  key: 'param'
+  arg_name: 'unicode'
+  is_optional: False
+- DocstringParam
+  description: |
+    Optional. If true, use the server's configured
+    national character set.
+  kind: param
+  key: 'param'
+  arg_name: 'national'
+  is_optional: False
+- DocstringParam
+  description: |
+    Defaults to False: short-hand, pick the binary
+    collation type that matches the column's character set.  Generates
+    BINARY in schema.  This does not affect the type of data stored,
+    only the collation of character data.
+  kind: param
+  key: 'param'
+  arg_name: 'binary'
+  is_optional: False
+=== detect
+rest
+=== compose rest
+Construct a LONGTEXT.
+
+:param charset: Optional, a column-level character set for this string
+    value.  Takes precedence to 'ascii' or 'unicode' short-hand.
+:param collation: Optional, a column-level collation for this string
+    value.  Takes precedence to 'binary' short-hand.
+:param ascii: Defaults to False: short-hand for the ``latin1``
+    character set, generates ASCII in schema.
+:param unicode: Defaults to False: short-hand for the ``ucs2``
+    character set, generates UNICODE in schema.
+:param national: Optional. If true, use the server's configured
+    national character set.
+:param binary: Defaults to False: short-hand, pick the binary
+    collation type that matches the column's character set.  Generates
+    BINARY in schema.  This does not affect the type of data stored,
+    only the collation of character data.

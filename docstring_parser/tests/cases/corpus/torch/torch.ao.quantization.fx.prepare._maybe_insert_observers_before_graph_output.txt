@@ -1,0 +1,21 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+
+    If the output needs to be quantized and there are any nodes
+    in the output which are not already observed, inserts observers
+    for those nodes.
+    
+=== parse google
+short_description: |
+  If the output needs to be quantized and there are any nodes
+  in the output which are not already observed, inserts observers
+  for those nodes.
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+If the output needs to be quantized and there are any nodes
+in the output which are not already observed, inserts observers
+for those nodes.

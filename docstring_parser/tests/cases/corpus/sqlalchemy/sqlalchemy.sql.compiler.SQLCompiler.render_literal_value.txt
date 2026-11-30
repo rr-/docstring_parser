@@ -1,0 +1,32 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Render the value of a bind parameter as a quoted literal.
+
+        This is used for statement sections that do not accept bind parameters
+        on the target driver/database.
+
+        This should be implemented by subclasses using the quoting services
+        of the DBAPI.
+
+        
+=== parse rest
+short_description: 'Render the value of a bind parameter as a quoted literal.'
+long_description: |
+  This is used for statement sections that do not accept bind parameters
+  on the target driver/database.
+  
+  This should be implemented by subclasses using the quoting services
+  of the DBAPI.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Render the value of a bind parameter as a quoted literal.
+
+This is used for statement sections that do not accept bind parameters
+on the target driver/database.
+
+This should be implemented by subclasses using the quoting services
+of the DBAPI.

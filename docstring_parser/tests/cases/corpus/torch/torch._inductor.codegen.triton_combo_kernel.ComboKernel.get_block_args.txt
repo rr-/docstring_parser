@@ -1,0 +1,21 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+
+        Calculate blocks from sub_kernels and range_trees.
+        Update self.block_args, self.y_tree_list
+        Return the block args
+        
+=== parse google
+short_description: |
+  Calculate blocks from sub_kernels and range_trees.
+  Update self.block_args, self.y_tree_list
+  Return the block args
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+Calculate blocks from sub_kernels and range_trees.
+Update self.block_args, self.y_tree_list
+Return the block args

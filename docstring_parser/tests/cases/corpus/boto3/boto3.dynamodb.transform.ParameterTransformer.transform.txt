@@ -1,0 +1,60 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+Transforms the dynamodb input to or output from botocore
+
+        It applies a specified transformation whenever a specific shape name
+        is encountered while traversing the parameters in the dictionary.
+
+        :param params: The parameters structure to transform.
+        :param model: The operation model.
+        :param transformation: The function to apply the parameter
+        :param target_shape: The name of the shape to apply the
+            transformation to
+        
+=== parse rest
+short_description: 'Transforms the dynamodb input to or output from botocore'
+long_description: |
+  It applies a specified transformation whenever a specific shape name
+  is encountered while traversing the parameters in the dictionary.
+blank_after_short_description: True
+blank_after_long_description: True
+style: rest
+- DocstringParam
+  description: 'The parameters structure to transform.'
+  kind: param
+  key: 'param'
+  arg_name: 'params'
+  is_optional: False
+- DocstringParam
+  description: 'The operation model.'
+  kind: param
+  key: 'param'
+  arg_name: 'model'
+  is_optional: False
+- DocstringParam
+  description: 'The function to apply the parameter'
+  kind: param
+  key: 'param'
+  arg_name: 'transformation'
+  is_optional: False
+- DocstringParam
+  description: |
+    The name of the shape to apply the
+    transformation to
+  kind: param
+  key: 'param'
+  arg_name: 'target_shape'
+  is_optional: False
+=== detect
+rest
+=== compose rest
+Transforms the dynamodb input to or output from botocore
+
+It applies a specified transformation whenever a specific shape name
+is encountered while traversing the parameters in the dictionary.
+
+:param params: The parameters structure to transform.
+:param model: The operation model.
+:param transformation: The function to apply the parameter
+:param target_shape: The name of the shape to apply the
+    transformation to

@@ -1,0 +1,32 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+
+        For GPU, Triton kernels are autotuned and stored as cubin files.
+
+        For CPU with user-defined Triton kernels, AOTI also needs the
+        same two-pass compile when `autotune_at_compile_time` is off,
+        since `CpuTritonKernelCache` is otherwise only populated by the
+        autotune block (see `DeferredCpuTritonCallWrapper` in
+        `cpp_wrapper_cpu.py`).
+        
+=== parse google
+short_description: 'For GPU, Triton kernels are autotuned and stored as cubin files.'
+long_description: |
+  For CPU with user-defined Triton kernels, AOTI also needs the
+  same two-pass compile when `autotune_at_compile_time` is off,
+  since `CpuTritonKernelCache` is otherwise only populated by the
+  autotune block (see `DeferredCpuTritonCallWrapper` in
+  `cpp_wrapper_cpu.py`).
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+For GPU, Triton kernels are autotuned and stored as cubin files.
+
+For CPU with user-defined Triton kernels, AOTI also needs the
+same two-pass compile when `autotune_at_compile_time` is off,
+since `CpuTritonKernelCache` is otherwise only populated by the
+autotune block (see `DeferredCpuTritonCallWrapper` in
+`cpp_wrapper_cpu.py`).

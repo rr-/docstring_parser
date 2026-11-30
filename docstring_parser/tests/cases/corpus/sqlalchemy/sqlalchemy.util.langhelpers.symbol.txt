@@ -1,0 +1,44 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+A constant symbol.
+
+    >>> symbol("foo") is symbol("foo")
+    True
+    >>> symbol("foo")
+    <symbol 'foo>
+
+    A slight refinement of the MAGICCOOKIE=object() pattern.  The primary
+    advantage of symbol() is its repr().  They are also singletons.
+
+    Repeated calls of symbol('name') will all return the same instance.
+
+    
+=== parse rest
+short_description: 'A constant symbol.'
+long_description: |
+  >>> symbol("foo") is symbol("foo")
+  True
+  >>> symbol("foo")
+  <symbol 'foo>
+  
+  A slight refinement of the MAGICCOOKIE=object() pattern.  The primary
+  advantage of symbol() is its repr().  They are also singletons.
+  
+  Repeated calls of symbol('name') will all return the same instance.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+A constant symbol.
+
+>>> symbol("foo") is symbol("foo")
+True
+>>> symbol("foo")
+<symbol 'foo>
+
+A slight refinement of the MAGICCOOKIE=object() pattern.  The primary
+advantage of symbol() is its repr().  They are also singletons.
+
+Repeated calls of symbol('name') will all return the same instance.

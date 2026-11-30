@@ -1,0 +1,48 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+Generates the reference documentation for botocore
+
+    This will go through every available AWS service and output ReSTructured
+    text files documenting each service.
+
+    :param root_dir: The directory to write the reference files to. Each
+        service's reference documentation is located at
+        root_dir/reference/services/service-name.rst
+
+    :param session: The boto3 session
+    
+=== parse rest
+short_description: 'Generates the reference documentation for botocore'
+long_description: |
+  This will go through every available AWS service and output ReSTructured
+  text files documenting each service.
+blank_after_short_description: True
+blank_after_long_description: True
+style: rest
+- DocstringParam
+  description: |
+    The directory to write the reference files to. Each
+    service's reference documentation is located at
+    root_dir/reference/services/service-name.rst
+  kind: param
+  key: 'param'
+  arg_name: 'root_dir'
+  is_optional: False
+- DocstringParam
+  description: 'The boto3 session'
+  kind: param
+  key: 'param'
+  arg_name: 'session'
+  is_optional: False
+=== detect
+rest
+=== compose rest
+Generates the reference documentation for botocore
+
+This will go through every available AWS service and output ReSTructured
+text files documenting each service.
+
+:param root_dir: The directory to write the reference files to. Each
+    service's reference documentation is located at
+    root_dir/reference/services/service-name.rst
+:param session: The boto3 session

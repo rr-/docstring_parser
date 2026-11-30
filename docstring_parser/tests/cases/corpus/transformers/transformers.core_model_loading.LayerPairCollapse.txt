@@ -1,0 +1,27 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+    Loads checkpoints storing each decoder layer as an attention block `layers.{2i}` and an mlp block `layers.{2i+1}`:
+
+        layers.0.mixer.q_proj.weight -> layers.0.self_attn.q_proj.weight
+        layers.1.mixer.up_proj.weight -> layers.0.mlp.up_proj.weight
+        layers.1.mlp_alpha -> layers.0.lambda_2
+    
+=== parse google
+short_description: 'Loads checkpoints storing each decoder layer as an attention block `layers.{2i}` and an mlp block `layers.{2i+1}`:'
+long_description: |
+      layers.0.mixer.q_proj.weight -> layers.0.self_attn.q_proj.weight
+      layers.1.mixer.up_proj.weight -> layers.0.mlp.up_proj.weight
+      layers.1.mlp_alpha -> layers.0.lambda_2
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+
+Loads checkpoints storing each decoder layer as an attention block `layers.{2i}` and an mlp block `layers.{2i+1}`:
+
+    layers.0.mixer.q_proj.weight -> layers.0.self_attn.q_proj.weight
+    layers.1.mixer.up_proj.weight -> layers.0.mlp.up_proj.weight
+    layers.1.mlp_alpha -> layers.0.lambda_2

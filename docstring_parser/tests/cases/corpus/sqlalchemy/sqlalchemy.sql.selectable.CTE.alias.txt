@@ -1,0 +1,45 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Return an :class:`_expression.Alias` of this
+        :class:`_expression.CTE`.
+
+        This method is a CTE-specific specialization of the
+        :meth:`_expression.FromClause.alias` method.
+
+        .. seealso::
+
+            :ref:`tutorial_using_aliases`
+
+            :func:`_expression.alias`
+
+        
+=== parse rest
+short_description: |
+  Return an :class:`_expression.Alias` of this
+  :class:`_expression.CTE`.
+long_description: |
+  This method is a CTE-specific specialization of the
+  :meth:`_expression.FromClause.alias` method.
+  
+  .. seealso::
+  
+      :ref:`tutorial_using_aliases`
+  
+      :func:`_expression.alias`
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Return an :class:`_expression.Alias` of this
+:class:`_expression.CTE`.
+
+This method is a CTE-specific specialization of the
+:meth:`_expression.FromClause.alias` method.
+
+.. seealso::
+
+    :ref:`tutorial_using_aliases`
+
+    :func:`_expression.alias`

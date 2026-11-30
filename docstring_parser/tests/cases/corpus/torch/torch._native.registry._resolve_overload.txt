@@ -1,0 +1,29 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+
+    Resolve `op_symbol` to a concrete OpOverload on `torch.ops.<lib_symbol>`.
+
+    Accepts bare names ("bmm" → aten.bmm.default) and overload-qualified
+    names ("add_.Tensor" → aten.add_.Tensor). Returns None if the op is not
+    registered (e.g. a test-only op_symbol that never hit the C++ dispatcher,
+    or a namespace whose defining module has not been imported).
+    
+=== parse google
+short_description: 'Resolve `op_symbol` to a concrete OpOverload on `torch.ops.<lib_symbol>`.'
+long_description: |
+  Accepts bare names ("bmm" → aten.bmm.default) and overload-qualified
+  names ("add_.Tensor" → aten.add_.Tensor). Returns None if the op is not
+  registered (e.g. a test-only op_symbol that never hit the C++ dispatcher,
+  or a namespace whose defining module has not been imported).
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+Resolve `op_symbol` to a concrete OpOverload on `torch.ops.<lib_symbol>`.
+
+Accepts bare names ("bmm" → aten.bmm.default) and overload-qualified
+names ("add_.Tensor" → aten.add_.Tensor). Returns None if the op is not
+registered (e.g. a test-only op_symbol that never hit the C++ dispatcher,
+or a namespace whose defining module has not been imported).

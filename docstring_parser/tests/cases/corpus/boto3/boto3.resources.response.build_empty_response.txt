@@ -1,0 +1,67 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+    Creates an appropriate empty response for the type that is expected,
+    based on the service model's shape type. For example, a value that
+    is normally a list would then return an empty list. A structure would
+    return an empty dict, and a number would return None.
+
+    :type search_path: string
+    :param search_path: JMESPath expression to search in the response
+    :type operation_name: string
+    :param operation_name: Name of the underlying service operation.
+    :type service_model: :ref:`botocore.model.ServiceModel`
+    :param service_model: The Botocore service model
+    :rtype: dict, list, or None
+    :return: An appropriate empty value
+    
+=== parse rest
+short_description: |
+  Creates an appropriate empty response for the type that is expected,
+  based on the service model's shape type. For example, a value that
+  is normally a list would then return an empty list. A structure would
+  return an empty dict, and a number would return None.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringParam
+  description: 'JMESPath expression to search in the response'
+  kind: param
+  key: 'param'
+  arg_name: 'search_path'
+  type_name: 'string'
+  is_optional: False
+- DocstringParam
+  description: 'Name of the underlying service operation.'
+  kind: param
+  key: 'param'
+  arg_name: 'operation_name'
+  type_name: 'string'
+  is_optional: False
+- DocstringParam
+  description: 'The Botocore service model'
+  kind: param
+  key: 'param'
+  arg_name: 'service_model'
+  type_name: ':ref:`botocore.model.ServiceModel`'
+  is_optional: False
+- DocstringReturns
+  description: 'An appropriate empty value'
+  kind: returns
+  key: 'return'
+  type_name: 'dict, list, or None'
+  is_generator: False
+=== detect
+rest
+=== compose rest
+Creates an appropriate empty response for the type that is expected,
+based on the service model's shape type. For example, a value that
+is normally a list would then return an empty list. A structure would
+return an empty dict, and a number would return None.
+
+:param string search_path: JMESPath expression to search in the response
+:param string operation_name: Name of the underlying service operation.
+:param service_model: The Botocore service model
+:type service_model: :ref:`botocore.model.ServiceModel`
+:return: An appropriate empty value
+:rtype: dict, list, or None

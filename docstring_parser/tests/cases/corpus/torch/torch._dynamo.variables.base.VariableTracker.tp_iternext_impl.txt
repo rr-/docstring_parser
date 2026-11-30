@@ -1,0 +1,21 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+
+        Implements tp_iternext slot semantics.
+        Subclasses override this to support next(). Reaching this base is a
+        bug — it means tp_iternext is missing for that VariableTracker subclass.
+        
+=== parse google
+short_description: |
+  Implements tp_iternext slot semantics.
+  Subclasses override this to support next(). Reaching this base is a
+  bug — it means tp_iternext is missing for that VariableTracker subclass.
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+Implements tp_iternext slot semantics.
+Subclasses override this to support next(). Reaching this base is a
+bug — it means tp_iternext is missing for that VariableTracker subclass.

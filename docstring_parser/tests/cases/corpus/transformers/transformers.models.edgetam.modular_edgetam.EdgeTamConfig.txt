@@ -1,0 +1,108 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+    prompt_encoder_config (Union[`dict`, `EdgeTamPromptEncoderConfig`], *optional*):
+        Dictionary of configuration options used to initialize [`EdgeTamPromptEncoderConfig`].
+    mask_decoder_config (Union[`dict`, `EdgeTamMaskDecoderConfig`], *optional*):
+        Dictionary of configuration options used to initialize [`EdgeTamMaskDecoderConfig`].
+
+     Example:
+
+     ```python
+     >>> from transformers import (
+     ...     EdgeTamVisionConfig,
+     ...     EdgeTamPromptEncoderConfig,
+     ...     EdgeTamMaskDecoderConfig,
+     ...     EdgeTamModel,
+     ... )
+
+     >>> # Initializing a EdgeTamConfig with `"facebook/edgetam.1_hiera_tiny"` style configuration
+     >>> configuration = EdgeTamConfig()
+
+     >>> # Initializing a EdgeTamModel (with random weights) from the `"facebook/edgetam.1_hiera_tiny"` style configuration
+     >>> model = EdgeTamModel(configuration)
+
+     >>> # Accessing the model configuration
+     >>> configuration = model.config
+
+     >>> # We can also initialize a EdgeTamConfig from a EdgeTamVisionConfig, EdgeTamPromptEncoderConfig, and EdgeTamMaskDecoderConfig
+     >>> # Initializing EDGETAM vision encoder, memory attention, and memory encoder configurations
+     >>> vision_config = EdgeTamVisionConfig()
+     >>> prompt_encoder_config = EdgeTamPromptEncoderConfig()
+     >>> mask_decoder_config = EdgeTamMaskDecoderConfig()
+
+     >>> config = EdgeTamConfig(vision_config, prompt_encoder_config, mask_decoder_config)
+     ```
+    
+=== parse google
+short_description: 'prompt_encoder_config (Union[`dict`, `EdgeTamPromptEncoderConfig`], *optional*):'
+long_description: |
+      Dictionary of configuration options used to initialize [`EdgeTamPromptEncoderConfig`].
+  mask_decoder_config (Union[`dict`, `EdgeTamMaskDecoderConfig`], *optional*):
+      Dictionary of configuration options used to initialize [`EdgeTamMaskDecoderConfig`].
+  
+   Example:
+  
+   ```python
+   >>> from transformers import (
+   ...     EdgeTamVisionConfig,
+   ...     EdgeTamPromptEncoderConfig,
+   ...     EdgeTamMaskDecoderConfig,
+   ...     EdgeTamModel,
+   ... )
+  
+   >>> # Initializing a EdgeTamConfig with `"facebook/edgetam.1_hiera_tiny"` style configuration
+   >>> configuration = EdgeTamConfig()
+  
+   >>> # Initializing a EdgeTamModel (with random weights) from the `"facebook/edgetam.1_hiera_tiny"` style configuration
+   >>> model = EdgeTamModel(configuration)
+  
+   >>> # Accessing the model configuration
+   >>> configuration = model.config
+  
+   >>> # We can also initialize a EdgeTamConfig from a EdgeTamVisionConfig, EdgeTamPromptEncoderConfig, and EdgeTamMaskDecoderConfig
+   >>> # Initializing EDGETAM vision encoder, memory attention, and memory encoder configurations
+   >>> vision_config = EdgeTamVisionConfig()
+   >>> prompt_encoder_config = EdgeTamPromptEncoderConfig()
+   >>> mask_decoder_config = EdgeTamMaskDecoderConfig()
+  
+   >>> config = EdgeTamConfig(vision_config, prompt_encoder_config, mask_decoder_config)
+   ```
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+prompt_encoder_config (Union[`dict`, `EdgeTamPromptEncoderConfig`], *optional*):
+    Dictionary of configuration options used to initialize [`EdgeTamPromptEncoderConfig`].
+mask_decoder_config (Union[`dict`, `EdgeTamMaskDecoderConfig`], *optional*):
+    Dictionary of configuration options used to initialize [`EdgeTamMaskDecoderConfig`].
+
+ Example:
+
+ ```python
+ >>> from transformers import (
+ ...     EdgeTamVisionConfig,
+ ...     EdgeTamPromptEncoderConfig,
+ ...     EdgeTamMaskDecoderConfig,
+ ...     EdgeTamModel,
+ ... )
+
+ >>> # Initializing a EdgeTamConfig with `"facebook/edgetam.1_hiera_tiny"` style configuration
+ >>> configuration = EdgeTamConfig()
+
+ >>> # Initializing a EdgeTamModel (with random weights) from the `"facebook/edgetam.1_hiera_tiny"` style configuration
+ >>> model = EdgeTamModel(configuration)
+
+ >>> # Accessing the model configuration
+ >>> configuration = model.config
+
+ >>> # We can also initialize a EdgeTamConfig from a EdgeTamVisionConfig, EdgeTamPromptEncoderConfig, and EdgeTamMaskDecoderConfig
+ >>> # Initializing EDGETAM vision encoder, memory attention, and memory encoder configurations
+ >>> vision_config = EdgeTamVisionConfig()
+ >>> prompt_encoder_config = EdgeTamPromptEncoderConfig()
+ >>> mask_decoder_config = EdgeTamMaskDecoderConfig()
+
+ >>> config = EdgeTamConfig(vision_config, prompt_encoder_config, mask_decoder_config)
+ ```

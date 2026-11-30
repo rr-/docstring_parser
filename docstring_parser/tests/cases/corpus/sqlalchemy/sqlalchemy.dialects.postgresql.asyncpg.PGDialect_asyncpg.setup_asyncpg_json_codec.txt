@@ -1,0 +1,29 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+set up JSON codec for asyncpg.
+
+        This occurs for all new connections and
+        can be overridden by third party dialects.
+
+        .. versionadded:: 1.4.27
+
+        
+=== parse rest
+short_description: 'set up JSON codec for asyncpg.'
+long_description: |
+  This occurs for all new connections and
+  can be overridden by third party dialects.
+  
+  .. versionadded:: 1.4.27
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+set up JSON codec for asyncpg.
+
+This occurs for all new connections and
+can be overridden by third party dialects.
+
+.. versionadded:: 1.4.27

@@ -1,0 +1,63 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+The SQL CONCAT() function, which concatenates strings.
+
+    E.g.:
+
+    .. sourcecode:: pycon+sql
+
+        >>> print(select(func.concat("a", "b")))
+        {printsql}SELECT concat(:concat_2, :concat_3) AS concat_1
+
+    String concatenation in SQLAlchemy is more commonly available using the
+    Python ``+`` operator with string datatypes, which will render a
+    backend-specific concatenation operator, such as :
+
+    .. sourcecode:: pycon+sql
+
+        >>> print(select(literal("a") + "b"))
+        {printsql}SELECT :param_1 || :param_2 AS anon_1
+
+
+    
+=== parse rest
+short_description: 'The SQL CONCAT() function, which concatenates strings.'
+long_description: |
+  E.g.:
+  
+  .. sourcecode:: pycon+sql
+  
+      >>> print(select(func.concat("a", "b")))
+      {printsql}SELECT concat(:concat_2, :concat_3) AS concat_1
+  
+  String concatenation in SQLAlchemy is more commonly available using the
+  Python ``+`` operator with string datatypes, which will render a
+  backend-specific concatenation operator, such as :
+  
+  .. sourcecode:: pycon+sql
+  
+      >>> print(select(literal("a") + "b"))
+      {printsql}SELECT :param_1 || :param_2 AS anon_1
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+The SQL CONCAT() function, which concatenates strings.
+
+E.g.:
+
+.. sourcecode:: pycon+sql
+
+    >>> print(select(func.concat("a", "b")))
+    {printsql}SELECT concat(:concat_2, :concat_3) AS concat_1
+
+String concatenation in SQLAlchemy is more commonly available using the
+Python ``+`` operator with string datatypes, which will render a
+backend-specific concatenation operator, such as :
+
+.. sourcecode:: pycon+sql
+
+    >>> print(select(literal("a") + "b"))
+    {printsql}SELECT :param_1 || :param_2 AS anon_1

@@ -1,0 +1,29 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+a base for an adapter used for the DML RETURNING cases
+
+    Has a subset of the interface used by
+    :class:`.ORMAdapter` and is used for :class:`._QueryEntity`
+    instances to set up their columns as used in RETURNING for a
+    DML statement.
+
+    
+=== parse rest
+short_description: 'a base for an adapter used for the DML RETURNING cases'
+long_description: |
+  Has a subset of the interface used by
+  :class:`.ORMAdapter` and is used for :class:`._QueryEntity`
+  instances to set up their columns as used in RETURNING for a
+  DML statement.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+a base for an adapter used for the DML RETURNING cases
+
+Has a subset of the interface used by
+:class:`.ORMAdapter` and is used for :class:`._QueryEntity`
+instances to set up their columns as used in RETURNING for a
+DML statement.

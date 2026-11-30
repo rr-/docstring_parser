@@ -1,0 +1,22 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+Check a cuda.bindings (cuda-python) driver call result for errors.
+
+    Like ``_check_cuda_bindings`` but for the CUDA driver API, whose calls
+    return ``(CUresult, *outputs)`` and report errors via ``cuGetErrorString``.
+    
+=== parse google
+short_description: 'Check a cuda.bindings (cuda-python) driver call result for errors.'
+long_description: |
+  Like ``_check_cuda_bindings`` but for the CUDA driver API, whose calls
+  return ``(CUresult, *outputs)`` and report errors via ``cuGetErrorString``.
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+Check a cuda.bindings (cuda-python) driver call result for errors.
+
+Like ``_check_cuda_bindings`` but for the CUDA driver API, whose calls
+return ``(CUresult, *outputs)`` and report errors via ``cuGetErrorString``.

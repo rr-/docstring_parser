@@ -1,0 +1,28 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+Get the version string for the detected runtime.
+
+        Returns:
+            Version string for the current runtime (CUDA or HIP), or None if
+            no supported runtime is detected.
+        
+=== parse google
+short_description: 'Get the version string for the detected runtime.'
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+- DocstringReturns
+  description: |
+    Version string for the current runtime (CUDA or HIP), or None if
+    no supported runtime is detected.
+  kind: returns
+  key: 'returns'
+  is_generator: False
+=== detect
+google
+=== compose google
+Get the version string for the detected runtime.
+
+Returns:
+    Version string for the current runtime (CUDA or HIP), or None if
+    no supported runtime is detected.

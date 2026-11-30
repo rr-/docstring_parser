@@ -1,0 +1,83 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+    Add a stream handler for the given name and level to the logging module.
+    By default, this logs all boto3 messages to ``stdout``.
+
+        >>> import boto3
+        >>> boto3.set_stream_logger('boto3.resources', logging.INFO)
+
+    For debugging purposes a good choice is to set the stream logger to ``''``
+    which is equivalent to saying "log everything".
+
+    .. WARNING::
+       Be aware that when logging anything from ``'botocore'`` the full wire
+       trace will appear in your logs. If your payloads contain sensitive data
+       this should not be used in production.
+
+    :type name: string
+    :param name: Log name
+    :type level: int
+    :param level: Logging level, e.g. ``logging.INFO``
+    :type format_string: str
+    :param format_string: Log message format
+    
+=== parse rest
+short_description: |
+  Add a stream handler for the given name and level to the logging module.
+  By default, this logs all boto3 messages to ``stdout``.
+long_description: |
+      >>> import boto3
+      >>> boto3.set_stream_logger('boto3.resources', logging.INFO)
+  
+  For debugging purposes a good choice is to set the stream logger to ``''``
+  which is equivalent to saying "log everything".
+  
+  .. WARNING::
+     Be aware that when logging anything from ``'botocore'`` the full wire
+     trace will appear in your logs. If your payloads contain sensitive data
+     this should not be used in production.
+blank_after_short_description: True
+blank_after_long_description: True
+style: rest
+- DocstringParam
+  description: 'Log name'
+  kind: param
+  key: 'param'
+  arg_name: 'name'
+  type_name: 'string'
+  is_optional: False
+- DocstringParam
+  description: 'Logging level, e.g. ``logging.INFO``'
+  kind: param
+  key: 'param'
+  arg_name: 'level'
+  type_name: 'int'
+  is_optional: False
+- DocstringParam
+  description: 'Log message format'
+  kind: param
+  key: 'param'
+  arg_name: 'format_string'
+  type_name: 'str'
+  is_optional: False
+=== detect
+rest
+=== compose rest
+Add a stream handler for the given name and level to the logging module.
+By default, this logs all boto3 messages to ``stdout``.
+
+    >>> import boto3
+    >>> boto3.set_stream_logger('boto3.resources', logging.INFO)
+
+For debugging purposes a good choice is to set the stream logger to ``''``
+which is equivalent to saying "log everything".
+
+.. WARNING::
+   Be aware that when logging anything from ``'botocore'`` the full wire
+   trace will appear in your logs. If your payloads contain sensitive data
+   this should not be used in production.
+
+:param string name: Log name
+:param int level: Logging level, e.g. ``logging.INFO``
+:param str format_string: Log message format

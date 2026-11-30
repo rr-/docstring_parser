@@ -1,0 +1,63 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Default implementation for
+        insert_executemany_returning_deterministic_order, if not otherwise
+        overridden by the specific dialect.
+
+        The default dialect determines "insert_executemany_returning" can have
+        deterministic order only if the dialect in use has opted into using the
+        "use_insertmanyvalues" feature, which implements deterministic ordering
+        using client side sentinel columns only by default.  The
+        "insertmanyvalues" feature also features alternate forms that can
+        use server-generated PK values as "sentinels", but those are only
+        used if the :attr:`.Dialect.insertmanyvalues_implicit_sentinel`
+        bitflag enables those alternate SQL forms, which are disabled
+        by default.
+
+        If the dialect in use hasn't opted into that, then this attribute is
+        False, unless the dialect in question overrides this and provides some
+        other implementation (such as the Oracle Database dialects).
+
+        
+=== parse rest
+short_description: |
+  Default implementation for
+  insert_executemany_returning_deterministic_order, if not otherwise
+  overridden by the specific dialect.
+long_description: |
+  The default dialect determines "insert_executemany_returning" can have
+  deterministic order only if the dialect in use has opted into using the
+  "use_insertmanyvalues" feature, which implements deterministic ordering
+  using client side sentinel columns only by default.  The
+  "insertmanyvalues" feature also features alternate forms that can
+  use server-generated PK values as "sentinels", but those are only
+  used if the :attr:`.Dialect.insertmanyvalues_implicit_sentinel`
+  bitflag enables those alternate SQL forms, which are disabled
+  by default.
+  
+  If the dialect in use hasn't opted into that, then this attribute is
+  False, unless the dialect in question overrides this and provides some
+  other implementation (such as the Oracle Database dialects).
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Default implementation for
+insert_executemany_returning_deterministic_order, if not otherwise
+overridden by the specific dialect.
+
+The default dialect determines "insert_executemany_returning" can have
+deterministic order only if the dialect in use has opted into using the
+"use_insertmanyvalues" feature, which implements deterministic ordering
+using client side sentinel columns only by default.  The
+"insertmanyvalues" feature also features alternate forms that can
+use server-generated PK values as "sentinels", but those are only
+used if the :attr:`.Dialect.insertmanyvalues_implicit_sentinel`
+bitflag enables those alternate SQL forms, which are disabled
+by default.
+
+If the dialect in use hasn't opted into that, then this attribute is
+False, unless the dialect in question overrides this and provides some
+other implementation (such as the Oracle Database dialects).

@@ -1,0 +1,123 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+Download this object from S3 to a file-like object.
+
+    The file-like object must be in binary mode.
+
+    This is a managed transfer which will perform a multipart download in
+    multiple threads if necessary.
+
+    Usage::
+
+        import boto3
+        s3 = boto3.resource('s3')
+        bucket = s3.Bucket('amzn-s3-demo-bucket')
+        obj = bucket.Object('mykey')
+
+        with open('filename', 'wb') as data:
+            obj.download_fileobj(data)
+
+    :type Fileobj: a file-like object
+    :param Fileobj: A file-like object to download into. At a minimum, it must
+        implement the `write` method and must accept bytes.
+
+    :type ExtraArgs: dict
+    :param ExtraArgs: Extra arguments that may be passed to the
+        client operation. For allowed download arguments see
+        :py:attr:`boto3.s3.transfer.S3Transfer.ALLOWED_DOWNLOAD_ARGS`.
+
+    :type Callback: function
+    :param Callback: A method which takes a number of bytes transferred to
+        be periodically called during the download.
+
+    :type Config: boto3.s3.transfer.TransferConfig
+    :param Config: The transfer configuration to be used when performing the
+        download.
+    
+=== parse rest
+short_description: 'Download this object from S3 to a file-like object.'
+long_description: |
+  The file-like object must be in binary mode.
+  
+  This is a managed transfer which will perform a multipart download in
+  multiple threads if necessary.
+  
+  Usage::
+  
+      import boto3
+      s3 = boto3.resource('s3')
+      bucket = s3.Bucket('amzn-s3-demo-bucket')
+      obj = bucket.Object('mykey')
+  
+      with open('filename', 'wb') as data:
+          obj.download_fileobj(data)
+blank_after_short_description: True
+blank_after_long_description: True
+style: rest
+- DocstringParam
+  description: |
+    A file-like object to download into. At a minimum, it must
+    implement the `write` method and must accept bytes.
+  kind: param
+  key: 'param'
+  arg_name: 'Fileobj'
+  type_name: 'a file-like object'
+  is_optional: False
+- DocstringParam
+  description: |
+    Extra arguments that may be passed to the
+    client operation. For allowed download arguments see
+    :py:attr:`boto3.s3.transfer.S3Transfer.ALLOWED_DOWNLOAD_ARGS`.
+  kind: param
+  key: 'param'
+  arg_name: 'ExtraArgs'
+  type_name: 'dict'
+  is_optional: False
+- DocstringParam
+  description: |
+    A method which takes a number of bytes transferred to
+    be periodically called during the download.
+  kind: param
+  key: 'param'
+  arg_name: 'Callback'
+  type_name: 'function'
+  is_optional: False
+- DocstringParam
+  description: |
+    The transfer configuration to be used when performing the
+    download.
+  kind: param
+  key: 'param'
+  arg_name: 'Config'
+  type_name: 'boto3.s3.transfer.TransferConfig'
+  is_optional: False
+=== detect
+rest
+=== compose rest
+Download this object from S3 to a file-like object.
+
+The file-like object must be in binary mode.
+
+This is a managed transfer which will perform a multipart download in
+multiple threads if necessary.
+
+Usage::
+
+    import boto3
+    s3 = boto3.resource('s3')
+    bucket = s3.Bucket('amzn-s3-demo-bucket')
+    obj = bucket.Object('mykey')
+
+    with open('filename', 'wb') as data:
+        obj.download_fileobj(data)
+
+:param Fileobj: A file-like object to download into. At a minimum, it must
+    implement the `write` method and must accept bytes.
+:type Fileobj: a file-like object
+:param dict ExtraArgs: Extra arguments that may be passed to the
+    client operation. For allowed download arguments see
+    :py:attr:`boto3.s3.transfer.S3Transfer.ALLOWED_DOWNLOAD_ARGS`.
+:param function Callback: A method which takes a number of bytes transferred to
+    be periodically called during the download.
+:param boto3.s3.transfer.TransferConfig Config: The transfer configuration to be used when performing the
+    download.

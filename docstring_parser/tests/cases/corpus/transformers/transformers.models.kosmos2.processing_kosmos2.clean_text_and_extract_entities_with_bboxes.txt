@@ -1,0 +1,49 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+Remove the tag tokens from `text`, extract entities in it with some cleaning up of white characters.
+
+    Examples:
+
+    ```python
+    >>> text = "<grounding> An image of<phrase> a snowman</phrase><object><patch_index_0044><patch_index_0863></object> warming himself by<phrase> a fire</phrase><object><patch_index_0005><patch_index_0911></object>."
+    >>> clean_text, entities = clean_text_and_extract_entities_with_bboxes(text)
+    >>> clean_text
+    'An image of a snowman warming himself by a fire.'
+
+    >>> entities
+    [('a snowman', (12, 21), [(0.390625, 0.046875, 0.984375, 0.828125)]), ('a fire', (41, 47), [(0.171875, 0.015625, 0.484375, 0.890625)])]
+    ```
+=== parse google
+short_description: 'Remove the tag tokens from `text`, extract entities in it with some cleaning up of white characters.'
+long_description: |
+  ```python
+  >>> text = "<grounding> An image of<phrase> a snowman</phrase><object><patch_index_0044><patch_index_0863></object> warming himself by<phrase> a fire</phrase><object><patch_index_0005><patch_index_0911></object>."
+  >>> clean_text, entities = clean_text_and_extract_entities_with_bboxes(text)
+  >>> clean_text
+  'An image of a snowman warming himself by a fire.'
+  
+  >>> entities
+  [('a snowman', (12, 21), [(0.390625, 0.046875, 0.984375, 0.828125)]), ('a fire', (41, 47), [(0.171875, 0.015625, 0.484375, 0.890625)])]
+  ```
+blank_after_short_description: True
+blank_after_long_description: True
+style: google
+- DocstringExample
+  kind: examples
+  key: 'examples'
+=== detect
+google
+=== compose google
+Remove the tag tokens from `text`, extract entities in it with some cleaning up of white characters.
+
+```python
+>>> text = "<grounding> An image of<phrase> a snowman</phrase><object><patch_index_0044><patch_index_0863></object> warming himself by<phrase> a fire</phrase><object><patch_index_0005><patch_index_0911></object>."
+>>> clean_text, entities = clean_text_and_extract_entities_with_bboxes(text)
+>>> clean_text
+'An image of a snowman warming himself by a fire.'
+
+>>> entities
+[('a snowman', (12, 21), [(0.390625, 0.046875, 0.984375, 0.828125)]), ('a fire', (41, 47), [(0.171875, 0.015625, 0.484375, 0.890625)])]
+```
+
+Examples:

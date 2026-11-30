@@ -1,0 +1,56 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+        Return at most this many resources.
+
+            >>> for bucket in s3.buckets.limit(5):
+            ...     print(bucket.name)
+            'bucket1'
+            'bucket2'
+            'bucket3'
+            'bucket4'
+            'bucket5'
+
+        :type count: int
+        :param count: Return no more than this many items
+        :rtype: :py:class:`ResourceCollection`
+        
+=== parse rest
+short_description: 'Return at most this many resources.'
+long_description: |
+      >>> for bucket in s3.buckets.limit(5):
+      ...     print(bucket.name)
+      'bucket1'
+      'bucket2'
+      'bucket3'
+      'bucket4'
+      'bucket5'
+blank_after_short_description: True
+blank_after_long_description: True
+style: rest
+- DocstringParam
+  description: 'Return no more than this many items'
+  kind: param
+  key: 'param'
+  arg_name: 'count'
+  type_name: 'int'
+  is_optional: False
+- DocstringReturns
+  kind: returns
+  type_name: ':py:class:`ResourceCollection`'
+  is_generator: False
+=== detect
+rest
+=== compose rest
+Return at most this many resources.
+
+    >>> for bucket in s3.buckets.limit(5):
+    ...     print(bucket.name)
+    'bucket1'
+    'bucket2'
+    'bucket3'
+    'bucket4'
+    'bucket5'
+
+:param int count: Return no more than this many items
+:rtype: :py:class:`ResourceCollection`

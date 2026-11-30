@@ -1,0 +1,30 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Return the :class:`_expression.Select` object emitted by this
+        :class:`_query.Query`.
+
+        Used for :func:`_sa.inspect` compatibility, this is equivalent to::
+
+            query.enable_eagerloads(False).with_labels().statement
+
+        
+=== parse rest
+short_description: |
+  Return the :class:`_expression.Select` object emitted by this
+  :class:`_query.Query`.
+long_description: |
+  Used for :func:`_sa.inspect` compatibility, this is equivalent to::
+  
+      query.enable_eagerloads(False).with_labels().statement
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Return the :class:`_expression.Select` object emitted by this
+:class:`_query.Query`.
+
+Used for :func:`_sa.inspect` compatibility, this is equivalent to::
+
+    query.enable_eagerloads(False).with_labels().statement

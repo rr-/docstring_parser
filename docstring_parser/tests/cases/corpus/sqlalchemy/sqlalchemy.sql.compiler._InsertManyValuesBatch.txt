@@ -1,0 +1,38 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+represents an individual batch SQL statement for insertmanyvalues.
+
+    This is passed through the
+    :meth:`.SQLCompiler._deliver_insertmanyvalues_batches` and
+    :meth:`.DefaultDialect._deliver_insertmanyvalues_batches` methods out
+    to the :class:`.Connection` within the
+    :meth:`.Connection._exec_insertmany_context` method.
+
+    .. versionadded:: 2.0.10
+
+    
+=== parse rest
+short_description: 'represents an individual batch SQL statement for insertmanyvalues.'
+long_description: |
+  This is passed through the
+  :meth:`.SQLCompiler._deliver_insertmanyvalues_batches` and
+  :meth:`.DefaultDialect._deliver_insertmanyvalues_batches` methods out
+  to the :class:`.Connection` within the
+  :meth:`.Connection._exec_insertmany_context` method.
+  
+  .. versionadded:: 2.0.10
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+represents an individual batch SQL statement for insertmanyvalues.
+
+This is passed through the
+:meth:`.SQLCompiler._deliver_insertmanyvalues_batches` and
+:meth:`.DefaultDialect._deliver_insertmanyvalues_batches` methods out
+to the :class:`.Connection` within the
+:meth:`.Connection._exec_insertmany_context` method.
+
+.. versionadded:: 2.0.10

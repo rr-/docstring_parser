@@ -1,0 +1,18 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+
+        Updates the current module after module finishes running and
+        all other hooks are resolved
+        
+=== parse google
+short_description: |
+  Updates the current module after module finishes running and
+  all other hooks are resolved
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+Updates the current module after module finishes running and
+all other hooks are resolved

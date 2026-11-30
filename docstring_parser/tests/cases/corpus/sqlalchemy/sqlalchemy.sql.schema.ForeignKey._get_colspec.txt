@@ -1,0 +1,23 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+legacy method for :attr:`.ForeignKey.target_fullname`.
+
+        Retained as third party code makes use of it; new code should use
+        :attr:`.ForeignKey.target_tokens`.
+
+        
+=== parse rest
+short_description: 'legacy method for :attr:`.ForeignKey.target_fullname`.'
+long_description: |
+  Retained as third party code makes use of it; new code should use
+  :attr:`.ForeignKey.target_tokens`.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+legacy method for :attr:`.ForeignKey.target_fullname`.
+
+Retained as third party code makes use of it; new code should use
+:attr:`.ForeignKey.target_tokens`.

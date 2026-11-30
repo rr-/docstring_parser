@@ -1,0 +1,168 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+
+    Tells **``torch.compile``** that the marked set of operations forms a nested
+    compile region (which is often repeated in the full model) whose code can be
+    compiled once and safely reused.  ``nested_compile_region`` can also be used
+    as a decorator.
+
+    During **``torch.compile``** tracing, the compiler applies *hierarchical
+    compilation* with ``nested_compile_region``: it emits optimized code for the
+    marked region the first time it is encountered and re-emits (or "stamps
+    out") the previously compiled code on every subsequent invocation.  This can
+    substantially reduce overall compile time for deeply-stacked,
+    structurally-identical components such as the transformer layers of a
+    large-language-model (LLM).
+
+    Outside a ``torch.compile`` context—i.e., in standard eager execution—the
+    call is a no-op, so existing workflows remain unaffected.
+
+    Note that ``nested_compile_region`` **does not** promise that a region will
+    be compiled exactly once.  If the compiler detects that new input conditions
+    (shape, dtype, device, stride, globals etc.) make the cached version invalid
+    to reuse, it will transparently re-compile the region.  Using it is
+    therefore *safe*: correctness is always preserved, and you pay the extra
+    compilation cost only when required.
+
+    Args:
+        fn: The function to wrap
+        options: Optional compilation options for the subgraph. Construct them
+            with ``get_invoke_subgraph_compile_options`` from
+            ``torch._higher_order_ops.invoke_subgraph``. Its
+            ``fw_inductor_config_patches`` argument is stored as
+            ``inductor_config_patches``; its ``bw_inductor_config_patches``
+            argument retains the same name. Both mappings accept only the
+            Inductor config keys {supported_config_keys}.
+            Warning: this is an experimental feature under development and
+            not ready for use yet.
+        max_reuse_entries: Maximum number of reuse cache entries per function
+            before raising an error. If this limit is hit, guards keep failing
+            across invocations and hierarchical compilation is not effective.
+        reuse_hash_fn: Optional callable that takes the same ``*args, **kwargs``
+            as the wrapped function and returns an integer hash key. When
+            provided, Dynamo traces this function to obtain a constant integer
+            and uses it as the cache key for subgraph reuse, bypassing the
+            automatic fingerprint/guard machinery. Two calls that produce the
+            same hash key reuse the same cached subgraph. The hash function
+            must be fully traceable (no graph breaks) and must return a
+            constant integer.
+    
+=== parse google
+short_description: |
+  Tells **``torch.compile``** that the marked set of operations forms a nested
+  compile region (which is often repeated in the full model) whose code can be
+  compiled once and safely reused.  ``nested_compile_region`` can also be used
+  as a decorator.
+long_description: |
+  During **``torch.compile``** tracing, the compiler applies *hierarchical
+  compilation* with ``nested_compile_region``: it emits optimized code for the
+  marked region the first time it is encountered and re-emits (or "stamps
+  out") the previously compiled code on every subsequent invocation.  This can
+  substantially reduce overall compile time for deeply-stacked,
+  structurally-identical components such as the transformer layers of a
+  large-language-model (LLM).
+  
+  Outside a ``torch.compile`` context—i.e., in standard eager execution—the
+  call is a no-op, so existing workflows remain unaffected.
+  
+  Note that ``nested_compile_region`` **does not** promise that a region will
+  be compiled exactly once.  If the compiler detects that new input conditions
+  (shape, dtype, device, stride, globals etc.) make the cached version invalid
+  to reuse, it will transparently re-compile the region.  Using it is
+  therefore *safe*: correctness is always preserved, and you pay the extra
+  compilation cost only when required.
+blank_after_short_description: True
+blank_after_long_description: True
+style: google
+- DocstringParam
+  description: 'The function to wrap'
+  kind: param
+  key: 'param'
+  arg_name: 'fn'
+  is_optional: False
+- DocstringParam
+  description: |
+    Optional compilation options for the subgraph. Construct them
+    with ``get_invoke_subgraph_compile_options`` from
+    ``torch._higher_order_ops.invoke_subgraph``. Its
+    ``fw_inductor_config_patches`` argument is stored as
+    ``inductor_config_patches``; its ``bw_inductor_config_patches``
+    argument retains the same name. Both mappings accept only the
+    Inductor config keys {supported_config_keys}.
+    Warning: this is an experimental feature under development and
+    not ready for use yet.
+  kind: param
+  key: 'param'
+  arg_name: 'options'
+  is_optional: False
+- DocstringParam
+  description: |
+    Maximum number of reuse cache entries per function
+    before raising an error. If this limit is hit, guards keep failing
+    across invocations and hierarchical compilation is not effective.
+  kind: param
+  key: 'param'
+  arg_name: 'max_reuse_entries'
+  is_optional: False
+- DocstringParam
+  description: |
+    Optional callable that takes the same ``*args, **kwargs``
+    as the wrapped function and returns an integer hash key. When
+    provided, Dynamo traces this function to obtain a constant integer
+    and uses it as the cache key for subgraph reuse, bypassing the
+    automatic fingerprint/guard machinery. Two calls that produce the
+    same hash key reuse the same cached subgraph. The hash function
+    must be fully traceable (no graph breaks) and must return a
+    constant integer.
+  kind: param
+  key: 'param'
+  arg_name: 'reuse_hash_fn'
+  is_optional: False
+=== detect
+google
+=== compose google
+Tells **``torch.compile``** that the marked set of operations forms a nested
+compile region (which is often repeated in the full model) whose code can be
+compiled once and safely reused.  ``nested_compile_region`` can also be used
+as a decorator.
+
+During **``torch.compile``** tracing, the compiler applies *hierarchical
+compilation* with ``nested_compile_region``: it emits optimized code for the
+marked region the first time it is encountered and re-emits (or "stamps
+out") the previously compiled code on every subsequent invocation.  This can
+substantially reduce overall compile time for deeply-stacked,
+structurally-identical components such as the transformer layers of a
+large-language-model (LLM).
+
+Outside a ``torch.compile`` context—i.e., in standard eager execution—the
+call is a no-op, so existing workflows remain unaffected.
+
+Note that ``nested_compile_region`` **does not** promise that a region will
+be compiled exactly once.  If the compiler detects that new input conditions
+(shape, dtype, device, stride, globals etc.) make the cached version invalid
+to reuse, it will transparently re-compile the region.  Using it is
+therefore *safe*: correctness is always preserved, and you pay the extra
+compilation cost only when required.
+
+Args:
+    fn: The function to wrap
+    options: Optional compilation options for the subgraph. Construct them
+        with ``get_invoke_subgraph_compile_options`` from
+        ``torch._higher_order_ops.invoke_subgraph``. Its
+        ``fw_inductor_config_patches`` argument is stored as
+        ``inductor_config_patches``; its ``bw_inductor_config_patches``
+        argument retains the same name. Both mappings accept only the
+        Inductor config keys {supported_config_keys}.
+        Warning: this is an experimental feature under development and
+        not ready for use yet.
+    max_reuse_entries: Maximum number of reuse cache entries per function
+        before raising an error. If this limit is hit, guards keep failing
+        across invocations and hierarchical compilation is not effective.
+    reuse_hash_fn: Optional callable that takes the same ``*args, **kwargs``
+        as the wrapped function and returns an integer hash key. When
+        provided, Dynamo traces this function to obtain a constant integer
+        and uses it as the cache key for subgraph reuse, bypassing the
+        automatic fingerprint/guard machinery. Two calls that produce the
+        same hash key reuse the same cached subgraph. The hash function
+        must be fully traceable (no graph breaks) and must return a
+        constant integer.

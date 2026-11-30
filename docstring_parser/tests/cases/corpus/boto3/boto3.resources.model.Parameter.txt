@@ -1,0 +1,53 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+    An auto-filled parameter which has a source and target. For example,
+    the ``QueueUrl`` may be auto-filled from a resource's ``url`` identifier
+    when making calls to ``queue.receive_messages``.
+
+    :type target: string
+    :param target: The destination parameter name, e.g. ``QueueUrl``
+    :type source_type: string
+    :param source_type: Where the source is defined.
+    :type source: string
+    :param source: The source name, e.g. ``Url``
+    
+=== parse rest
+short_description: |
+  An auto-filled parameter which has a source and target. For example,
+  the ``QueueUrl`` may be auto-filled from a resource's ``url`` identifier
+  when making calls to ``queue.receive_messages``.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringParam
+  description: 'The destination parameter name, e.g. ``QueueUrl``'
+  kind: param
+  key: 'param'
+  arg_name: 'target'
+  type_name: 'string'
+  is_optional: False
+- DocstringParam
+  description: 'Where the source is defined.'
+  kind: param
+  key: 'param'
+  arg_name: 'source_type'
+  type_name: 'string'
+  is_optional: False
+- DocstringParam
+  description: 'The source name, e.g. ``Url``'
+  kind: param
+  key: 'param'
+  arg_name: 'source'
+  type_name: 'string'
+  is_optional: False
+=== detect
+rest
+=== compose rest
+An auto-filled parameter which has a source and target. For example,
+the ``QueueUrl`` may be auto-filled from a resource's ``url`` identifier
+when making calls to ``queue.receive_messages``.
+
+:param string target: The destination parameter name, e.g. ``QueueUrl``
+:param string source_type: Where the source is defined.
+:param string source: The source name, e.g. ``Url``

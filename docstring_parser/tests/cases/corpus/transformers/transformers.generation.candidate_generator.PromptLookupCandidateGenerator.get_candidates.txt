@@ -1,0 +1,39 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+        Fetches the candidates to be tried for the current input.
+
+        Args:
+            input_ids (`torch.LongTensor` of shape `(batch_size, sequence_length)`):
+                Indices of input sequence tokens in the vocabulary. [What are input IDs?](../glossary#input-ids)
+
+        Return:
+            `torch.LongTensor` of shape `(num_candidates, candidate_length)`: The candidate sequences to be tried.
+        
+=== parse google
+short_description: 'Fetches the candidates to be tried for the current input.'
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+- DocstringParam
+  description: 'Indices of input sequence tokens in the vocabulary. [What are input IDs?](../glossary#input-ids)'
+  kind: param
+  key: 'param'
+  arg_name: 'input_ids'
+  type_name: '`torch.LongTensor` of shape `(batch_size, sequence_length)`'
+  is_optional: False
+- DocstringReturns
+  description: '`torch.LongTensor` of shape `(num_candidates, candidate_length)`: The candidate sequences to be tried.'
+  kind: returns
+  key: 'returns'
+  is_generator: False
+=== detect
+google
+=== compose google
+Fetches the candidates to be tried for the current input.
+
+Args:
+    input_ids (`torch.LongTensor` of shape `(batch_size, sequence_length)`): Indices of input sequence tokens in the vocabulary. [What are input IDs?](../glossary#input-ids)
+
+Returns:
+    `torch.LongTensor` of shape `(num_candidates, candidate_length)`: The candidate sequences to be tried.

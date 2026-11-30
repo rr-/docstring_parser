@@ -1,0 +1,21 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+
+    Reload a set of weights so that `mod` can be used again to perform a forward pass.
+    Note that the `params` are regular Tensors (that can have history) and so are left
+    as Tensors. This means that mod.parameters() will still be empty after this call.
+    
+=== parse google
+short_description: |
+  Reload a set of weights so that `mod` can be used again to perform a forward pass.
+  Note that the `params` are regular Tensors (that can have history) and so are left
+  as Tensors. This means that mod.parameters() will still be empty after this call.
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+Reload a set of weights so that `mod` can be used again to perform a forward pass.
+Note that the `params` are regular Tensors (that can have history) and so are left
+as Tensors. This means that mod.parameters() will still be empty after this call.

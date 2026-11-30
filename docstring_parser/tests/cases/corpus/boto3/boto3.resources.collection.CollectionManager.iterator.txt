@@ -1,0 +1,26 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+        Get a resource collection iterator from this manager.
+
+        :rtype: :py:class:`ResourceCollection`
+        :return: An iterable representing the collection of resources
+        
+=== parse rest
+short_description: 'Get a resource collection iterator from this manager.'
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringReturns
+  description: 'An iterable representing the collection of resources'
+  kind: returns
+  key: 'return'
+  type_name: ':py:class:`ResourceCollection`'
+  is_generator: False
+=== detect
+rest
+=== compose rest
+Get a resource collection iterator from this manager.
+
+:return: An iterable representing the collection of resources
+:rtype: :py:class:`ResourceCollection`

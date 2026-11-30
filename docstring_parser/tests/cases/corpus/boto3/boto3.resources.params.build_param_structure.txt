@@ -1,0 +1,49 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+    This method provides a basic reverse JMESPath implementation that
+    lets you go from a JMESPath-like string to a possibly deeply nested
+    object. The ``params`` are mutated in-place, so subsequent calls
+    can modify the same element by its index.
+
+        >>> build_param_structure(params, 'test[0]', 1)
+        >>> print(params)
+        {'test': [1]}
+
+        >>> build_param_structure(params, 'foo.bar[0].baz', 'hello world')
+        >>> print(params)
+        {'test': [1], 'foo': {'bar': [{'baz': 'hello, world'}]}}
+
+    
+=== parse rest
+short_description: |
+  This method provides a basic reverse JMESPath implementation that
+  lets you go from a JMESPath-like string to a possibly deeply nested
+  object. The ``params`` are mutated in-place, so subsequent calls
+  can modify the same element by its index.
+long_description: |
+      >>> build_param_structure(params, 'test[0]', 1)
+      >>> print(params)
+      {'test': [1]}
+  
+      >>> build_param_structure(params, 'foo.bar[0].baz', 'hello world')
+      >>> print(params)
+      {'test': [1], 'foo': {'bar': [{'baz': 'hello, world'}]}}
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+This method provides a basic reverse JMESPath implementation that
+lets you go from a JMESPath-like string to a possibly deeply nested
+object. The ``params`` are mutated in-place, so subsequent calls
+can modify the same element by its index.
+
+    >>> build_param_structure(params, 'test[0]', 1)
+    >>> print(params)
+    {'test': [1]}
+
+    >>> build_param_structure(params, 'foo.bar[0].baz', 'hello world')
+    >>> print(params)
+    {'test': [1], 'foo': {'bar': [{'baz': 'hello, world'}]}}

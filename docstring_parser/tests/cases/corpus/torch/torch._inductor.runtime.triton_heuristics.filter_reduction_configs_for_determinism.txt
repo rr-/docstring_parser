@@ -1,0 +1,35 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+
+    Filter configs for reduction so the numerics can be deterministic.
+
+    Heuristics:
+    - skip reduction configs with too small RBLOCK
+    - skip reduction configs with XBLOCK==1 if we are confident it will not perform well
+    - if there is a tie, pick the config with second largest RBLOCK
+    - if there is still a tie, pick the config with second largest num_warps
+    - if there is still a tie, pick the config with second largest XBLOCK
+    
+=== parse google
+short_description: 'Filter configs for reduction so the numerics can be deterministic.'
+long_description: |
+  Heuristics:
+  - skip reduction configs with too small RBLOCK
+  - skip reduction configs with XBLOCK==1 if we are confident it will not perform well
+  - if there is a tie, pick the config with second largest RBLOCK
+  - if there is still a tie, pick the config with second largest num_warps
+  - if there is still a tie, pick the config with second largest XBLOCK
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+Filter configs for reduction so the numerics can be deterministic.
+
+Heuristics:
+- skip reduction configs with too small RBLOCK
+- skip reduction configs with XBLOCK==1 if we are confident it will not perform well
+- if there is a tie, pick the config with second largest RBLOCK
+- if there is still a tie, pick the config with second largest num_warps
+- if there is still a tie, pick the config with second largest XBLOCK

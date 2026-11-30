@@ -1,0 +1,18 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Mixin for attributes which should be replaced by mapper-assigned
+    attributes.
+
+    
+=== parse rest
+short_description: |
+  Mixin for attributes which should be replaced by mapper-assigned
+  attributes.
+blank_after_short_description: False
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Mixin for attributes which should be replaced by mapper-assigned
+attributes.

@@ -1,0 +1,31 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+Try to reconstruct an opaque object from existing graph inputs.
+
+        When make_fx encounters an untracked opaque reference type (e.g. a
+        DeviceMesh submesh captured by a backward closure), this method checks
+        if the type has a registered reconstruct_fn that can derive the object
+        from inputs already in the graph.  Returns an FX Node on success,
+        None on failure (falls back to get_attr constant).
+        
+=== parse google
+short_description: 'Try to reconstruct an opaque object from existing graph inputs.'
+long_description: |
+  When make_fx encounters an untracked opaque reference type (e.g. a
+  DeviceMesh submesh captured by a backward closure), this method checks
+  if the type has a registered reconstruct_fn that can derive the object
+  from inputs already in the graph.  Returns an FX Node on success,
+  None on failure (falls back to get_attr constant).
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+Try to reconstruct an opaque object from existing graph inputs.
+
+When make_fx encounters an untracked opaque reference type (e.g. a
+DeviceMesh submesh captured by a backward closure), this method checks
+if the type has a registered reconstruct_fn that can derive the object
+from inputs already in the graph.  Returns an FX Node on success,
+None on failure (falls back to get_attr constant).

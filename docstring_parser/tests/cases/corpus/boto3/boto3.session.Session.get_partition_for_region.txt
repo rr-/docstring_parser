@@ -1,0 +1,39 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+Lists the partition name of a particular region.
+
+        :type region_name: string
+        :param region_name: Name of the region to list partition for (e.g.,
+             us-east-1).
+
+        :rtype: string
+        :return: Returns the respective partition name (e.g., aws).
+        
+=== parse rest
+short_description: 'Lists the partition name of a particular region.'
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringParam
+  description: |
+    Name of the region to list partition for (e.g.,
+    us-east-1).
+  kind: param
+  key: 'param'
+  arg_name: 'region_name'
+  type_name: 'string'
+  is_optional: False
+- DocstringReturns
+  description: 'Returns the respective partition name (e.g., aws).'
+  kind: returns
+  key: 'return'
+  type_name: 'string'
+  is_generator: False
+=== detect
+rest
+=== compose rest
+Lists the partition name of a particular region.
+
+:param string region_name: Name of the region to list partition for (e.g.,
+    us-east-1).
+:return string: Returns the respective partition name (e.g., aws).

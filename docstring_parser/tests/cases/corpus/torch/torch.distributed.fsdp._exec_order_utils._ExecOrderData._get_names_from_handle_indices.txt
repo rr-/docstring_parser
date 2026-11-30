@@ -1,0 +1,21 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+
+        Returns a list of FQNs for each handle in ``handle_indices``. If a
+        handle index is invalid, then its FQNs are omitted from the returned
+        list.
+        
+=== parse google
+short_description: |
+  Returns a list of FQNs for each handle in ``handle_indices``. If a
+  handle index is invalid, then its FQNs are omitted from the returned
+  list.
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+Returns a list of FQNs for each handle in ``handle_indices``. If a
+handle index is invalid, then its FQNs are omitted from the returned
+list.

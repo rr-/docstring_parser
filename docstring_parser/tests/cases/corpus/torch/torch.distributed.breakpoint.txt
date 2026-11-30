@@ -1,0 +1,42 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+
+        Set a breakpoint, but only on a single rank.  All other ranks will wait for you to be
+        done with the breakpoint before continuing.
+
+        Args:
+            rank (int): Which rank to break on.  Default: ``0``
+            skip (int): Skip the first ``skip`` calls to this breakpoint. Default: ``0``.
+        
+=== parse google
+short_description: |
+  Set a breakpoint, but only on a single rank.  All other ranks will wait for you to be
+  done with the breakpoint before continuing.
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+- DocstringParam
+  description: 'Which rank to break on.  Default: ``0``'
+  kind: param
+  key: 'param'
+  arg_name: 'rank'
+  type_name: 'int'
+  is_optional: True
+  default: '0'
+- DocstringParam
+  description: 'Skip the first ``skip`` calls to this breakpoint. Default: ``0``.'
+  kind: param
+  key: 'param'
+  arg_name: 'skip'
+  type_name: 'int'
+  is_optional: True
+  default: '0'
+=== detect
+google
+=== compose google
+Set a breakpoint, but only on a single rank.  All other ranks will wait for you to be
+done with the breakpoint before continuing.
+
+Args:
+    rank (int): Which rank to break on.  Default: ``0``
+    skip (int): Skip the first ``skip`` calls to this breakpoint. Default: ``0``.

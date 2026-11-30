@@ -1,0 +1,31 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+        We are provided embeddings directly. We cannot infer which are padded so just generate sequential position ids.
+
+        Args:
+            inputs_embeds: torch.Tensor
+
+        Returns: torch.Tensor
+        
+=== parse google
+short_description: 'We are provided embeddings directly. We cannot infer which are padded so just generate sequential position ids.'
+long_description: 'Returns: torch.Tensor'
+blank_after_short_description: True
+blank_after_long_description: True
+style: google
+- DocstringParam
+  description: 'torch.Tensor'
+  kind: param
+  key: 'param'
+  arg_name: 'inputs_embeds'
+  is_optional: False
+=== detect
+google
+=== compose google
+We are provided embeddings directly. We cannot infer which are padded so just generate sequential position ids.
+
+Returns: torch.Tensor
+
+Args:
+    inputs_embeds: torch.Tensor

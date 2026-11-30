@@ -1,0 +1,87 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Represent a PostgreSQL range.
+
+    E.g.::
+
+        r = Range(10, 50, bounds="()")
+
+    The calling style is similar to that of psycopg and psycopg2, in part
+    to allow easier migration from previous SQLAlchemy versions that used
+    these objects directly.
+
+    :param lower: Lower bound value, or None
+    :param upper: Upper bound value, or None
+    :param bounds: keyword-only, optional string value that is one of
+     ``"()"``, ``"[)"``, ``"(]"``, ``"[]"``.  Defaults to ``"[)"``.
+    :param empty: keyword-only, optional bool indicating this is an "empty"
+     range
+
+    .. versionadded:: 2.0
+
+    
+=== parse rest
+short_description: 'Represent a PostgreSQL range.'
+long_description: |
+  E.g.::
+  
+      r = Range(10, 50, bounds="()")
+  
+  The calling style is similar to that of psycopg and psycopg2, in part
+  to allow easier migration from previous SQLAlchemy versions that used
+  these objects directly.
+  
+  .. versionadded:: 2.0
+blank_after_short_description: True
+blank_after_long_description: True
+style: rest
+- DocstringParam
+  description: 'Lower bound value, or None'
+  kind: param
+  key: 'param'
+  arg_name: 'lower'
+  is_optional: False
+- DocstringParam
+  description: 'Upper bound value, or None'
+  kind: param
+  key: 'param'
+  arg_name: 'upper'
+  is_optional: False
+- DocstringParam
+  description: |
+    keyword-only, optional string value that is one of
+    ``"()"``, ``"[)"``, ``"(]"``, ``"[]"``.  Defaults to ``"[)"``.
+  kind: param
+  key: 'param'
+  arg_name: 'bounds'
+  is_optional: True
+  default: '"[)"'
+- DocstringParam
+  description: |
+    keyword-only, optional bool indicating this is an "empty"
+    range
+  kind: param
+  key: 'param'
+  arg_name: 'empty'
+  is_optional: False
+=== detect
+rest
+=== compose rest
+Represent a PostgreSQL range.
+
+E.g.::
+
+    r = Range(10, 50, bounds="()")
+
+The calling style is similar to that of psycopg and psycopg2, in part
+to allow easier migration from previous SQLAlchemy versions that used
+these objects directly.
+
+.. versionadded:: 2.0
+
+:param lower: Lower bound value, or None
+:param upper: Upper bound value, or None
+:param bounds: keyword-only, optional string value that is one of
+    ``"()"``, ``"[)"``, ``"(]"``, ``"[]"``.  Defaults to ``"[)"``.
+:param empty: keyword-only, optional bool indicating this is an "empty"
+    range

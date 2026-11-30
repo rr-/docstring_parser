@@ -1,0 +1,56 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+Load a module from the package if it hasn't already been loaded, and then return
+        the module. Modules are loaded locally
+        to the importer and will appear in ``self.modules`` rather than ``sys.modules``.
+
+        Args:
+            name (str): Fully qualified name of the module to load.
+            package ([type], optional): Unused, but present to match the signature of importlib.import_module. Defaults to ``None``.
+
+        Returns:
+            types.ModuleType: The (possibly already) loaded module.
+        
+=== parse google
+short_description: |
+  Load a module from the package if it hasn't already been loaded, and then return
+  the module. Modules are loaded locally
+  to the importer and will appear in ``self.modules`` rather than ``sys.modules``.
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+- DocstringParam
+  description: 'Fully qualified name of the module to load.'
+  kind: param
+  key: 'param'
+  arg_name: 'name'
+  type_name: 'str'
+  is_optional: False
+- DocstringParam
+  description: 'Unused, but present to match the signature of importlib.import_module. Defaults to ``None``.'
+  kind: param
+  key: 'param'
+  arg_name: 'package'
+  type_name: '[type]'
+  is_optional: True
+  default: 'None'
+  raw_type_name: '[type], optional'
+- DocstringReturns
+  description: 'The (possibly already) loaded module.'
+  kind: returns
+  key: 'returns'
+  type_name: 'types.ModuleType'
+  is_generator: False
+=== detect
+google
+=== compose google
+Load a module from the package if it hasn't already been loaded, and then return
+the module. Modules are loaded locally
+to the importer and will appear in ``self.modules`` rather than ``sys.modules``.
+
+Args:
+    name (str): Fully qualified name of the module to load.
+    package ([type], optional): Unused, but present to match the signature of importlib.import_module. Defaults to ``None``.
+
+Returns:
+    types.ModuleType: The (possibly already) loaded module.

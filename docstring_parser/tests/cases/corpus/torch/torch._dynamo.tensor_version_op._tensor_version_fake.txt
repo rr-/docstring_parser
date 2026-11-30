@@ -1,0 +1,21 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+
+    The initial dynamo capture of _tensor_version + _unsafe_set_version_counter turns the
+    `._version` into an unbacked SymInt so that we don't need to specialize on the `._version`
+    of input tensors to the graph.
+    
+=== parse google
+short_description: |
+  The initial dynamo capture of _tensor_version + _unsafe_set_version_counter turns the
+  `._version` into an unbacked SymInt so that we don't need to specialize on the `._version`
+  of input tensors to the graph.
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+The initial dynamo capture of _tensor_version + _unsafe_set_version_counter turns the
+`._version` into an unbacked SymInt so that we don't need to specialize on the `._version`
+of input tensors to the graph.

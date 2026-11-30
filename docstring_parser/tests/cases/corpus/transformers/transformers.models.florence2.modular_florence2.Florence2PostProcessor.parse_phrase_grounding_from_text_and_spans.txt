@@ -1,0 +1,49 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+        Parse phrase grounding results.
+
+        Args:
+            text (`str`):
+                The generated text.
+            image_size (`tuple[int, int]`):
+                Image size (width, height).
+
+        Returns:
+            `list[dict[str, Any]]`: list of instances with 'bbox' and 'cat_name'.
+        
+=== parse google
+short_description: 'Parse phrase grounding results.'
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+- DocstringParam
+  description: 'The generated text.'
+  kind: param
+  key: 'param'
+  arg_name: 'text'
+  type_name: '`str`'
+  is_optional: False
+- DocstringParam
+  description: 'Image size (width, height).'
+  kind: param
+  key: 'param'
+  arg_name: 'image_size'
+  type_name: '`tuple[int, int]`'
+  is_optional: False
+- DocstringReturns
+  description: "`list[dict[str, Any]]`: list of instances with 'bbox' and 'cat_name'."
+  kind: returns
+  key: 'returns'
+  is_generator: False
+=== detect
+google
+=== compose google
+Parse phrase grounding results.
+
+Args:
+    text (`str`): The generated text.
+    image_size (`tuple[int, int]`): Image size (width, height).
+
+Returns:
+    `list[dict[str, Any]]`: list of instances with 'bbox' and 'cat_name'.

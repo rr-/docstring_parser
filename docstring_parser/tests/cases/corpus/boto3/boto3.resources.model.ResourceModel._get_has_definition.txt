@@ -1,0 +1,42 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+        Get a ``has`` relationship definition from a model, where the
+        service resource model is treated special in that it contains
+        a relationship to every resource defined for the service. This
+        allows things like ``s3.Object('bucket-name', 'key')`` to
+        work even though the JSON doesn't define it explicitly.
+
+        :rtype: dict
+        :return: Mapping of names to subresource and reference
+                 definitions.
+        
+=== parse rest
+short_description: |
+  Get a ``has`` relationship definition from a model, where the
+  service resource model is treated special in that it contains
+  a relationship to every resource defined for the service. This
+  allows things like ``s3.Object('bucket-name', 'key')`` to
+  work even though the JSON doesn't define it explicitly.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringReturns
+  description: |
+    Mapping of names to subresource and reference
+    definitions.
+  kind: returns
+  key: 'return'
+  type_name: 'dict'
+  is_generator: False
+=== detect
+rest
+=== compose rest
+Get a ``has`` relationship definition from a model, where the
+service resource model is treated special in that it contains
+a relationship to every resource defined for the service. This
+allows things like ``s3.Object('bucket-name', 'key')`` to
+work even though the JSON doesn't define it explicitly.
+
+:return dict: Mapping of names to subresource and reference
+    definitions.

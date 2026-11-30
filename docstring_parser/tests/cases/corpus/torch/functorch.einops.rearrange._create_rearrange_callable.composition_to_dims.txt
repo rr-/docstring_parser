@@ -1,0 +1,16 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+Convert a `ParsedExpression.composition` into a `Tensor.__getitem__` index of strings representing first
+        class dims.
+=== parse google
+short_description: |
+  Convert a `ParsedExpression.composition` into a `Tensor.__getitem__` index of strings representing first
+  class dims.
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+Convert a `ParsedExpression.composition` into a `Tensor.__getitem__` index of strings representing first
+class dims.

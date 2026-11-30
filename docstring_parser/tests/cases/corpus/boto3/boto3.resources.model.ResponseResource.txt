@@ -1,0 +1,36 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+    A resource response to create after performing an action.
+
+    :type definition: dict
+    :param definition: The JSON definition
+    :type resource_defs: dict
+    :param resource_defs: All resources defined in the service
+    
+=== parse rest
+short_description: 'A resource response to create after performing an action.'
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringParam
+  description: 'The JSON definition'
+  kind: param
+  key: 'param'
+  arg_name: 'definition'
+  type_name: 'dict'
+  is_optional: False
+- DocstringParam
+  description: 'All resources defined in the service'
+  kind: param
+  key: 'param'
+  arg_name: 'resource_defs'
+  type_name: 'dict'
+  is_optional: False
+=== detect
+rest
+=== compose rest
+A resource response to create after performing an action.
+
+:param dict definition: The JSON definition
+:param dict resource_defs: All resources defined in the service

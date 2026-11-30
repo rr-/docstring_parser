@@ -1,0 +1,70 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+An immutable mapping of the per-mapper / per-table binds established
+        for this :class:`_asyncio.AsyncSession`.
+
+        .. container:: class_bases
+
+            Proxied for the :class:`_asyncio.AsyncSession` class
+            on behalf of the :class:`_asyncio.scoping.async_scoped_session` class.
+
+        Like :attr:`_asyncio.AsyncSession.bind`, the collection is derived from
+        :attr:`_orm.Session.binds` on the underlying
+        :attr:`_asyncio.AsyncSession.sync_session` with each bind translated
+        back into the asyncio object it was established from; the keys are
+        therefore normalized in the same way as they are for
+        :attr:`_orm.Session.binds`.
+
+        As the collection is derived it is read-only; binds are established by
+        passing the :paramref:`_asyncio.AsyncSession.binds` parameter.
+
+        .. versionadded:: 2.1
+
+
+        
+=== parse rest
+short_description: |
+  An immutable mapping of the per-mapper / per-table binds established
+  for this :class:`_asyncio.AsyncSession`.
+long_description: |
+  .. container:: class_bases
+  
+      Proxied for the :class:`_asyncio.AsyncSession` class
+      on behalf of the :class:`_asyncio.scoping.async_scoped_session` class.
+  
+  Like :attr:`_asyncio.AsyncSession.bind`, the collection is derived from
+  :attr:`_orm.Session.binds` on the underlying
+  :attr:`_asyncio.AsyncSession.sync_session` with each bind translated
+  back into the asyncio object it was established from; the keys are
+  therefore normalized in the same way as they are for
+  :attr:`_orm.Session.binds`.
+  
+  As the collection is derived it is read-only; binds are established by
+  passing the :paramref:`_asyncio.AsyncSession.binds` parameter.
+  
+  .. versionadded:: 2.1
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+An immutable mapping of the per-mapper / per-table binds established
+for this :class:`_asyncio.AsyncSession`.
+
+.. container:: class_bases
+
+    Proxied for the :class:`_asyncio.AsyncSession` class
+    on behalf of the :class:`_asyncio.scoping.async_scoped_session` class.
+
+Like :attr:`_asyncio.AsyncSession.bind`, the collection is derived from
+:attr:`_orm.Session.binds` on the underlying
+:attr:`_asyncio.AsyncSession.sync_session` with each bind translated
+back into the asyncio object it was established from; the keys are
+therefore normalized in the same way as they are for
+:attr:`_orm.Session.binds`.
+
+As the collection is derived it is read-only; binds are established by
+passing the :paramref:`_asyncio.AsyncSession.binds` parameter.
+
+.. versionadded:: 2.1

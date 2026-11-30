@@ -1,0 +1,27 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+
+    Partition the joint graph into a forward graph and a backward graph. Returns:
+    - the forward and backward graphs
+    - the number of forward outputs and the number of symints saved for backward
+    - indices of inputs to detach
+    - adjusted inputs to forward
+    
+=== parse google
+short_description: |
+  Partition the joint graph into a forward graph and a backward graph. Returns:
+  - the forward and backward graphs
+  - the number of forward outputs and the number of symints saved for backward
+  - indices of inputs to detach
+  - adjusted inputs to forward
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+Partition the joint graph into a forward graph and a backward graph. Returns:
+- the forward and backward graphs
+- the number of forward outputs and the number of symints saved for backward
+- indices of inputs to detach
+- adjusted inputs to forward

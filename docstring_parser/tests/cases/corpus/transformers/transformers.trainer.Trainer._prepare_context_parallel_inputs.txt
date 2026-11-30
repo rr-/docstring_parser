@@ -1,0 +1,50 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+        Prepare inputs for context parallelism by setting up buffers and validation.
+
+        Args:
+            model: The model being trained
+            inputs: Input tensors to prepare
+
+        Returns:
+            tuple: (context_manager, prepared_inputs) where context_manager is either
+                   the context parallelism wrapper or a no-op context
+        
+=== parse google
+short_description: 'Prepare inputs for context parallelism by setting up buffers and validation.'
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+- DocstringParam
+  description: 'The model being trained'
+  kind: param
+  key: 'param'
+  arg_name: 'model'
+  is_optional: False
+- DocstringParam
+  description: 'Input tensors to prepare'
+  kind: param
+  key: 'param'
+  arg_name: 'inputs'
+  is_optional: False
+- DocstringReturns
+  description: |
+    (context_manager, prepared_inputs) where context_manager is either
+    the context parallelism wrapper or a no-op context
+  kind: returns
+  key: 'returns'
+  type_name: 'tuple'
+  is_generator: False
+=== detect
+google
+=== compose google
+Prepare inputs for context parallelism by setting up buffers and validation.
+
+Args:
+    model: The model being trained
+    inputs: Input tensors to prepare
+
+Returns:
+    tuple: (context_manager, prepared_inputs) where context_manager is either
+        the context parallelism wrapper or a no-op context

@@ -1,0 +1,16 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+For new style any_(), all_(), ensure compared literal value
+        receives appropriate bound parameter type.
+=== parse rest
+short_description: |
+  For new style any_(), all_(), ensure compared literal value
+  receives appropriate bound parameter type.
+blank_after_short_description: False
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+For new style any_(), all_(), ensure compared literal value
+receives appropriate bound parameter type.

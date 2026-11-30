@@ -1,0 +1,80 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+
+    Input:
+
+    {
+      'subgraph_0': {
+        'ref_node_name': 'linear1',
+        'ref_node_target_type': '...',
+        'fqn': '...',
+        'candidates': {
+          '1': {
+            'qconfig_str': ...,
+            'comparison_fn_name': ...,
+            'cmp_raw': [45.0, 55.0],
+            'cmp_mean': 50.0,
+          },
+          ...,
+        },
+      },
+    }
+
+    Prints:
+
+    node_name | node_type | fqn | 0    | 1    | ...
+    linear1   | ...       | ... | 45.0 | 50.0 | ...
+    
+=== parse google
+short_description: 'Input:'
+long_description: |
+  {
+    'subgraph_0': {
+      'ref_node_name': 'linear1',
+      'ref_node_target_type': '...',
+      'fqn': '...',
+      'candidates': {
+        '1': {
+          'qconfig_str': ...,
+          'comparison_fn_name': ...,
+          'cmp_raw': [45.0, 55.0],
+          'cmp_mean': 50.0,
+        },
+        ...,
+      },
+    },
+  }
+  
+  Prints:
+  
+  node_name | node_type | fqn | 0    | 1    | ...
+  linear1   | ...       | ... | 45.0 | 50.0 | ...
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+Input:
+
+{
+  'subgraph_0': {
+    'ref_node_name': 'linear1',
+    'ref_node_target_type': '...',
+    'fqn': '...',
+    'candidates': {
+      '1': {
+        'qconfig_str': ...,
+        'comparison_fn_name': ...,
+        'cmp_raw': [45.0, 55.0],
+        'cmp_mean': 50.0,
+      },
+      ...,
+    },
+  },
+}
+
+Prints:
+
+node_name | node_type | fqn | 0    | 1    | ...
+linear1   | ...       | ... | 45.0 | 50.0 | ...

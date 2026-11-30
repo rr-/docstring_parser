@@ -1,0 +1,66 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+
+        Previously we name the multi kernel as "multi_kernel_{kernel_names[0]}".
+        This has some minor issue.
+
+        E.g. for persistent reduction https://gist.github.com/shunting314/39e7c00ff8bb2055942ed5a3255d61ca ,
+        there are 2 flavors of non-persistent reduction:
+          https://gist.github.com/shunting314/056d43d35907e87efb883970b35c17d4
+        and
+          https://gist.github.com/shunting314/02ee753b65c513c54e695626afe682bd
+
+        The only different is cache eviction policy.
+
+        We should name the multi-kernel differently in these 2 cases.
+
+        kernels:
+            A list of kernels
+        kernel_shape_keys:
+            Specified for size-hint multi-kernels.
+            Each list element is a shape key, corresponding to the concrete input & output size hints each kernel was tuned for.
+        
+=== parse google
+short_description: |
+  Previously we name the multi kernel as "multi_kernel_{kernel_names[0]}".
+  This has some minor issue.
+long_description: |
+  E.g. for persistent reduction https://gist.github.com/shunting314/39e7c00ff8bb2055942ed5a3255d61ca ,
+  there are 2 flavors of non-persistent reduction:
+    https://gist.github.com/shunting314/056d43d35907e87efb883970b35c17d4
+  and
+    https://gist.github.com/shunting314/02ee753b65c513c54e695626afe682bd
+  
+  The only different is cache eviction policy.
+  
+  We should name the multi-kernel differently in these 2 cases.
+  
+  kernels:
+      A list of kernels
+  kernel_shape_keys:
+      Specified for size-hint multi-kernels.
+      Each list element is a shape key, corresponding to the concrete input & output size hints each kernel was tuned for.
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+Previously we name the multi kernel as "multi_kernel_{kernel_names[0]}".
+This has some minor issue.
+
+E.g. for persistent reduction https://gist.github.com/shunting314/39e7c00ff8bb2055942ed5a3255d61ca ,
+there are 2 flavors of non-persistent reduction:
+  https://gist.github.com/shunting314/056d43d35907e87efb883970b35c17d4
+and
+  https://gist.github.com/shunting314/02ee753b65c513c54e695626afe682bd
+
+The only different is cache eviction policy.
+
+We should name the multi-kernel differently in these 2 cases.
+
+kernels:
+    A list of kernels
+kernel_shape_keys:
+    Specified for size-hint multi-kernels.
+    Each list element is a shape key, corresponding to the concrete input & output size hints each kernel was tuned for.

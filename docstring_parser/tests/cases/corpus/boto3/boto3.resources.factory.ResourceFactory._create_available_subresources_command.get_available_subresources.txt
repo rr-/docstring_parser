@@ -1,0 +1,34 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+            Returns a list of all the available sub-resources for this
+            Resource.
+
+            :returns: A list containing the name of each sub-resource for this
+                resource
+            :rtype: list of str
+            
+=== parse rest
+short_description: |
+  Returns a list of all the available sub-resources for this
+  Resource.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringReturns
+  description: |
+    A list containing the name of each sub-resource for this
+    resource
+  kind: returns
+  key: 'returns'
+  type_name: 'list of str'
+  is_generator: False
+=== detect
+rest
+=== compose rest
+Returns a list of all the available sub-resources for this
+Resource.
+
+:returns: A list containing the name of each sub-resource for this
+    resource
+:rtype: list of str

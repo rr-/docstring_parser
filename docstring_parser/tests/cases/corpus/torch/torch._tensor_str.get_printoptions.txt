@@ -1,0 +1,17 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+Gets the current options for printing, as a dictionary that
+    can be passed as ``**kwargs`` to set_printoptions().
+    
+=== parse google
+short_description: |
+  Gets the current options for printing, as a dictionary that
+  can be passed as ``**kwargs`` to set_printoptions().
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+Gets the current options for printing, as a dictionary that
+can be passed as ``**kwargs`` to set_printoptions().

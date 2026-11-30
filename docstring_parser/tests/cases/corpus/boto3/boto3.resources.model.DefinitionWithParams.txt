@@ -1,0 +1,33 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+    An item which has parameters exposed via the ``params`` property.
+    A request has an operation and parameters, while a waiter has
+    a name, a low-level waiter name and parameters.
+
+    :type definition: dict
+    :param definition: The JSON definition
+    
+=== parse rest
+short_description: |
+  An item which has parameters exposed via the ``params`` property.
+  A request has an operation and parameters, while a waiter has
+  a name, a low-level waiter name and parameters.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringParam
+  description: 'The JSON definition'
+  kind: param
+  key: 'param'
+  arg_name: 'definition'
+  type_name: 'dict'
+  is_optional: False
+=== detect
+rest
+=== compose rest
+An item which has parameters exposed via the ``params`` property.
+A request has an operation and parameters, while a waiter has
+a name, a low-level waiter name and parameters.
+
+:param dict definition: The JSON definition

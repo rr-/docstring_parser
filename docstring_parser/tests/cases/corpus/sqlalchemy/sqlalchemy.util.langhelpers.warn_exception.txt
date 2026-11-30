@@ -1,0 +1,18 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+executes the given function, catches all exceptions and converts to
+    a warning.
+
+    
+=== parse rest
+short_description: |
+  executes the given function, catches all exceptions and converts to
+  a warning.
+blank_after_short_description: False
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+executes the given function, catches all exceptions and converts to
+a warning.

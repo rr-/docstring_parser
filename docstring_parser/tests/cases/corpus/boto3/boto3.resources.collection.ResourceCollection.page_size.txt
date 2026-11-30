@@ -1,0 +1,41 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+        Fetch at most this many resources per service request.
+
+            >>> for obj in s3.Bucket('boto3').objects.page_size(100):
+            ...     print(obj.key)
+
+        :type count: int
+        :param count: Fetch this many items per request
+        :rtype: :py:class:`ResourceCollection`
+        
+=== parse rest
+short_description: 'Fetch at most this many resources per service request.'
+long_description: |
+      >>> for obj in s3.Bucket('boto3').objects.page_size(100):
+      ...     print(obj.key)
+blank_after_short_description: True
+blank_after_long_description: True
+style: rest
+- DocstringParam
+  description: 'Fetch this many items per request'
+  kind: param
+  key: 'param'
+  arg_name: 'count'
+  type_name: 'int'
+  is_optional: False
+- DocstringReturns
+  kind: returns
+  type_name: ':py:class:`ResourceCollection`'
+  is_generator: False
+=== detect
+rest
+=== compose rest
+Fetch at most this many resources per service request.
+
+    >>> for obj in s3.Bucket('boto3').objects.page_size(100):
+    ...     print(obj.key)
+
+:param int count: Fetch this many items per request
+:rtype: :py:class:`ResourceCollection`

@@ -1,0 +1,45 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+        Args:
+            pixel_values (`torch.Tensor` of shape `(batch_size, sequence_length, patch_size * patch_size * image_channels)`):
+                The tensors corresponding to the input images.
+            attention_mask (`torch.Tensor`, *optional*):
+                The attention_mask used in forward function shape [batch_size X sequence_length] if not None.
+            grid_thw (`torch.LongTensor` of shape `(num_images, 3)`, *optional*):
+                The temporal, height and width of feature shape of each image in LLM.
+        
+=== parse google
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+- DocstringParam
+  description: 'The tensors corresponding to the input images.'
+  kind: param
+  key: 'param'
+  arg_name: 'pixel_values'
+  type_name: '`torch.Tensor` of shape `(batch_size, sequence_length, patch_size * patch_size * image_channels)`'
+  is_optional: False
+- DocstringParam
+  description: 'The attention_mask used in forward function shape [batch_size X sequence_length] if not None.'
+  kind: param
+  key: 'param'
+  arg_name: 'attention_mask'
+  type_name: '`torch.Tensor`'
+  is_optional: True
+  raw_type_name: '`torch.Tensor`, *optional*'
+- DocstringParam
+  description: 'The temporal, height and width of feature shape of each image in LLM.'
+  kind: param
+  key: 'param'
+  arg_name: 'grid_thw'
+  type_name: '`torch.LongTensor` of shape `(num_images, 3)`'
+  is_optional: True
+  raw_type_name: '`torch.LongTensor` of shape `(num_images, 3)`, *optional*'
+=== detect
+google
+=== compose google
+Args:
+    pixel_values (`torch.Tensor` of shape `(batch_size, sequence_length, patch_size * patch_size * image_channels)`): The tensors corresponding to the input images.
+    attention_mask (`torch.Tensor`, *optional*): The attention_mask used in forward function shape [batch_size X sequence_length] if not None.
+    grid_thw (`torch.LongTensor` of shape `(num_images, 3)`, *optional*): The temporal, height and width of feature shape of each image in LLM.

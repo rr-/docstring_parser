@@ -1,0 +1,25 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+Mirrors CPython's PyObject_IsSubclass / object_issubclass.
+
+    https://github.com/python/cpython/blob/v3.13.0/Objects/abstract.c#L2766-L2823
+
+    This only attempts to replicate object_issubclass, otherwise we delegate to cpython
+    
+=== parse google
+short_description: "Mirrors CPython's PyObject_IsSubclass / object_issubclass."
+long_description: |
+  https://github.com/python/cpython/blob/v3.13.0/Objects/abstract.c#L2766-L2823
+  
+  This only attempts to replicate object_issubclass, otherwise we delegate to cpython
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+Mirrors CPython's PyObject_IsSubclass / object_issubclass.
+
+https://github.com/python/cpython/blob/v3.13.0/Objects/abstract.c#L2766-L2823
+
+This only attempts to replicate object_issubclass, otherwise we delegate to cpython

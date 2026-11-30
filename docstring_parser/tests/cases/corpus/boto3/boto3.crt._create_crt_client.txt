@@ -1,0 +1,22 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+Create a CRT S3 Client for file transfer.
+
+    Instantiating many of these may lead to degraded performance or
+    system resource exhaustion.
+    
+=== parse rest
+short_description: 'Create a CRT S3 Client for file transfer.'
+long_description: |
+  Instantiating many of these may lead to degraded performance or
+  system resource exhaustion.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Create a CRT S3 Client for file transfer.
+
+Instantiating many of these may lead to degraded performance or
+system resource exhaustion.

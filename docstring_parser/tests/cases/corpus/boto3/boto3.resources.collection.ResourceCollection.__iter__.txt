@@ -1,0 +1,49 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+        A generator which yields resource instances after doing the
+        appropriate service operation calls and handling any pagination
+        on your behalf.
+
+        Page size, item limit, and filter parameters are applied
+        if they have previously been set.
+
+            >>> bucket = s3.Bucket('boto3')
+            >>> for obj in bucket.objects.all():
+            ...     print(obj.key)
+            'key1'
+            'key2'
+
+        
+=== parse rest
+short_description: |
+  A generator which yields resource instances after doing the
+  appropriate service operation calls and handling any pagination
+  on your behalf.
+long_description: |
+  Page size, item limit, and filter parameters are applied
+  if they have previously been set.
+  
+      >>> bucket = s3.Bucket('boto3')
+      >>> for obj in bucket.objects.all():
+      ...     print(obj.key)
+      'key1'
+      'key2'
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+A generator which yields resource instances after doing the
+appropriate service operation calls and handling any pagination
+on your behalf.
+
+Page size, item limit, and filter parameters are applied
+if they have previously been set.
+
+    >>> bucket = s3.Bucket('boto3')
+    >>> for obj in bucket.objects.all():
+    ...     print(obj.key)
+    'key1'
+    'key2'

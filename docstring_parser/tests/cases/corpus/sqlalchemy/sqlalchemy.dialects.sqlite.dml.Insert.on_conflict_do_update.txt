@@ -1,0 +1,159 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+
+        Specifies a DO UPDATE SET action for ON CONFLICT clause.
+
+        This method may be invoked more than once against the same
+        :class:`_sqlite.Insert` construct, where each ``ON CONFLICT`` clause
+        renders in the order in which it was established.
+
+        .. versionadded:: 2.1  Multiple ``ON CONFLICT`` clauses may be
+           established on a single :class:`_sqlite.Insert` construct.
+
+        .. seealso::
+
+            :ref:`sqlite_on_conflict_multiple`
+
+        :param index_elements:
+         A sequence consisting of string column names, :class:`_schema.Column`
+         objects, or other column expression objects that will be used
+         to infer a target index or unique constraint.
+
+        :param index_where:
+         Additional WHERE criterion that can be used to infer a
+         conditional target index.
+
+        :param set\_:
+         A dictionary or other mapping object
+         where the keys are either names of columns in the target table,
+         or :class:`_schema.Column` objects or other ORM-mapped columns
+         matching that of the target table, and expressions or literals
+         as values, specifying the ``SET`` actions to take.
+
+         .. versionadded:: 1.4 The
+            :paramref:`_sqlite.Insert.on_conflict_do_update.set_`
+            parameter supports :class:`_schema.Column` objects from the target
+            :class:`_schema.Table` as keys.
+
+         .. warning:: This dictionary does **not** take into account
+            Python-specified default UPDATE values or generation functions,
+            e.g. those specified using :paramref:`_schema.Column.onupdate`.
+            These values will not be exercised for an ON CONFLICT style of
+            UPDATE, unless they are manually specified in the
+            :paramref:`.Insert.on_conflict_do_update.set_` dictionary.
+
+        :param where:
+         Optional argument. An expression object representing a ``WHERE``
+         clause that restricts the rows affected by ``DO UPDATE SET``. Rows not
+         meeting the ``WHERE`` condition will not be updated (effectively a
+         ``DO NOTHING`` for those rows).
+
+        
+=== parse rest
+short_description: 'Specifies a DO UPDATE SET action for ON CONFLICT clause.'
+long_description: |
+  This method may be invoked more than once against the same
+  :class:`_sqlite.Insert` construct, where each ``ON CONFLICT`` clause
+  renders in the order in which it was established.
+  
+  .. versionadded:: 2.1  Multiple ``ON CONFLICT`` clauses may be
+     established on a single :class:`_sqlite.Insert` construct.
+  
+  .. seealso::
+  
+      :ref:`sqlite_on_conflict_multiple`
+blank_after_short_description: True
+blank_after_long_description: True
+style: rest
+- DocstringParam
+  description: |
+    A sequence consisting of string column names, :class:`_schema.Column`
+    objects, or other column expression objects that will be used
+    to infer a target index or unique constraint.
+  kind: param
+  key: 'param'
+  arg_name: 'index_elements'
+  is_optional: False
+- DocstringParam
+  description: |
+    Additional WHERE criterion that can be used to infer a
+    conditional target index.
+  kind: param
+  key: 'param'
+  arg_name: 'index_where'
+  is_optional: False
+- DocstringParam
+  description: |
+    A dictionary or other mapping object
+    where the keys are either names of columns in the target table,
+    or :class:`_schema.Column` objects or other ORM-mapped columns
+    matching that of the target table, and expressions or literals
+    as values, specifying the ``SET`` actions to take.
+    
+    .. versionadded:: 1.4 The
+       :paramref:`_sqlite.Insert.on_conflict_do_update.set_`
+       parameter supports :class:`_schema.Column` objects from the target
+       :class:`_schema.Table` as keys.
+    
+    .. warning:: This dictionary does **not** take into account
+       Python-specified default UPDATE values or generation functions,
+       e.g. those specified using :paramref:`_schema.Column.onupdate`.
+       These values will not be exercised for an ON CONFLICT style of
+       UPDATE, unless they are manually specified in the
+       :paramref:`.Insert.on_conflict_do_update.set_` dictionary.
+  kind: param
+  key: 'param'
+  arg_name: 'set_'
+  is_optional: False
+- DocstringParam
+  description: |
+    Optional argument. An expression object representing a ``WHERE``
+    clause that restricts the rows affected by ``DO UPDATE SET``. Rows not
+    meeting the ``WHERE`` condition will not be updated (effectively a
+    ``DO NOTHING`` for those rows).
+  kind: param
+  key: 'param'
+  arg_name: 'where'
+  is_optional: False
+=== detect
+rest
+=== compose rest
+Specifies a DO UPDATE SET action for ON CONFLICT clause.
+
+This method may be invoked more than once against the same
+:class:`_sqlite.Insert` construct, where each ``ON CONFLICT`` clause
+renders in the order in which it was established.
+
+.. versionadded:: 2.1  Multiple ``ON CONFLICT`` clauses may be
+   established on a single :class:`_sqlite.Insert` construct.
+
+.. seealso::
+
+    :ref:`sqlite_on_conflict_multiple`
+
+:param index_elements: A sequence consisting of string column names, :class:`_schema.Column`
+    objects, or other column expression objects that will be used
+    to infer a target index or unique constraint.
+:param index_where: Additional WHERE criterion that can be used to infer a
+    conditional target index.
+:param set\_: A dictionary or other mapping object
+    where the keys are either names of columns in the target table,
+    or :class:`_schema.Column` objects or other ORM-mapped columns
+    matching that of the target table, and expressions or literals
+    as values, specifying the ``SET`` actions to take.
+
+    .. versionadded:: 1.4 The
+       :paramref:`_sqlite.Insert.on_conflict_do_update.set_`
+       parameter supports :class:`_schema.Column` objects from the target
+       :class:`_schema.Table` as keys.
+
+    .. warning:: This dictionary does **not** take into account
+       Python-specified default UPDATE values or generation functions,
+       e.g. those specified using :paramref:`_schema.Column.onupdate`.
+       These values will not be exercised for an ON CONFLICT style of
+       UPDATE, unless they are manually specified in the
+       :paramref:`.Insert.on_conflict_do_update.set_` dictionary.
+:param where: Optional argument. An expression object representing a ``WHERE``
+    clause that restricts the rows affected by ``DO UPDATE SET``. Rows not
+    meeting the ``WHERE`` condition will not be updated (effectively a
+    ``DO NOTHING`` for those rows).

@@ -1,0 +1,36 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+        Get a list of sub-resources or references.
+
+        :type subresources: bool
+        :param subresources: ``True`` to get sub-resources, ``False`` to
+                             get references.
+        :rtype: list(:py:class:`Action`)
+        
+=== parse rest
+short_description: 'Get a list of sub-resources or references.'
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringParam
+  description: |
+    ``True`` to get sub-resources, ``False`` to
+    get references.
+  kind: param
+  key: 'param'
+  arg_name: 'subresources'
+  type_name: 'bool'
+  is_optional: False
+- DocstringReturns
+  kind: returns
+  type_name: 'list(:py:class:`Action`)'
+  is_generator: False
+=== detect
+rest
+=== compose rest
+Get a list of sub-resources or references.
+
+:param bool subresources: ``True`` to get sub-resources, ``False`` to
+    get references.
+:rtype: list(:py:class:`Action`)

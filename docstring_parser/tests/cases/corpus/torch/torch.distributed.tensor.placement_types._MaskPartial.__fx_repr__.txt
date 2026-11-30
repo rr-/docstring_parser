@@ -1,0 +1,18 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+
+        Returns FX-evaluable repr and required globals for Partial placement.
+        Needed for passing this type as an input to a custom op.
+        
+=== parse google
+short_description: |
+  Returns FX-evaluable repr and required globals for Partial placement.
+  Needed for passing this type as an input to a custom op.
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+Returns FX-evaluable repr and required globals for Partial placement.
+Needed for passing this type as an input to a custom op.

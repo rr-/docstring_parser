@@ -1,0 +1,96 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+
+        :type table_name: str
+        :param table_name: The name of the table.  The class handles
+            batch writes to a single table.
+
+        :type client: ``botocore.client.Client``
+        :param client: A botocore client.  Note this client
+            **must** have the dynamodb customizations applied
+            to it for transforming AttributeValues into the
+            wire protocol.  What this means in practice is that
+            you need to use a client that comes from a DynamoDB
+            resource if you're going to instantiate this class
+            directly, i.e
+            ``boto3.resource('dynamodb').Table('foo').meta.client``.
+
+        :type flush_amount: int
+        :param flush_amount: The number of items to keep in
+            a local buffer before sending a batch_write_item
+            request to DynamoDB.
+
+        :type overwrite_by_pkeys: list(string)
+        :param overwrite_by_pkeys: De-duplicate request items in buffer
+            if match new request item on specified primary keys. i.e
+            ``["partition_key1", "sort_key2", "sort_key3"]``
+
+        
+=== parse rest
+blank_after_short_description: False
+blank_after_long_description: False
+style: rest
+- DocstringParam
+  description: |
+    The name of the table.  The class handles
+    batch writes to a single table.
+  kind: param
+  key: 'param'
+  arg_name: 'table_name'
+  type_name: 'str'
+  is_optional: False
+- DocstringParam
+  description: |
+    A botocore client.  Note this client
+    **must** have the dynamodb customizations applied
+    to it for transforming AttributeValues into the
+    wire protocol.  What this means in practice is that
+    you need to use a client that comes from a DynamoDB
+    resource if you're going to instantiate this class
+    directly, i.e
+    ``boto3.resource('dynamodb').Table('foo').meta.client``.
+  kind: param
+  key: 'param'
+  arg_name: 'client'
+  type_name: '``botocore.client.Client``'
+  is_optional: False
+- DocstringParam
+  description: |
+    The number of items to keep in
+    a local buffer before sending a batch_write_item
+    request to DynamoDB.
+  kind: param
+  key: 'param'
+  arg_name: 'flush_amount'
+  type_name: 'int'
+  is_optional: False
+- DocstringParam
+  description: |
+    De-duplicate request items in buffer
+    if match new request item on specified primary keys. i.e
+    ``["partition_key1", "sort_key2", "sort_key3"]``
+  kind: param
+  key: 'param'
+  arg_name: 'overwrite_by_pkeys'
+  type_name: 'list(string)'
+  is_optional: False
+=== detect
+rest
+=== compose rest
+:param str table_name: The name of the table.  The class handles
+    batch writes to a single table.
+:param ``botocore.client.Client`` client: A botocore client.  Note this client
+    **must** have the dynamodb customizations applied
+    to it for transforming AttributeValues into the
+    wire protocol.  What this means in practice is that
+    you need to use a client that comes from a DynamoDB
+    resource if you're going to instantiate this class
+    directly, i.e
+    ``boto3.resource('dynamodb').Table('foo').meta.client``.
+:param int flush_amount: The number of items to keep in
+    a local buffer before sending a batch_write_item
+    request to DynamoDB.
+:param list(string) overwrite_by_pkeys: De-duplicate request items in buffer
+    if match new request item on specified primary keys. i.e
+    ``["partition_key1", "sort_key2", "sort_key3"]``

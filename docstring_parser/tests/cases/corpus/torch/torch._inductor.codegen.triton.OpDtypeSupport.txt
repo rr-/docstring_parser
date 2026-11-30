@@ -1,0 +1,18 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+
+    Some Triton ops such as libdevice and tl.math only support float32 and float64.
+    This class records which dtypes are supported by specific IR ops.
+    
+=== parse google
+short_description: |
+  Some Triton ops such as libdevice and tl.math only support float32 and float64.
+  This class records which dtypes are supported by specific IR ops.
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+Some Triton ops such as libdevice and tl.math only support float32 and float64.
+This class records which dtypes are supported by specific IR ops.

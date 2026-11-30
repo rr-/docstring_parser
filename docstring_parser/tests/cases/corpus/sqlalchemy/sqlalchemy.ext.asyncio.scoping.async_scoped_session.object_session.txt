@@ -1,0 +1,52 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Return the :class:`.Session` to which an object belongs.
+
+        .. container:: class_bases
+
+            Proxied for the :class:`_asyncio.AsyncSession` class on
+            behalf of the :class:`_asyncio.scoping.async_scoped_session` class.
+
+        .. container:: class_bases
+
+            Proxied for the :class:`_orm.Session` class on
+            behalf of the :class:`_asyncio.AsyncSession` class.
+
+        This is an alias of :func:`.object_session`.
+
+
+
+        
+=== parse rest
+short_description: 'Return the :class:`.Session` to which an object belongs.'
+long_description: |
+  .. container:: class_bases
+  
+      Proxied for the :class:`_asyncio.AsyncSession` class on
+      behalf of the :class:`_asyncio.scoping.async_scoped_session` class.
+  
+  .. container:: class_bases
+  
+      Proxied for the :class:`_orm.Session` class on
+      behalf of the :class:`_asyncio.AsyncSession` class.
+  
+  This is an alias of :func:`.object_session`.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Return the :class:`.Session` to which an object belongs.
+
+.. container:: class_bases
+
+    Proxied for the :class:`_asyncio.AsyncSession` class on
+    behalf of the :class:`_asyncio.scoping.async_scoped_session` class.
+
+.. container:: class_bases
+
+    Proxied for the :class:`_orm.Session` class on
+    behalf of the :class:`_asyncio.AsyncSession` class.
+
+This is an alias of :func:`.object_session`.

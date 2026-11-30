@@ -1,0 +1,44 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+Sub-pixel refinement via Hessian on log-heatmaps (UDP Dark Pose).
+
+    Args:
+        keypoints: Shape `(num_persons, num_keypoints, 2)` x/y in heatmap pixel coordinates.
+        heatmaps: Shape `(num_persons, num_keypoints, height, width)`.
+
+    Returns:
+        `(num_persons, num_keypoints, 2)` refined keypoint locations.
+    
+=== parse google
+short_description: 'Sub-pixel refinement via Hessian on log-heatmaps (UDP Dark Pose).'
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+- DocstringParam
+  description: 'Shape `(num_persons, num_keypoints, 2)` x/y in heatmap pixel coordinates.'
+  kind: param
+  key: 'param'
+  arg_name: 'keypoints'
+  is_optional: False
+- DocstringParam
+  description: 'Shape `(num_persons, num_keypoints, height, width)`.'
+  kind: param
+  key: 'param'
+  arg_name: 'heatmaps'
+  is_optional: False
+- DocstringReturns
+  description: '`(num_persons, num_keypoints, 2)` refined keypoint locations.'
+  kind: returns
+  key: 'returns'
+  is_generator: False
+=== detect
+google
+=== compose google
+Sub-pixel refinement via Hessian on log-heatmaps (UDP Dark Pose).
+
+Args:
+    keypoints: Shape `(num_persons, num_keypoints, 2)` x/y in heatmap pixel coordinates.
+    heatmaps: Shape `(num_persons, num_keypoints, height, width)`.
+
+Returns:
+    `(num_persons, num_keypoints, 2)` refined keypoint locations.

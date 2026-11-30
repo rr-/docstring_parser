@@ -1,0 +1,34 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+A simple constructor that allows initialization from kwargs.
+
+    Sets attributes on the constructed instance using the names and
+    values in ``kwargs``.
+
+    Only keys that are present as
+    attributes of the instance's class are allowed. These could be,
+    for example, any mapped columns or relationships.
+    
+=== parse rest
+short_description: 'A simple constructor that allows initialization from kwargs.'
+long_description: |
+  Sets attributes on the constructed instance using the names and
+  values in ``kwargs``.
+  
+  Only keys that are present as
+  attributes of the instance's class are allowed. These could be,
+  for example, any mapped columns or relationships.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+A simple constructor that allows initialization from kwargs.
+
+Sets attributes on the constructed instance using the names and
+values in ``kwargs``.
+
+Only keys that are present as
+attributes of the instance's class are allowed. These could be,
+for example, any mapped columns or relationships.

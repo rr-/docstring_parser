@@ -1,0 +1,18 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+        pixel_values (`torch.Tensor` of shape `(batch_size, num_channels, image_size, image_size)`):
+            The tensors corresponding to the input images.
+        
+=== parse google
+short_description: 'pixel_values (`torch.Tensor` of shape `(batch_size, num_channels, image_size, image_size)`):'
+long_description: '    The tensors corresponding to the input images.'
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+
+pixel_values (`torch.Tensor` of shape `(batch_size, num_channels, image_size, image_size)`):
+    The tensors corresponding to the input images.

@@ -1,0 +1,35 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Close this :class:`.Transaction`.
+
+        If this transaction is the base transaction in a begin/commit
+        nesting, the transaction will rollback().  Otherwise, the
+        method returns.
+
+        This is used to cancel a Transaction without affecting the scope of
+        an enclosing transaction.
+
+        
+=== parse rest
+short_description: 'Close this :class:`.Transaction`.'
+long_description: |
+  If this transaction is the base transaction in a begin/commit
+  nesting, the transaction will rollback().  Otherwise, the
+  method returns.
+  
+  This is used to cancel a Transaction without affecting the scope of
+  an enclosing transaction.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Close this :class:`.Transaction`.
+
+If this transaction is the base transaction in a begin/commit
+nesting, the transaction will rollback().  Otherwise, the
+method returns.
+
+This is used to cancel a Transaction without affecting the scope of
+an enclosing transaction.

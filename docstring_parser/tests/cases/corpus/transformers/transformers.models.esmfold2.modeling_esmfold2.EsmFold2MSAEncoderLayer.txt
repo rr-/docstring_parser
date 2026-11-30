@@ -1,0 +1,34 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+One MSA encoder layer: OPM into pair, MSA pair-weighted averaging, then the pair update.
+
+    The pair half is exactly an `EsmFold2PairUpdateLayer`, so it is inherited rather than repeated.
+
+    The final layer updates only the pair stream, so it does not build the two MSA-stream submodules:
+    the released checkpoints carry no weights for them (the MSA representation it would produce is
+    never read), and `nn.Identity` is not a substitute -- these sit on residuals, so an identity would
+    double the stream rather than leave it alone.
+    
+=== parse google
+short_description: 'One MSA encoder layer: OPM into pair, MSA pair-weighted averaging, then the pair update.'
+long_description: |
+  The pair half is exactly an `EsmFold2PairUpdateLayer`, so it is inherited rather than repeated.
+  
+  The final layer updates only the pair stream, so it does not build the two MSA-stream submodules:
+  the released checkpoints carry no weights for them (the MSA representation it would produce is
+  never read), and `nn.Identity` is not a substitute -- these sit on residuals, so an identity would
+  double the stream rather than leave it alone.
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+One MSA encoder layer: OPM into pair, MSA pair-weighted averaging, then the pair update.
+
+The pair half is exactly an `EsmFold2PairUpdateLayer`, so it is inherited rather than repeated.
+
+The final layer updates only the pair stream, so it does not build the two MSA-stream submodules:
+the released checkpoints carry no weights for them (the MSA representation it would produce is
+never read), and `nn.Identity` is not a substitute -- these sit on residuals, so an identity would
+double the stream rather than leave it alone.

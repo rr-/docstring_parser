@@ -1,0 +1,25 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Initialize a queue object with a given maximum size.
+
+        If `maxsize` is <= 0, the queue size is infinite.
+
+        If `use_lifo` is True, this Queue acts like a Stack (LIFO).
+        
+=== parse rest
+short_description: 'Initialize a queue object with a given maximum size.'
+long_description: |
+  If `maxsize` is <= 0, the queue size is infinite.
+  
+  If `use_lifo` is True, this Queue acts like a Stack (LIFO).
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Initialize a queue object with a given maximum size.
+
+If `maxsize` is <= 0, the queue size is infinite.
+
+If `use_lifo` is True, this Queue acts like a Stack (LIFO).

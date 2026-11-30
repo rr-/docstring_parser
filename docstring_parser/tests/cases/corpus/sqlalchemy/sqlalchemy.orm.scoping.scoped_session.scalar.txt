@@ -1,0 +1,42 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Execute a statement and return a scalar result.
+
+        .. container:: class_bases
+
+            Proxied for the :class:`_orm.Session` class on
+            behalf of the :class:`_orm.scoping.scoped_session` class.
+
+        Usage and parameters are the same as that of
+        :meth:`_orm.Session.execute`; the return result is a scalar Python
+        value.
+
+
+        
+=== parse rest
+short_description: 'Execute a statement and return a scalar result.'
+long_description: |
+  .. container:: class_bases
+  
+      Proxied for the :class:`_orm.Session` class on
+      behalf of the :class:`_orm.scoping.scoped_session` class.
+  
+  Usage and parameters are the same as that of
+  :meth:`_orm.Session.execute`; the return result is a scalar Python
+  value.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Execute a statement and return a scalar result.
+
+.. container:: class_bases
+
+    Proxied for the :class:`_orm.Session` class on
+    behalf of the :class:`_orm.scoping.scoped_session` class.
+
+Usage and parameters are the same as that of
+:meth:`_orm.Session.execute`; the return result is a scalar Python
+value.

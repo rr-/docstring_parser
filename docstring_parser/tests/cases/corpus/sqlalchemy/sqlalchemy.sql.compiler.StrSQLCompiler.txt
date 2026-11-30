@@ -1,0 +1,60 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+A :class:`.SQLCompiler` subclass which allows a small selection
+    of non-standard SQL features to render into a string value.
+
+    The :class:`.StrSQLCompiler` is invoked whenever a Core expression
+    element is directly stringified without calling upon the
+    :meth:`_expression.ClauseElement.compile` method.
+    It can render a limited set
+    of non-standard SQL constructs to assist in basic stringification,
+    however for more substantial custom or dialect-specific SQL constructs,
+    it will be necessary to make use of
+    :meth:`_expression.ClauseElement.compile`
+    directly.
+
+    .. seealso::
+
+        :ref:`faq_sql_expression_string`
+
+    
+=== parse rest
+short_description: |
+  A :class:`.SQLCompiler` subclass which allows a small selection
+  of non-standard SQL features to render into a string value.
+long_description: |
+  The :class:`.StrSQLCompiler` is invoked whenever a Core expression
+  element is directly stringified without calling upon the
+  :meth:`_expression.ClauseElement.compile` method.
+  It can render a limited set
+  of non-standard SQL constructs to assist in basic stringification,
+  however for more substantial custom or dialect-specific SQL constructs,
+  it will be necessary to make use of
+  :meth:`_expression.ClauseElement.compile`
+  directly.
+  
+  .. seealso::
+  
+      :ref:`faq_sql_expression_string`
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+A :class:`.SQLCompiler` subclass which allows a small selection
+of non-standard SQL features to render into a string value.
+
+The :class:`.StrSQLCompiler` is invoked whenever a Core expression
+element is directly stringified without calling upon the
+:meth:`_expression.ClauseElement.compile` method.
+It can render a limited set
+of non-standard SQL constructs to assist in basic stringification,
+however for more substantial custom or dialect-specific SQL constructs,
+it will be necessary to make use of
+:meth:`_expression.ClauseElement.compile`
+directly.
+
+.. seealso::
+
+    :ref:`faq_sql_expression_string`

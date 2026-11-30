@@ -1,0 +1,19 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+Substitute spec symbols and defer the resulting boolean as a runtime
+    assert. ``bool_expr`` is a sympy boolean (e.g. ``Eq``, ``Gt``) whose free
+    spec symbols must already be present in ``_spec_symbol_to_compile_symbol``.
+=== parse google
+short_description: |
+  Substitute spec symbols and defer the resulting boolean as a runtime
+  assert. ``bool_expr`` is a sympy boolean (e.g. ``Eq``, ``Gt``) whose free
+  spec symbols must already be present in ``_spec_symbol_to_compile_symbol``.
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+Substitute spec symbols and defer the resulting boolean as a runtime
+assert. ``bool_expr`` is a sympy boolean (e.g. ``Eq``, ``Gt``) whose free
+spec symbols must already be present in ``_spec_symbol_to_compile_symbol``.

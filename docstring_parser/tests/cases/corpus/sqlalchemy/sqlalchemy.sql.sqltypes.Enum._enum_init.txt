@@ -1,0 +1,26 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+internal init for :class:`.Enum` and subclasses.
+
+        friendly init helper used by subclasses to remove
+        all the Enum-specific keyword arguments from kw.  Allows all
+        other arguments in kw to pass through.
+
+        
+=== parse rest
+short_description: 'internal init for :class:`.Enum` and subclasses.'
+long_description: |
+  friendly init helper used by subclasses to remove
+  all the Enum-specific keyword arguments from kw.  Allows all
+  other arguments in kw to pass through.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+internal init for :class:`.Enum` and subclasses.
+
+friendly init helper used by subclasses to remove
+all the Enum-specific keyword arguments from kw.  Allows all
+other arguments in kw to pass through.

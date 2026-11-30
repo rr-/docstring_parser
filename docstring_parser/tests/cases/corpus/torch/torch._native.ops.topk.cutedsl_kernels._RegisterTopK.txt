@@ -1,0 +1,17 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+Register-resident top-K. Each warp owns one row; ``ROWS_PER_CTA``
+    warps per CTA. K in {16, 32}, N a power of 2 in [K, 2048].
+    
+=== parse google
+short_description: |
+  Register-resident top-K. Each warp owns one row; ``ROWS_PER_CTA``
+  warps per CTA. K in {16, 32}, N a power of 2 in [K, 2048].
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+Register-resident top-K. Each warp owns one row; ``ROWS_PER_CTA``
+warps per CTA. K in {16, 32}, N a power of 2 in [K, 2048].

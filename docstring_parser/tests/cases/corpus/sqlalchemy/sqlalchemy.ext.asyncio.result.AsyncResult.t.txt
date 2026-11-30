@@ -1,0 +1,44 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Apply a "typed tuple" typing filter to returned rows.
+
+        The :attr:`_asyncio.AsyncResult.t` attribute is a synonym for
+        calling the :meth:`_asyncio.AsyncResult.tuples` method.
+
+        .. versionadded:: 2.0
+
+        .. seealso::
+
+            :ref:`change_10635` - describes a migration path from this
+            workaround for SQLAlchemy 2.1.
+
+        
+=== parse rest
+short_description: 'Apply a "typed tuple" typing filter to returned rows.'
+long_description: |
+  The :attr:`_asyncio.AsyncResult.t` attribute is a synonym for
+  calling the :meth:`_asyncio.AsyncResult.tuples` method.
+  
+  .. versionadded:: 2.0
+  
+  .. seealso::
+  
+      :ref:`change_10635` - describes a migration path from this
+      workaround for SQLAlchemy 2.1.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Apply a "typed tuple" typing filter to returned rows.
+
+The :attr:`_asyncio.AsyncResult.t` attribute is a synonym for
+calling the :meth:`_asyncio.AsyncResult.tuples` method.
+
+.. versionadded:: 2.0
+
+.. seealso::
+
+    :ref:`change_10635` - describes a migration path from this
+    workaround for SQLAlchemy 2.1.

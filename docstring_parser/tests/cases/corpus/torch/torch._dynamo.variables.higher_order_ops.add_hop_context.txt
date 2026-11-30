@@ -1,0 +1,19 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+
+    Class decorator that adds HOP context to exceptions raised in call_function.
+
+    Requires the class to have _HOP_NAME and _ALLOW_FALLBACK_TO_EAGER set.
+    
+=== parse google
+short_description: 'Class decorator that adds HOP context to exceptions raised in call_function.'
+long_description: 'Requires the class to have _HOP_NAME and _ALLOW_FALLBACK_TO_EAGER set.'
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+Class decorator that adds HOP context to exceptions raised in call_function.
+
+Requires the class to have _HOP_NAME and _ALLOW_FALLBACK_TO_EAGER set.

@@ -1,0 +1,68 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+A dictionary type that implements :class:`.Mutable`.
+
+    The :class:`.MutableDict` object implements a dictionary that will
+    emit change events to the underlying mapping when the contents of
+    the dictionary are altered, including when values are added or removed.
+
+    Note that :class:`.MutableDict` does **not** apply mutable tracking to  the
+    *values themselves* inside the dictionary. Therefore it is not a sufficient
+    solution for the use case of tracking deep changes to a *recursive*
+    dictionary structure, such as a JSON structure.  To support this use case,
+    build a subclass of  :class:`.MutableDict` that provides appropriate
+    coercion to the values placed in the dictionary so that they too are
+    "mutable", and emit events up to their parent structure.
+
+    .. seealso::
+
+        :class:`.MutableList`
+
+        :class:`.MutableSet`
+
+    
+=== parse rest
+short_description: 'A dictionary type that implements :class:`.Mutable`.'
+long_description: |
+  The :class:`.MutableDict` object implements a dictionary that will
+  emit change events to the underlying mapping when the contents of
+  the dictionary are altered, including when values are added or removed.
+  
+  Note that :class:`.MutableDict` does **not** apply mutable tracking to  the
+  *values themselves* inside the dictionary. Therefore it is not a sufficient
+  solution for the use case of tracking deep changes to a *recursive*
+  dictionary structure, such as a JSON structure.  To support this use case,
+  build a subclass of  :class:`.MutableDict` that provides appropriate
+  coercion to the values placed in the dictionary so that they too are
+  "mutable", and emit events up to their parent structure.
+  
+  .. seealso::
+  
+      :class:`.MutableList`
+  
+      :class:`.MutableSet`
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+A dictionary type that implements :class:`.Mutable`.
+
+The :class:`.MutableDict` object implements a dictionary that will
+emit change events to the underlying mapping when the contents of
+the dictionary are altered, including when values are added or removed.
+
+Note that :class:`.MutableDict` does **not** apply mutable tracking to  the
+*values themselves* inside the dictionary. Therefore it is not a sufficient
+solution for the use case of tracking deep changes to a *recursive*
+dictionary structure, such as a JSON structure.  To support this use case,
+build a subclass of  :class:`.MutableDict` that provides appropriate
+coercion to the values placed in the dictionary so that they too are
+"mutable", and emit events up to their parent structure.
+
+.. seealso::
+
+    :class:`.MutableList`
+
+    :class:`.MutableSet`

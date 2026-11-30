@@ -1,0 +1,41 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+        Perform the action's request operation after building operation
+        parameters and build any defined resources from the response.
+
+        :type parent: :py:class:`~boto3.resources.base.ServiceResource`
+        :param parent: The resource instance to which this action is attached.
+        :rtype: dict or ServiceResource or list(ServiceResource)
+        :return: The response, either as a raw dict or resource instance(s).
+        
+=== parse rest
+short_description: |
+  Perform the action's request operation after building operation
+  parameters and build any defined resources from the response.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringParam
+  description: 'The resource instance to which this action is attached.'
+  kind: param
+  key: 'param'
+  arg_name: 'parent'
+  type_name: ':py:class:`~boto3.resources.base.ServiceResource`'
+  is_optional: False
+- DocstringReturns
+  description: 'The response, either as a raw dict or resource instance(s).'
+  kind: returns
+  key: 'return'
+  type_name: 'dict or ServiceResource or list(ServiceResource)'
+  is_generator: False
+=== detect
+rest
+=== compose rest
+Perform the action's request operation after building operation
+parameters and build any defined resources from the response.
+
+:param parent: The resource instance to which this action is attached.
+:type parent: :py:class:`~boto3.resources.base.ServiceResource`
+:return: The response, either as a raw dict or resource instance(s).
+:rtype: dict or ServiceResource or list(ServiceResource)

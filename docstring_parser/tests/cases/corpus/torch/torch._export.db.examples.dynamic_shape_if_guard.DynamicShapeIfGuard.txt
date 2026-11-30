@@ -1,0 +1,21 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+
+    `if` statement with backed dynamic shape predicate will be specialized into
+    one particular branch and generate a guard. However, export will fail if the
+    dimension is marked as dynamic shape from higher level API.
+    
+=== parse google
+short_description: |
+  `if` statement with backed dynamic shape predicate will be specialized into
+  one particular branch and generate a guard. However, export will fail if the
+  dimension is marked as dynamic shape from higher level API.
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+`if` statement with backed dynamic shape predicate will be specialized into
+one particular branch and generate a guard. However, export will fail if the
+dimension is marked as dynamic shape from higher level API.

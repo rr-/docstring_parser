@@ -1,0 +1,36 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Bridges between the ORM and arbitrary Python collections.
+
+    Proxies base-level collection operations (append, remove, iterate)
+    to the underlying Python collection, and emits add/remove events for
+    entities entering or leaving the collection.
+
+    The ORM uses :class:`.CollectionAdapter` exclusively for interaction with
+    entity collections.
+
+
+    
+=== parse rest
+short_description: 'Bridges between the ORM and arbitrary Python collections.'
+long_description: |
+  Proxies base-level collection operations (append, remove, iterate)
+  to the underlying Python collection, and emits add/remove events for
+  entities entering or leaving the collection.
+  
+  The ORM uses :class:`.CollectionAdapter` exclusively for interaction with
+  entity collections.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Bridges between the ORM and arbitrary Python collections.
+
+Proxies base-level collection operations (append, remove, iterate)
+to the underlying Python collection, and emits add/remove events for
+entities entering or leaving the collection.
+
+The ORM uses :class:`.CollectionAdapter` exclusively for interaction with
+entity collections.

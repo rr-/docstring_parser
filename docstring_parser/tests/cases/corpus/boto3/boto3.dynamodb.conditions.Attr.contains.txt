@@ -1,0 +1,23 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+Creates a condition where the attribute contains the value.
+
+        :param value: The value the attribute contains.
+        
+=== parse rest
+short_description: 'Creates a condition where the attribute contains the value.'
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringParam
+  description: 'The value the attribute contains.'
+  kind: param
+  key: 'param'
+  arg_name: 'value'
+  is_optional: False
+=== detect
+rest
+=== compose rest
+Creates a condition where the attribute contains the value.
+
+:param value: The value the attribute contains.

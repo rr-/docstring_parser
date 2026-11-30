@@ -1,0 +1,216 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+Configuration object for managed S3 transfers
+
+        :param multipart_threshold: The transfer size threshold for which
+            multipart uploads, downloads, and copies will automatically be
+            triggered.
+
+        :param max_concurrency: The maximum number of threads that will be
+            making requests to perform a transfer. If ``use_threads`` is
+            set to ``False``, the value provided is ignored as the transfer
+            will only ever use the current thread.
+
+        :param multipart_chunksize: The partition size of each part for a
+            multipart transfer.
+
+        :param num_download_attempts: The number of download attempts that
+            will be retried upon errors with downloading an object in S3.
+            Note that these retries account for errors that occur when
+            streaming  down the data from s3 (i.e. socket errors and read
+            timeouts that occur after receiving an OK response from s3).
+            Other retryable exceptions such as throttling errors and 5xx
+            errors are already retried by botocore (this default is 5). This
+            does not take into account the number of exceptions retried by
+            botocore. Note: This value is ignored when resolved transfer
+            manager type is CRTTransferManager.
+
+        :param max_io_queue: The maximum amount of read parts that can be
+            queued in memory to be written for a download. The size of each
+            of these read parts is at most the size of ``io_chunksize``.
+            Note: This value is ignored when resolved transfer manager type
+            is CRTTransferManager.
+
+        :param io_chunksize: The max size of each chunk in the io queue.
+            Currently, this is size used when ``read`` is called on the
+            downloaded stream as well. Note: This value is ignored when
+            resolved transfer manager type is CRTTransferManager.
+
+        :param use_threads: If True, threads will be used when performing
+            S3 transfers. If False, no threads will be used in
+            performing transfers; all logic will be run in the current thread.
+            Note: This value is ignored when resolved transfer manager type is
+            CRTTransferManager.
+
+        :param max_bandwidth: The maximum bandwidth that will be consumed
+            in uploading and downloading file content. The value is an integer
+            in terms of bytes per second. Note: This value is ignored when
+            resolved transfer manager type is CRTTransferManager.
+
+        :param preferred_transfer_client: String specifying preferred transfer
+            client for transfer operations.
+
+            Current supported settings are:
+              * auto (default) - Use the CRTTransferManager when calls
+                  are made with supported environment and settings.
+              * classic - Only use the origin S3TransferManager with
+                  requests. Disables possible CRT upgrade on requests.
+              * crt - Only use the CRTTransferManager with requests.
+        
+=== parse rest
+short_description: 'Configuration object for managed S3 transfers'
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringParam
+  description: |
+    The transfer size threshold for which
+    multipart uploads, downloads, and copies will automatically be
+    triggered.
+  kind: param
+  key: 'param'
+  arg_name: 'multipart_threshold'
+  is_optional: False
+- DocstringParam
+  description: |
+    The maximum number of threads that will be
+    making requests to perform a transfer. If ``use_threads`` is
+    set to ``False``, the value provided is ignored as the transfer
+    will only ever use the current thread.
+  kind: param
+  key: 'param'
+  arg_name: 'max_concurrency'
+  is_optional: False
+- DocstringParam
+  description: |
+    The partition size of each part for a
+    multipart transfer.
+  kind: param
+  key: 'param'
+  arg_name: 'multipart_chunksize'
+  is_optional: False
+- DocstringParam
+  description: |
+    The number of download attempts that
+    will be retried upon errors with downloading an object in S3.
+    Note that these retries account for errors that occur when
+    streaming  down the data from s3 (i.e. socket errors and read
+    timeouts that occur after receiving an OK response from s3).
+    Other retryable exceptions such as throttling errors and 5xx
+    errors are already retried by botocore (this default is 5). This
+    does not take into account the number of exceptions retried by
+    botocore. Note: This value is ignored when resolved transfer
+    manager type is CRTTransferManager.
+  kind: param
+  key: 'param'
+  arg_name: 'num_download_attempts'
+  is_optional: True
+  default: '5'
+- DocstringParam
+  description: |
+    The maximum amount of read parts that can be
+    queued in memory to be written for a download. The size of each
+    of these read parts is at most the size of ``io_chunksize``.
+    Note: This value is ignored when resolved transfer manager type
+    is CRTTransferManager.
+  kind: param
+  key: 'param'
+  arg_name: 'max_io_queue'
+  is_optional: False
+- DocstringParam
+  description: |
+    The max size of each chunk in the io queue.
+    Currently, this is size used when ``read`` is called on the
+    downloaded stream as well. Note: This value is ignored when
+    resolved transfer manager type is CRTTransferManager.
+  kind: param
+  key: 'param'
+  arg_name: 'io_chunksize'
+  is_optional: False
+- DocstringParam
+  description: |
+    If True, threads will be used when performing
+    S3 transfers. If False, no threads will be used in
+    performing transfers; all logic will be run in the current thread.
+    Note: This value is ignored when resolved transfer manager type is
+    CRTTransferManager.
+  kind: param
+  key: 'param'
+  arg_name: 'use_threads'
+  is_optional: False
+- DocstringParam
+  description: |
+    The maximum bandwidth that will be consumed
+    in uploading and downloading file content. The value is an integer
+    in terms of bytes per second. Note: This value is ignored when
+    resolved transfer manager type is CRTTransferManager.
+  kind: param
+  key: 'param'
+  arg_name: 'max_bandwidth'
+  is_optional: False
+- DocstringParam
+  description: |
+    String specifying preferred transfer
+    client for transfer operations.
+    
+    Current supported settings are:
+      * auto (default) - Use the CRTTransferManager when calls
+          are made with supported environment and settings.
+      * classic - Only use the origin S3TransferManager with
+          requests. Disables possible CRT upgrade on requests.
+      * crt - Only use the CRTTransferManager with requests.
+  kind: param
+  key: 'param'
+  arg_name: 'preferred_transfer_client'
+  is_optional: False
+=== detect
+rest
+=== compose rest
+Configuration object for managed S3 transfers
+
+:param multipart_threshold: The transfer size threshold for which
+    multipart uploads, downloads, and copies will automatically be
+    triggered.
+:param max_concurrency: The maximum number of threads that will be
+    making requests to perform a transfer. If ``use_threads`` is
+    set to ``False``, the value provided is ignored as the transfer
+    will only ever use the current thread.
+:param multipart_chunksize: The partition size of each part for a
+    multipart transfer.
+:param num_download_attempts: The number of download attempts that
+    will be retried upon errors with downloading an object in S3.
+    Note that these retries account for errors that occur when
+    streaming  down the data from s3 (i.e. socket errors and read
+    timeouts that occur after receiving an OK response from s3).
+    Other retryable exceptions such as throttling errors and 5xx
+    errors are already retried by botocore (this default is 5). This
+    does not take into account the number of exceptions retried by
+    botocore. Note: This value is ignored when resolved transfer
+    manager type is CRTTransferManager.
+:param max_io_queue: The maximum amount of read parts that can be
+    queued in memory to be written for a download. The size of each
+    of these read parts is at most the size of ``io_chunksize``.
+    Note: This value is ignored when resolved transfer manager type
+    is CRTTransferManager.
+:param io_chunksize: The max size of each chunk in the io queue.
+    Currently, this is size used when ``read`` is called on the
+    downloaded stream as well. Note: This value is ignored when
+    resolved transfer manager type is CRTTransferManager.
+:param use_threads: If True, threads will be used when performing
+    S3 transfers. If False, no threads will be used in
+    performing transfers; all logic will be run in the current thread.
+    Note: This value is ignored when resolved transfer manager type is
+    CRTTransferManager.
+:param max_bandwidth: The maximum bandwidth that will be consumed
+    in uploading and downloading file content. The value is an integer
+    in terms of bytes per second. Note: This value is ignored when
+    resolved transfer manager type is CRTTransferManager.
+:param preferred_transfer_client: String specifying preferred transfer
+    client for transfer operations.
+
+    Current supported settings are:
+      * auto (default) - Use the CRTTransferManager when calls
+          are made with supported environment and settings.
+      * classic - Only use the origin S3TransferManager with
+          requests. Disables possible CRT upgrade on requests.
+      * crt - Only use the CRTTransferManager with requests.

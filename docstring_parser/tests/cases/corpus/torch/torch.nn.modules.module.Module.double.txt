@@ -1,0 +1,34 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+Casts all floating point parameters and buffers to ``double`` datatype.
+
+        .. note::
+            This method modifies the module in-place.
+
+        Returns:
+            Module: self
+        
+=== parse google
+short_description: 'Casts all floating point parameters and buffers to ``double`` datatype.'
+long_description: |
+  .. note::
+      This method modifies the module in-place.
+blank_after_short_description: True
+blank_after_long_description: True
+style: google
+- DocstringReturns
+  description: 'self'
+  kind: returns
+  key: 'returns'
+  type_name: 'Module'
+  is_generator: False
+=== detect
+google
+=== compose google
+Casts all floating point parameters and buffers to ``double`` datatype.
+
+.. note::
+    This method modifies the module in-place.
+
+Returns:
+    Module: self

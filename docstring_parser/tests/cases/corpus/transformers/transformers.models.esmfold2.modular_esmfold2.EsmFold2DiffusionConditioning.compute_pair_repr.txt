@@ -1,0 +1,16 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+The pair half of the conditioning. Noise-independent, so it is built once per fold outside
+        the sampling loop; ``forward`` owns the noise-dependent half.
+=== parse google
+short_description: |
+  The pair half of the conditioning. Noise-independent, so it is built once per fold outside
+  the sampling loop; ``forward`` owns the noise-dependent half.
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+The pair half of the conditioning. Noise-independent, so it is built once per fold outside
+the sampling loop; ``forward`` owns the noise-dependent half.

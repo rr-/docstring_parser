@@ -1,0 +1,94 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+Extra context for symbolic functions with all methods from torch.Graph.
+
+    NOTE: This class is not meant for external consumption. Please do not depend on
+    it outside of torch.onnx as the interface may evolve.
+
+    Attributes:
+        graph: The _C.Graph being constructed.
+        block: The current _C.Block being constructed.
+        opset: The opset version.
+        original_node: Current node that is being converted from.
+        params_dict: Mapping from graph initializer name to IValue.
+        env: Mapping from Torch domain graph Value to ONNX domain graph Value.
+        values_in_env: Set of all values in env, for constant-time lookups.
+        new_nodes: List that tracks all new nodes that are added (used to make
+            sure metadata is propagated to all new nodes).
+    
+=== parse google
+short_description: 'Extra context for symbolic functions with all methods from torch.Graph.'
+long_description: |
+  NOTE: This class is not meant for external consumption. Please do not depend on
+  it outside of torch.onnx as the interface may evolve.
+blank_after_short_description: True
+blank_after_long_description: True
+style: google
+- DocstringParam
+  description: 'The _C.Graph being constructed.'
+  kind: attribute
+  key: 'attribute'
+  arg_name: 'graph'
+  is_optional: False
+- DocstringParam
+  description: 'The current _C.Block being constructed.'
+  kind: attribute
+  key: 'attribute'
+  arg_name: 'block'
+  is_optional: False
+- DocstringParam
+  description: 'The opset version.'
+  kind: attribute
+  key: 'attribute'
+  arg_name: 'opset'
+  is_optional: False
+- DocstringParam
+  description: 'Current node that is being converted from.'
+  kind: attribute
+  key: 'attribute'
+  arg_name: 'original_node'
+  is_optional: False
+- DocstringParam
+  description: 'Mapping from graph initializer name to IValue.'
+  kind: attribute
+  key: 'attribute'
+  arg_name: 'params_dict'
+  is_optional: False
+- DocstringParam
+  description: 'Mapping from Torch domain graph Value to ONNX domain graph Value.'
+  kind: attribute
+  key: 'attribute'
+  arg_name: 'env'
+  is_optional: False
+- DocstringParam
+  description: 'Set of all values in env, for constant-time lookups.'
+  kind: attribute
+  key: 'attribute'
+  arg_name: 'values_in_env'
+  is_optional: False
+- DocstringParam
+  description: |
+    List that tracks all new nodes that are added (used to make
+    sure metadata is propagated to all new nodes).
+  kind: attribute
+  key: 'attribute'
+  arg_name: 'new_nodes'
+  is_optional: False
+=== detect
+google
+=== compose google
+Extra context for symbolic functions with all methods from torch.Graph.
+
+NOTE: This class is not meant for external consumption. Please do not depend on
+it outside of torch.onnx as the interface may evolve.
+
+Attributes:
+    graph: The _C.Graph being constructed.
+    block: The current _C.Block being constructed.
+    opset: The opset version.
+    original_node: Current node that is being converted from.
+    params_dict: Mapping from graph initializer name to IValue.
+    env: Mapping from Torch domain graph Value to ONNX domain graph Value.
+    values_in_env: Set of all values in env, for constant-time lookups.
+    new_nodes: List that tracks all new nodes that are added (used to make
+        sure metadata is propagated to all new nodes).

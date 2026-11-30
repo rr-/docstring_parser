@@ -1,0 +1,39 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+A sequence of expressions that correspond to what is rendered
+        in the columns clause, including :class:`_sql.TextClause`
+        constructs.
+
+        .. versionadded:: 1.4.12
+
+        .. seealso::
+
+            :attr:`_sql.SelectBase.exported_columns`
+
+        
+=== parse rest
+short_description: |
+  A sequence of expressions that correspond to what is rendered
+  in the columns clause, including :class:`_sql.TextClause`
+  constructs.
+long_description: |
+  .. versionadded:: 1.4.12
+  
+  .. seealso::
+  
+      :attr:`_sql.SelectBase.exported_columns`
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+A sequence of expressions that correspond to what is rendered
+in the columns clause, including :class:`_sql.TextClause`
+constructs.
+
+.. versionadded:: 1.4.12
+
+.. seealso::
+
+    :attr:`_sql.SelectBase.exported_columns`

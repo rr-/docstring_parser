@@ -1,0 +1,58 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+
+    Backward for all_gather_into_tensor_coalesced: reduce_scatter each gradient.
+
+    Forward gathers tensors from all ranks, backward scatters gradients back
+    with sum reduction.
+
+    Args:
+        ctx: Context object with group_name and group_size
+        grad_outputs: Gradients from downstream operations (one per input tensor)
+
+    Returns:
+        Tuple of (grad_inputs..., grad_group_size, grad_group_name)
+        grad_group_size and grad_group_name are None (not differentiable)
+    
+=== parse google
+short_description: 'Backward for all_gather_into_tensor_coalesced: reduce_scatter each gradient.'
+long_description: |
+  Forward gathers tensors from all ranks, backward scatters gradients back
+  with sum reduction.
+blank_after_short_description: True
+blank_after_long_description: True
+style: google
+- DocstringParam
+  description: 'Context object with group_name and group_size'
+  kind: param
+  key: 'param'
+  arg_name: 'ctx'
+  is_optional: False
+- DocstringParam
+  description: 'Gradients from downstream operations (one per input tensor)'
+  kind: param
+  key: 'param'
+  arg_name: 'grad_outputs'
+  is_optional: False
+- DocstringReturns
+  description: |
+    Tuple of (grad_inputs..., grad_group_size, grad_group_name)
+    grad_group_size and grad_group_name are None (not differentiable)
+  kind: returns
+  key: 'returns'
+  is_generator: False
+=== detect
+google
+=== compose google
+Backward for all_gather_into_tensor_coalesced: reduce_scatter each gradient.
+
+Forward gathers tensors from all ranks, backward scatters gradients back
+with sum reduction.
+
+Args:
+    ctx: Context object with group_name and group_size
+    grad_outputs: Gradients from downstream operations (one per input tensor)
+
+Returns:
+    Tuple of (grad_inputs..., grad_group_size, grad_group_name)
+    grad_group_size and grad_group_name are None (not differentiable)

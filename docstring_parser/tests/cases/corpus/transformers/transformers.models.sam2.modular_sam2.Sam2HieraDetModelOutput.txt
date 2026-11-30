@@ -1,0 +1,24 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+    last_hidden_state (`torch.Tensor` of shape `(batch_size, height, width, hidden_size)`):
+        hidden-states at the output of the last layer of the model.
+    intermediate_hidden_states (`tuple[torch.Tensor]` of shape `(batch_size, height, width, hidden_size)`):
+        Sequence of hidden-states at the output of the intermediate layers of the model.
+    
+=== parse google
+short_description: 'last_hidden_state (`torch.Tensor` of shape `(batch_size, height, width, hidden_size)`):'
+long_description: |
+      hidden-states at the output of the last layer of the model.
+  intermediate_hidden_states (`tuple[torch.Tensor]` of shape `(batch_size, height, width, hidden_size)`):
+      Sequence of hidden-states at the output of the intermediate layers of the model.
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+last_hidden_state (`torch.Tensor` of shape `(batch_size, height, width, hidden_size)`):
+    hidden-states at the output of the last layer of the model.
+intermediate_hidden_states (`tuple[torch.Tensor]` of shape `(batch_size, height, width, hidden_size)`):
+    Sequence of hidden-states at the output of the intermediate layers of the model.

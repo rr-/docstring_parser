@@ -1,0 +1,30 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+    Transformer encoder consisting of `config.num_hidden_layers` self attention layers. Each layer is a
+    [`GitVisionEncoderLayer`].
+
+    Args:
+        config: GitVisionConfig
+    
+=== parse google
+short_description: |
+  Transformer encoder consisting of `config.num_hidden_layers` self attention layers. Each layer is a
+  [`GitVisionEncoderLayer`].
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+- DocstringParam
+  description: 'GitVisionConfig'
+  kind: param
+  key: 'param'
+  arg_name: 'config'
+  is_optional: False
+=== detect
+google
+=== compose google
+Transformer encoder consisting of `config.num_hidden_layers` self attention layers. Each layer is a
+[`GitVisionEncoderLayer`].
+
+Args:
+    config: GitVisionConfig

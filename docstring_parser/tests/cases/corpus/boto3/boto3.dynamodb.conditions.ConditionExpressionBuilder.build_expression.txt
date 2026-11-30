@@ -1,0 +1,71 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+Builds the condition expression and the dictionary of placeholders.
+
+        :type condition: ConditionBase
+        :param condition: A condition to be built into a condition expression
+            string with any necessary placeholders.
+
+        :type is_key_condition: Boolean
+        :param is_key_condition: True if the expression is for a
+            KeyConditionExpression. False otherwise.
+
+        :rtype: (string, dict, dict)
+        :returns: Will return a string representing the condition with
+            placeholders inserted where necessary, a dictionary of
+            placeholders for attribute names, and a dictionary of
+            placeholders for attribute values. Here is a sample return value:
+
+            ('#n0 = :v0', {'#n0': 'myattribute'}, {':v1': 'myvalue'})
+        
+=== parse rest
+short_description: 'Builds the condition expression and the dictionary of placeholders.'
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringParam
+  description: |
+    A condition to be built into a condition expression
+    string with any necessary placeholders.
+  kind: param
+  key: 'param'
+  arg_name: 'condition'
+  type_name: 'ConditionBase'
+  is_optional: False
+- DocstringParam
+  description: |
+    True if the expression is for a
+    KeyConditionExpression. False otherwise.
+  kind: param
+  key: 'param'
+  arg_name: 'is_key_condition'
+  type_name: 'Boolean'
+  is_optional: False
+- DocstringReturns
+  description: |
+    Will return a string representing the condition with
+    placeholders inserted where necessary, a dictionary of
+    placeholders for attribute names, and a dictionary of
+    placeholders for attribute values. Here is a sample return value:
+    
+    ('#n0 = :v0', {'#n0': 'myattribute'}, {':v1': 'myvalue'})
+  kind: returns
+  key: 'returns'
+  type_name: '(string, dict, dict)'
+  is_generator: False
+=== detect
+rest
+=== compose rest
+Builds the condition expression and the dictionary of placeholders.
+
+:param ConditionBase condition: A condition to be built into a condition expression
+    string with any necessary placeholders.
+:param Boolean is_key_condition: True if the expression is for a
+    KeyConditionExpression. False otherwise.
+:returns: Will return a string representing the condition with
+    placeholders inserted where necessary, a dictionary of
+    placeholders for attribute names, and a dictionary of
+    placeholders for attribute values. Here is a sample return value:
+
+    ('#n0 = :v0', {'#n0': 'myattribute'}, {':v1': 'myvalue'})
+:rtype: (string, dict, dict)

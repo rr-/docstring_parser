@@ -1,0 +1,21 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+    Depthwise Separable Convolution Layer: Depthwise Conv -> Pointwise Conv
+    Core component of lightweight models (e.g., MobileNet, PP-LCNet) that significantly reduces
+    the number of parameters and computational cost.
+    
+=== parse google
+short_description: |
+  Depthwise Separable Convolution Layer: Depthwise Conv -> Pointwise Conv
+  Core component of lightweight models (e.g., MobileNet, PP-LCNet) that significantly reduces
+  the number of parameters and computational cost.
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+Depthwise Separable Convolution Layer: Depthwise Conv -> Pointwise Conv
+Core component of lightweight models (e.g., MobileNet, PP-LCNet) that significantly reduces
+the number of parameters and computational cost.

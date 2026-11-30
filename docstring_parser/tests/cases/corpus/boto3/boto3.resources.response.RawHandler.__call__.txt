@@ -1,0 +1,41 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+        :type parent: ServiceResource
+        :param parent: The resource instance to which this action is attached.
+        :type params: dict
+        :param params: Request parameters sent to the service.
+        :type response: dict
+        :param response: Low-level operation response.
+        
+=== parse rest
+blank_after_short_description: False
+blank_after_long_description: False
+style: rest
+- DocstringParam
+  description: 'The resource instance to which this action is attached.'
+  kind: param
+  key: 'param'
+  arg_name: 'parent'
+  type_name: 'ServiceResource'
+  is_optional: False
+- DocstringParam
+  description: 'Request parameters sent to the service.'
+  kind: param
+  key: 'param'
+  arg_name: 'params'
+  type_name: 'dict'
+  is_optional: False
+- DocstringParam
+  description: 'Low-level operation response.'
+  kind: param
+  key: 'param'
+  arg_name: 'response'
+  type_name: 'dict'
+  is_optional: False
+=== detect
+rest
+=== compose rest
+:param ServiceResource parent: The resource instance to which this action is attached.
+:param dict params: Request parameters sent to the service.
+:param dict response: Low-level operation response.

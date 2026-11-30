@@ -1,0 +1,23 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Parse a KEY or CONSTRAINT line.
+
+        :param line: A line of SHOW CREATE TABLE output
+        
+=== parse rest
+short_description: 'Parse a KEY or CONSTRAINT line.'
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringParam
+  description: 'A line of SHOW CREATE TABLE output'
+  kind: param
+  key: 'param'
+  arg_name: 'line'
+  is_optional: False
+=== detect
+rest
+=== compose rest
+Parse a KEY or CONSTRAINT line.
+
+:param line: A line of SHOW CREATE TABLE output

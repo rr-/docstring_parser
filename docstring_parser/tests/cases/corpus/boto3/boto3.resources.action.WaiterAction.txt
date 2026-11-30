@@ -1,0 +1,54 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+    A class representing a callable waiter action on a resource, for example
+    ``s3.Bucket('foo').wait_until_bucket_exists()``.
+    The waiter action may construct parameters from existing resource
+    identifiers.
+
+    :type waiter_model: :py:class`~boto3.resources.model.Waiter`
+    :param waiter_model: The action waiter.
+    :type waiter_resource_name: string
+    :param waiter_resource_name: The name of the waiter action for the
+                                 resource. It usually begins with a
+                                 ``wait_until_``
+    
+=== parse rest
+short_description: |
+  A class representing a callable waiter action on a resource, for example
+  ``s3.Bucket('foo').wait_until_bucket_exists()``.
+  The waiter action may construct parameters from existing resource
+  identifiers.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringParam
+  description: 'The action waiter.'
+  kind: param
+  key: 'param'
+  arg_name: 'waiter_model'
+  type_name: ':py:class`~boto3.resources.model.Waiter`'
+  is_optional: False
+- DocstringParam
+  description: |
+    The name of the waiter action for the
+    resource. It usually begins with a
+    ``wait_until_``
+  kind: param
+  key: 'param'
+  arg_name: 'waiter_resource_name'
+  type_name: 'string'
+  is_optional: False
+=== detect
+rest
+=== compose rest
+A class representing a callable waiter action on a resource, for example
+``s3.Bucket('foo').wait_until_bucket_exists()``.
+The waiter action may construct parameters from existing resource
+identifiers.
+
+:param waiter_model: The action waiter.
+:type waiter_model: :py:class`~boto3.resources.model.Waiter`
+:param string waiter_resource_name: The name of the waiter action for the
+    resource. It usually begins with a
+    ``wait_until_``

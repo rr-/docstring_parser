@@ -1,0 +1,26 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+Creates a condition where the attribute is greater than or equal to
+           the value.
+
+        :param value: The value that the attribute is greater than or equal to.
+        
+=== parse rest
+short_description: 'Creates a condition where the attribute is greater than or equal to'
+long_description: '   the value.'
+blank_after_short_description: False
+blank_after_long_description: True
+style: rest
+- DocstringParam
+  description: 'The value that the attribute is greater than or equal to.'
+  kind: param
+  key: 'param'
+  arg_name: 'value'
+  is_optional: False
+=== detect
+rest
+=== compose rest
+Creates a condition where the attribute is greater than or equal to
+   the value.
+
+:param value: The value that the attribute is greater than or equal to.

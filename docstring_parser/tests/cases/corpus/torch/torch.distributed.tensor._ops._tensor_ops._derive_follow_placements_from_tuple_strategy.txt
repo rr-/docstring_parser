@@ -1,0 +1,21 @@
+# torch 2.15.0 (BSD-3-Clause), harvested by tools/harvest_corpus.py
+=== input
+
+    derive the placements to follow from the tuple strategy, mainly used by
+    aten.stack, where each operand have the same shape, and correspondingly
+    expecting the same sharding
+    
+=== parse google
+short_description: |
+  derive the placements to follow from the tuple strategy, mainly used by
+  aten.stack, where each operand have the same shape, and correspondingly
+  expecting the same sharding
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+derive the placements to follow from the tuple strategy, mainly used by
+aten.stack, where each operand have the same shape, and correspondingly
+expecting the same sharding

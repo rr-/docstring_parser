@@ -1,0 +1,14 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+        Args:
+        We are provided embeddings directly. We cannot infer which are padded so just generate sequential position ids.
+            inputs_embeds: torch.Tensor
+        Returns: torch.Tensor
+        
+=== parse google
+ParseError: No specification for "Args": ""
+=== detect
+rest
+=== compose google
+ParseError: No specification for "Args": ""

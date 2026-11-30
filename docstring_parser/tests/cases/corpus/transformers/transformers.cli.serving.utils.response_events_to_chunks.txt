@@ -1,0 +1,40 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+Translate :class:`ResponseParser` events into stream-queue items.
+
+    Output items are one of:
+      - ``str``                 — plain content delta (also raw text when no parser is active)
+      - :class:`ReasoningText`  — reasoning / thinking delta
+      - :class:`ToolCall`       — completed tool call on region close
+
+    Other events (``region_open``, raw dirty chunks of structured fields like
+    ``json`` tool calls, ``region_close`` for non-tool fields) carry no
+    user-visible payload and are dropped.
+    
+=== parse google
+short_description: 'Translate :class:`ResponseParser` events into stream-queue items.'
+long_description: |
+  Output items are one of:
+    - ``str``                 — plain content delta (also raw text when no parser is active)
+    - :class:`ReasoningText`  — reasoning / thinking delta
+    - :class:`ToolCall`       — completed tool call on region close
+  
+  Other events (``region_open``, raw dirty chunks of structured fields like
+  ``json`` tool calls, ``region_close`` for non-tool fields) carry no
+  user-visible payload and are dropped.
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+Translate :class:`ResponseParser` events into stream-queue items.
+
+Output items are one of:
+  - ``str``                 — plain content delta (also raw text when no parser is active)
+  - :class:`ReasoningText`  — reasoning / thinking delta
+  - :class:`ToolCall`       — completed tool call on region close
+
+Other events (``region_open``, raw dirty chunks of structured fields like
+``json`` tool calls, ``region_close`` for non-tool fields) carry no
+user-visible payload and are dropped.

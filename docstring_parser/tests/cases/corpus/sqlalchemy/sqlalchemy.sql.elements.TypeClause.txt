@@ -1,0 +1,19 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Handle a type keyword in a SQL statement.
+
+    Used by the ``Case`` statement.
+
+    
+=== parse rest
+short_description: 'Handle a type keyword in a SQL statement.'
+long_description: 'Used by the ``Case`` statement.'
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Handle a type keyword in a SQL statement.
+
+Used by the ``Case`` statement.

@@ -1,0 +1,25 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+Injects the condition expression transformation into the parameters
+
+        This injection includes transformations for ConditionExpression shapes
+        and KeyExpression shapes. It also handles any placeholder names and
+        values that are generated when transforming the condition expressions.
+        
+=== parse rest
+short_description: 'Injects the condition expression transformation into the parameters'
+long_description: |
+  This injection includes transformations for ConditionExpression shapes
+  and KeyExpression shapes. It also handles any placeholder names and
+  values that are generated when transforming the condition expressions.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Injects the condition expression transformation into the parameters
+
+This injection includes transformations for ConditionExpression shapes
+and KeyExpression shapes. It also handles any placeholder names and
+values that are generated when transforming the condition expressions.

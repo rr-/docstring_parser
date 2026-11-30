@@ -1,0 +1,39 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Produce a unary bitwise NOT clause, typically via the ``~`` operator.
+
+    Not to be confused with boolean negation :func:`_sql.not_`.
+
+    .. versionadded:: 2.0.2
+
+    .. seealso::
+
+        :ref:`operators_bitwise`
+
+
+    
+=== parse rest
+short_description: 'Produce a unary bitwise NOT clause, typically via the ``~`` operator.'
+long_description: |
+  Not to be confused with boolean negation :func:`_sql.not_`.
+  
+  .. versionadded:: 2.0.2
+  
+  .. seealso::
+  
+      :ref:`operators_bitwise`
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Produce a unary bitwise NOT clause, typically via the ``~`` operator.
+
+Not to be confused with boolean negation :func:`_sql.not_`.
+
+.. versionadded:: 2.0.2
+
+.. seealso::
+
+    :ref:`operators_bitwise`

@@ -1,0 +1,56 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Placeholder for the now-removed ``mapper()`` function.
+
+    Classical mappings should be performed using the
+    :meth:`_orm.registry.map_imperatively` method.
+
+    This symbol remains in SQLAlchemy 2.0 to suit the deprecated use case
+    of using the ``mapper()`` function as a target for ORM event listeners,
+    which failed to be marked as deprecated in the 1.4 series.
+
+    Global ORM mapper listeners should instead use the :class:`_orm.Mapper`
+    class as the target.
+
+    .. versionchanged:: 2.0  The ``mapper()`` function was removed; the
+       symbol remains temporarily as a placeholder for the event listening
+       use case.
+
+    
+=== parse rest
+short_description: 'Placeholder for the now-removed ``mapper()`` function.'
+long_description: |
+  Classical mappings should be performed using the
+  :meth:`_orm.registry.map_imperatively` method.
+  
+  This symbol remains in SQLAlchemy 2.0 to suit the deprecated use case
+  of using the ``mapper()`` function as a target for ORM event listeners,
+  which failed to be marked as deprecated in the 1.4 series.
+  
+  Global ORM mapper listeners should instead use the :class:`_orm.Mapper`
+  class as the target.
+  
+  .. versionchanged:: 2.0  The ``mapper()`` function was removed; the
+     symbol remains temporarily as a placeholder for the event listening
+     use case.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Placeholder for the now-removed ``mapper()`` function.
+
+Classical mappings should be performed using the
+:meth:`_orm.registry.map_imperatively` method.
+
+This symbol remains in SQLAlchemy 2.0 to suit the deprecated use case
+of using the ``mapper()`` function as a target for ORM event listeners,
+which failed to be marked as deprecated in the 1.4 series.
+
+Global ORM mapper listeners should instead use the :class:`_orm.Mapper`
+class as the target.
+
+.. versionchanged:: 2.0  The ``mapper()`` function was removed; the
+   symbol remains temporarily as a placeholder for the event listening
+   use case.

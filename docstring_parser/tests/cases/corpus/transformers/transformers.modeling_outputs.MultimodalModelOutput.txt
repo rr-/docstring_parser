@@ -1,0 +1,21 @@
+# transformers 5.24.1 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+    Base class for multimodal model outputs. This dataclass has to be subclassed to add model output fields including
+    `image/video/audio outputs` fields. The modality-related fields cannot be added by default due to dataclass field
+    ordering in subclasses.
+    
+=== parse google
+short_description: |
+  Base class for multimodal model outputs. This dataclass has to be subclassed to add model output fields including
+  `image/video/audio outputs` fields. The modality-related fields cannot be added by default due to dataclass field
+  ordering in subclasses.
+blank_after_short_description: False
+blank_after_long_description: False
+style: google
+=== detect
+rest
+=== compose google
+Base class for multimodal model outputs. This dataclass has to be subclassed to add model output fields including
+`image/video/audio outputs` fields. The modality-related fields cannot be added by default due to dataclass field
+ordering in subclasses.

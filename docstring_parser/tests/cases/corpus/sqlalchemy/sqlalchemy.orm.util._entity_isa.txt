@@ -1,0 +1,18 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+determine if 'given' "is a" mapper, in terms of the given
+    would load rows of type 'mapper'.
+
+    
+=== parse rest
+short_description: |
+  determine if 'given' "is a" mapper, in terms of the given
+  would load rows of type 'mapper'.
+blank_after_short_description: False
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+determine if 'given' "is a" mapper, in terms of the given
+would load rows of type 'mapper'.

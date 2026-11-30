@@ -1,0 +1,21 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Alias of the ``dialect_kwargs`` ``'oracle_order'``.
+
+        .. deprecated:: 2.1 The 'order' attribute is deprecated.
+        
+=== parse rest
+short_description: "Alias of the ``dialect_kwargs`` ``'oracle_order'``."
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringDeprecated
+  kind: deprecation
+  key: 'deprecation'
+  version: "2.1 The 'order' attribute is deprecated."
+=== detect
+rest
+=== compose rest
+Alias of the ``dialect_kwargs`` ``'oracle_order'``.
+
+.. deprecated:: 2.1 The 'order' attribute is deprecated.

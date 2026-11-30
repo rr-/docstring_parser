@@ -1,0 +1,48 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Chop extraneous lines off beginning and end of a traceback.
+
+    :param tb:
+      a list of traceback lines as returned by ``traceback.format_stack()``
+
+    :param exclude_prefix:
+      a regular expression object matching lines to skip at beginning of
+      ``tb``
+
+    :param exclude_suffix:
+      a regular expression object matching lines to skip at end of ``tb``
+    
+=== parse rest
+short_description: 'Chop extraneous lines off beginning and end of a traceback.'
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringParam
+  description: 'a list of traceback lines as returned by ``traceback.format_stack()``'
+  kind: param
+  key: 'param'
+  arg_name: 'tb'
+  is_optional: False
+- DocstringParam
+  description: |
+    a regular expression object matching lines to skip at beginning of
+    ``tb``
+  kind: param
+  key: 'param'
+  arg_name: 'exclude_prefix'
+  is_optional: False
+- DocstringParam
+  description: 'a regular expression object matching lines to skip at end of ``tb``'
+  kind: param
+  key: 'param'
+  arg_name: 'exclude_suffix'
+  is_optional: False
+=== detect
+rest
+=== compose rest
+Chop extraneous lines off beginning and end of a traceback.
+
+:param tb: a list of traceback lines as returned by ``traceback.format_stack()``
+:param exclude_prefix: a regular expression object matching lines to skip at beginning of
+    ``tb``
+:param exclude_suffix: a regular expression object matching lines to skip at end of ``tb``

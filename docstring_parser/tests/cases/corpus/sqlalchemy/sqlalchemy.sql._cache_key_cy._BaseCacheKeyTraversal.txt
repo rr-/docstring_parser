@@ -1,0 +1,30 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+Builds the per-class traversal structure that
+    :meth:`.BaseHasCacheKey._gen_cache_key` consumes.
+
+    Mixed in alongside :class:`.HasTraversalDispatch`, which supplies
+    :meth:`.dispatch`; the visit symbols themselves are declared by
+    :class:`._CacheKeyTraversal` in ``sql/cache_key.py``.
+
+    
+=== parse rest
+short_description: |
+  Builds the per-class traversal structure that
+  :meth:`.BaseHasCacheKey._gen_cache_key` consumes.
+long_description: |
+  Mixed in alongside :class:`.HasTraversalDispatch`, which supplies
+  :meth:`.dispatch`; the visit symbols themselves are declared by
+  :class:`._CacheKeyTraversal` in ``sql/cache_key.py``.
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Builds the per-class traversal structure that
+:meth:`.BaseHasCacheKey._gen_cache_key` consumes.
+
+Mixed in alongside :class:`.HasTraversalDispatch`, which supplies
+:meth:`.dispatch`; the visit symbols themselves are declared by
+:class:`._CacheKeyTraversal` in ``sql/cache_key.py``.

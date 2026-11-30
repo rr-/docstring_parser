@@ -1,0 +1,21 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+        Actions on the resource become methods, with the ``load`` method
+        being a special case which sets internal data for attributes, and
+        ``reload`` is an alias for ``load``.
+        
+=== parse rest
+short_description: |
+  Actions on the resource become methods, with the ``load`` method
+  being a special case which sets internal data for attributes, and
+  ``reload`` is an alias for ``load``.
+blank_after_short_description: False
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+Actions on the resource become methods, with the ``load`` method
+being a special case which sets internal data for attributes, and
+``reload`` is an alias for ``load``.

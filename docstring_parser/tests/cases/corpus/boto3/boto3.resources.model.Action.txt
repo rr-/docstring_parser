@@ -1,0 +1,46 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+    A service operation action.
+
+    :type name: string
+    :param name: The name of the action
+    :type definition: dict
+    :param definition: The JSON definition
+    :type resource_defs: dict
+    :param resource_defs: All resources defined in the service
+    
+=== parse rest
+short_description: 'A service operation action.'
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringParam
+  description: 'The name of the action'
+  kind: param
+  key: 'param'
+  arg_name: 'name'
+  type_name: 'string'
+  is_optional: False
+- DocstringParam
+  description: 'The JSON definition'
+  kind: param
+  key: 'param'
+  arg_name: 'definition'
+  type_name: 'dict'
+  is_optional: False
+- DocstringParam
+  description: 'All resources defined in the service'
+  kind: param
+  key: 'param'
+  arg_name: 'resource_defs'
+  type_name: 'dict'
+  is_optional: False
+=== detect
+rest
+=== compose rest
+A service operation action.
+
+:param string name: The name of the action
+:param dict definition: The JSON definition
+:param dict resource_defs: All resources defined in the service

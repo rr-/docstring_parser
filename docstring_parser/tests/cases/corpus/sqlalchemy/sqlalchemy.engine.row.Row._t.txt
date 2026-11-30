@@ -1,0 +1,49 @@
+# sqlalchemy 2.1.9 (MIT), harvested by tools/harvest_corpus.py
+=== input
+A synonym for :meth:`.Row._tuple`.
+
+        .. versionadded:: 2.0.19 - The :attr:`.Row._t` attribute supersedes
+           the previous :attr:`.Row.t` attribute, which is now underscored
+           to avoid name conflicts with column names in the same way as other
+           named-tuple methods on :class:`.Row`.
+
+        .. seealso::
+
+            :ref:`change_10635` - describes a migration path from this
+            workaround for SQLAlchemy 2.1.
+
+            :attr:`.Result.t`
+        
+=== parse rest
+short_description: 'A synonym for :meth:`.Row._tuple`.'
+long_description: |
+  .. versionadded:: 2.0.19 - The :attr:`.Row._t` attribute supersedes
+     the previous :attr:`.Row.t` attribute, which is now underscored
+     to avoid name conflicts with column names in the same way as other
+     named-tuple methods on :class:`.Row`.
+  
+  .. seealso::
+  
+      :ref:`change_10635` - describes a migration path from this
+      workaround for SQLAlchemy 2.1.
+  
+      :attr:`.Result.t`
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+=== detect
+rest
+=== compose rest
+A synonym for :meth:`.Row._tuple`.
+
+.. versionadded:: 2.0.19 - The :attr:`.Row._t` attribute supersedes
+   the previous :attr:`.Row.t` attribute, which is now underscored
+   to avoid name conflicts with column names in the same way as other
+   named-tuple methods on :class:`.Row`.
+
+.. seealso::
+
+    :ref:`change_10635` - describes a migration path from this
+    workaround for SQLAlchemy 2.1.
+
+    :attr:`.Result.t`

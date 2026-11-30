@@ -1,0 +1,57 @@
+# boto3 1.44.15 (Apache-2.0), harvested by tools/harvest_corpus.py
+=== input
+
+        Create a clone of this collection. This is used by the methods
+        below to provide a chainable interface that returns copies
+        rather than the original. This allows things like:
+
+            >>> base = collection.filter(Param1=1)
+            >>> query1 = base.filter(Param2=2)
+            >>> query2 = base.filter(Param3=3)
+            >>> query1.params
+            {'Param1': 1, 'Param2': 2}
+            >>> query2.params
+            {'Param1': 1, 'Param3': 3}
+
+        :rtype: :py:class:`ResourceCollection`
+        :return: A clone of this resource collection
+        
+=== parse rest
+short_description: |
+  Create a clone of this collection. This is used by the methods
+  below to provide a chainable interface that returns copies
+  rather than the original. This allows things like:
+long_description: |
+      >>> base = collection.filter(Param1=1)
+      >>> query1 = base.filter(Param2=2)
+      >>> query2 = base.filter(Param3=3)
+      >>> query1.params
+      {'Param1': 1, 'Param2': 2}
+      >>> query2.params
+      {'Param1': 1, 'Param3': 3}
+blank_after_short_description: True
+blank_after_long_description: True
+style: rest
+- DocstringReturns
+  description: 'A clone of this resource collection'
+  kind: returns
+  key: 'return'
+  type_name: ':py:class:`ResourceCollection`'
+  is_generator: False
+=== detect
+rest
+=== compose rest
+Create a clone of this collection. This is used by the methods
+below to provide a chainable interface that returns copies
+rather than the original. This allows things like:
+
+    >>> base = collection.filter(Param1=1)
+    >>> query1 = base.filter(Param2=2)
+    >>> query2 = base.filter(Param3=3)
+    >>> query1.params
+    {'Param1': 1, 'Param2': 2}
+    >>> query2.params
+    {'Param1': 1, 'Param3': 3}
+
+:return: A clone of this resource collection
+:rtype: :py:class:`ResourceCollection`
