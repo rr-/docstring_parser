@@ -134,7 +134,11 @@ PARAM_OPTIONAL_REGEX = OPTIONAL_REGEX
 PARAM_DEFAULT_REGEX = DEFAULT_REGEX
 PARAM_DEFAULT_REGEX_IN_DESC = DEFAULT_IN_DESCRIPTION
 
-RETURN_KEY_REGEX = re.compile(r"^(?:(?P<name>.*?)\s*:\s*)?(?P<type>.*?)$")
+# The colon after a return's name is not one of a role's, as in a type
+# alone such as ``:class:`numpy.ndarray```.
+RETURN_KEY_REGEX = re.compile(
+    r"^(?:(?P<name>.*?)\s*:(?!`|[\w.+-]+(?::[\w.+-]+)*:`)\s*)?(?P<type>.*?)$"
+)
 # A raises item's head that starts its description after a type and a
 # colon, as in ``ValueError : if bad.``, which napoleon reads too.
 _RAISES_HEAD = re.compile(
@@ -812,10 +816,12 @@ def compose(
         elif one.type_name:
             # A colon on the first line of a return's type would read back
             # as one after its name, unless a colon before it says there
-            # is none.
+            # is none. A role's colons, as in ``:class:`int```, do not.
+            named = RETURN_KEY_REGEX.match(one.type_name.split("\n", 1)[0])
             if (
                 isinstance(one, DocstringReturns)
-                and ":" in one.type_name.split("\n", 1)[0]
+                and named is not None
+                and named["name"] is not None
             ):
                 head = f": {one.type_name}"
             else:
