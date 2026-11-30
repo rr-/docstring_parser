@@ -635,6 +635,8 @@ class Parser(BaseParser):
 
         if before and "\n" in before:
             before = _join_wrapped(before)
+        # Spaces before the colon, as in ``x : text``, set it off.
+        before = before.rstrip()
 
         if desc:
             # The spaces after the colon set the description off.
