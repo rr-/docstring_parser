@@ -14,7 +14,7 @@ import pytest
 from docstring_parser.common import Problem
 
 ROOT = Path(__file__).parent.parent.parent
-DOCS = ["README.md"]
+DOCS = ["README.md", "BEHAVIOR.md", "MIGRATING.md"]
 # A fenced Python block, up to its closing fence. Plain doctest would read
 # the closing fence as part of the last expected output.
 BLOCK = re.compile(r"^```python\n(.*?)^```", flags=re.M | re.S)
@@ -44,16 +44,21 @@ def test_doc_examples(name: str) -> None:
 
 
 def test_every_problem_code_is_documented() -> None:
-    """Test that the codes the package can return are the ones the
-    Problem class lists."""
+    """Test that the codes the package can return are the ones the Problem
+    class and BEHAVIOR.md list."""
+    path = ROOT / "BEHAVIOR.md"
     package = Path(__file__).parent.parent
     in_code = {
         code
         for module in package.glob("*.py")
         for code in CODE.findall(module.read_text(encoding="utf-8"))
     }
+    in_table = set(
+        re.findall(r"^\| `([a-z-]+)` \|", path.read_text("utf-8"), re.M)
+    )
     in_class = set(
         re.findall(r"^\s*``([a-z-]+)``$", Problem.__doc__ or "", re.M)
     )
     assert in_code
+    assert in_table == in_code
     assert in_class == in_code
