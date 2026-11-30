@@ -1,0 +1,31 @@
+# Test parsing params with spaces before the colon, as JAX writes them.
+=== input
+Short description
+
+Args:
+    x : description 1
+    y (int) : description 2
+=== parse google
+short_description: 'Short description'
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+- DocstringParam
+  description: 'description 1'
+  kind: param
+  key: 'param'
+  arg_name: 'x'
+  is_optional: False
+- DocstringParam
+  description: 'description 2'
+  kind: param
+  key: 'param'
+  arg_name: 'y'
+  type_name: 'int'
+  is_optional: False
+=== compose google
+Short description
+
+Args:
+    x: description 1
+    y (int): description 2
