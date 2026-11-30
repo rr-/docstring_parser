@@ -56,7 +56,7 @@ class SectionSpec:
     :ivar titles: the titles that start the section, matched exactly, but
         in any case in Google and Numpydoc
     :ivar kind: what the section's items document
-    :ivar key: the first element of each item's ``args``
+    :ivar key: the key each item's meta gets, such as ``param``
     :ivar layout: how the section's body is laid out, in Google
     :ivar bare: whether the title stands alone on its line, without
         Google's colon after it or Numpydoc's underline below it
@@ -80,9 +80,9 @@ class SectionSpec:
 
         :param titles: one title, or several that mean the same section
         :param kind: what the section's items document
-        :param key: the first element of each item's ``args``; by default
-            the kind's usual key, such as ``param``, or for a text section
-            its first title in lowercase with underscores for spaces
+        :param key: the key each item's meta gets; by default the kind's
+            usual key, such as ``param``, or for a text section its first
+            title in lowercase with underscores for spaces
         :param layout: how the body is laid out; by default one block for
             text, examples and deprecations, items or a block for returns
             and yields, and items for the rest
