@@ -83,4 +83,5 @@ for reverse JMESPath expressions that append to lists.
 :param dict params: If set, then add to this existing dict. It is both
     edited in-place and returned.
 :param int index: The position of an item within a list
-:return dict: Pre-filled parameters to be sent to the request operation.
+:return: Pre-filled parameters to be sent to the request operation.
+:rtype: dict

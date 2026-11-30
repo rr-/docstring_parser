@@ -91,5 +91,6 @@ The method to serialize the Python data types.
     objects are used to be able to round-trip the Python type.
     For types that involve binary, it is recommended that ``Binary``
     objects are used to be able to round-trip the Python type.
-:returns dict: A dictionary that represents a dynamoDB data type. These
+:returns: A dictionary that represents a dynamoDB data type. These
     dictionaries can be directly passed to botocore methods.
+:rtype: dict

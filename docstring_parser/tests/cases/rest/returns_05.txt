@@ -1,0 +1,28 @@
+# Test that a return's type in its field's head, which Sphinx rejects, is
+# read and composed as a type field after the return field.
+=== input
+Short description
+
+:returns int: The sum.
+=== parse rest
+short_description: 'Short description'
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringReturns
+  description: 'The sum.'
+  kind: returns
+  key: 'returns'
+  type_name: 'int'
+  is_generator: False
+=== compose rest
+Short description
+
+:returns: The sum.
+:rtype: int
+=== compose rest expanded
+Short description
+
+:returns:
+    The sum.
+:rtype: int

@@ -86,4 +86,5 @@ Causing people to indent:
 :param str yay:
 :attribute bool hello: hello world
 :raises ValueError: exc desc
-:returns tuple: ret desc
+:returns: ret desc
+:rtype: tuple

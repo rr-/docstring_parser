@@ -35,5 +35,6 @@ style: rest
 === compose rest
 :param int x: The x.
 :type x: str
-:returns int: The sum.
+:returns: The sum.
+:rtype: int
 :rtype: float

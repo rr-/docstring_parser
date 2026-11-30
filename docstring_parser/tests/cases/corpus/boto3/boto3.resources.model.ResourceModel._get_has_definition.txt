@@ -38,5 +38,6 @@ a relationship to every resource defined for the service. This
 allows things like ``s3.Object('bucket-name', 'key')`` to
 work even though the JSON doesn't define it explicitly.
 
-:return dict: Mapping of names to subresource and reference
+:return: Mapping of names to subresource and reference
     definitions.
+:rtype: dict

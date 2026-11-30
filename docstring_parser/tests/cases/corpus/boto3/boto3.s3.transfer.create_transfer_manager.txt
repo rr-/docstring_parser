@@ -54,4 +54,5 @@ Creates a transfer manager based on configuration
 :param boto3.client client: The S3 client to use
 :param boto3.s3.transfer.TransferConfig config: The transfer config to use
 :param s3transfer.utils.OSUtils osutil: The os utility to use
-:returns s3transfer.manager.TransferManager: A transfer manager based on parameters provided
+:returns: A transfer manager based on parameters provided
+:rtype: s3transfer.manager.TransferManager

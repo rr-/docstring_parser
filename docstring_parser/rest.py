@@ -1,5 +1,6 @@
 """ReST-style docstring parsing."""
 
+import enum
 import re
 import typing as T
 
@@ -633,16 +634,33 @@ def _as_directive(meta: DocstringMeta) -> bool:
     )
 
 
+class ReturnTypeStyle(enum.Enum):
+    """Where compose writes the type of a return or a yield."""
+
+    #: In a type field after the return field, as in ``:returns: text``
+    #: and ``:rtype: int``, which Sphinx reads.
+    FIELD = 1
+    #: In the head of the return field, as in ``:returns int: text``,
+    #: where it fits; Sphinx rejects this head.
+    INLINE = 2
+
+
 def compose(
     docstring: Docstring,
     rendering_style: RenderingStyle = RenderingStyle.COMPACT,
     indent: str = "    ",
+    *,
+    return_type_style: ReturnTypeStyle = ReturnTypeStyle.FIELD,
 ) -> str:
     """Render a parsed docstring into docstring text.
 
     :param docstring: parsed docstring representation
     :param rendering_style: the style to render docstrings
     :param indent: the characters used as indentation in the docstring string
+    :param return_type_style: where to write the type of a return or a
+        yield; :attr:`ReturnTypeStyle.INLINE` writes it in the head of
+        the return field, except in the expanded rendering, for a named
+        return, or for a type that does not fit there
     :returns: docstring text
     """
 
@@ -731,7 +749,6 @@ def compose(
                 text += process_desc(meta.description)
                 parts.append(text)
         elif isinstance(meta, DocstringReturns):
-            type_text = f" {meta.type_name}" if meta.type_name else ""
             key = _own_key(meta, "yields" if meta.is_generator else "returns")
             type_key = "ytype" if meta.is_generator else "rtype"
             if meta.return_name:
@@ -749,22 +766,23 @@ def compose(
                 # description. One read from an empty return field, as
                 # PyCharm's stubs write, keeps the field, as below.
                 parts.append(_type_field(indent, type_key, meta.type_name))
-            elif meta.return_name:
-                # ReST names a return value only in its type field, which
-                # names the return right before it.
-                parts.append(f":{key}:" + process_desc(meta.description))
-                parts.append(f":{type_key}:{type_text}")
             elif (
-                rendering_style == RenderingStyle.EXPANDED
-                or not _fits_inline(meta.type_name)
+                return_type_style is ReturnTypeStyle.INLINE
+                and rendering_style != RenderingStyle.EXPANDED
+                and not meta.return_name
+                and _fits_inline(meta.type_name)
             ):
+                type_text = f" {meta.type_name}" if meta.type_name else ""
+                text = f":{key}{type_text}:"
+                parts.append(text + process_desc(meta.description))
+            else:
+                # Sphinx's return field takes no argument, so the type goes
+                # in a type field after it, which also names the return.
                 parts.append(f":{key}:" + process_desc(meta.description))
                 if meta.type_name:
                     parts.append(_type_field(indent, type_key, meta.type_name))
-            else:
-                text = f":{key}{type_text}:"
-                text += process_desc(meta.description)
-                parts.append(text)
+                elif meta.return_name:
+                    parts.append(f":{type_key}:")
         elif isinstance(meta, DocstringRaises):
             type_text = f" {meta.type_name}" if meta.type_name else ""
             key = _own_key(meta, "raises")

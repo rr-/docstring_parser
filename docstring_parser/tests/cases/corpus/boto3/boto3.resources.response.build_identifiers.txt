@@ -76,4 +76,5 @@ and location.
 :param ServiceResource parent: The resource instance to which this action is attached.
 :param dict params: Request parameters sent to the service.
 :param dict raw_response: Low-level operation response.
-:return list: An ordered list of ``(name, value)`` identifier tuples.
+:return: An ordered list of ``(name, value)`` identifier tuples.
+:rtype: list

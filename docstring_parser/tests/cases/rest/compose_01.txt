@@ -42,4 +42,5 @@ Long description.
 
 :param int foo: a description
 :param int bar: another description
-:return float: a return
+:return: a return
+:rtype: float

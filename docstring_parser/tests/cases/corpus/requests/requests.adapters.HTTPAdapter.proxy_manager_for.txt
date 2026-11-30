@@ -49,4 +49,5 @@ exposed for use when subclassing the
 
 :param proxy: The proxy to return a urllib3 ProxyManager for.
 :param proxy_kwargs: Extra keyword arguments used to configure the Proxy Manager.
-:returns urllib3.ProxyManager: ProxyManager
+:returns: ProxyManager
+:rtype: urllib3.ProxyManager

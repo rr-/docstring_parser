@@ -28,12 +28,14 @@ style: rest
 Short description
 
 :param int x: description 1
-:return int:
+:return:
+:rtype: int
 === compose rest clean
 Short description
 
 :param int x: description 1
-:return int:
+:return:
+:rtype: int
 === compose rest expanded
 Short description
 

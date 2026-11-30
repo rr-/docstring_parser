@@ -38,4 +38,5 @@ About a.
 More text.
 
 :param int a: A.
-:returns int: x
+:returns: x
+:rtype: int
