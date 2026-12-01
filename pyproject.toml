@@ -7,7 +7,7 @@ name = "docstring_parser"
 version = "1.0.0a1"
 description = "Parse Python docstrings in reST, Google and Numpydoc format"
 authors = [
-    {name="Marcin Kurczewski", email="dash@wind.garden"},
+    {name="Laura Kurczewska", email="dash@bad.pink"},
 ]
 license = "MIT"
 license-files = ["LICENSE.md"]
