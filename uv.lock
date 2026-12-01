@@ -20,7 +20,7 @@ wheels = [
 
 [[package]]
 name = "docstring-parser"
-version = "0.18.0"
+version = "1.0.0a1"
 source = { editable = "." }
 
 [package.dev-dependencies]
