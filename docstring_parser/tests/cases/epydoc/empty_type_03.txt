@@ -1,0 +1,21 @@
+# Test that a @ytype field with no type is ignored, instead of giving
+# the yields an empty type.
+=== input
+Short.
+
+@yield: A value.
+@ytype:
+=== parse epydoc
+short_description: 'Short.'
+blank_after_short_description: True
+blank_after_long_description: False
+style: epydoc
+- DocstringReturns
+  description: 'A value.'
+  kind: yields
+  key: 'yield'
+  is_generator: True
+=== compose epydoc
+Short.
+
+@yield: A value.

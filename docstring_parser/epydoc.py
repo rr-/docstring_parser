@@ -148,6 +148,8 @@ class Parser(BaseParser):
         specs: T.Dict[int, T.Optional[SectionSpec]] = {}
         types: ParamTypes = {}
         rtypes: ReturnTypes = {}
+        # The names of @type fields with no type, and where they were read.
+        untyped: T.List[T.Tuple[str, int]] = []
         # Whether the return fields are about yields, which they must all
         # be or none of them.
         generator: T.Optional[bool] = None
@@ -209,12 +211,15 @@ class Parser(BaseParser):
                 desc = first_line + "\n" + dedent(rest)
 
             if key in _TYPE_FIELDS:
-                if base == "param":
+                if base == "param" and not desc:
+                    untyped.append((args[0], len(metas)))
+                elif base == "param":
                     types.setdefault(args[0], []).append((desc, len(metas)))
-                else:
+                elif desc:
                     rtypes.setdefault(None, []).append(
                         (desc, len(metas), kind, key)
                     )
+                # An empty @rtype or @ytype field is ignored, as in ReST.
                 continue
             meta: DocstringMeta
             if base == "param":
@@ -253,6 +258,17 @@ class Parser(BaseParser):
                 specs[id(meta)] = spec
             metas.append(meta)
 
+        if untyped:
+            # A type field with no type types nothing, but one naming what no
+            # other field does still gives an item, so that its name is kept.
+            named = {
+                meta.arg_name
+                for meta in metas
+                if isinstance(meta, DocstringParam)
+            }
+            for name, at in untyped:
+                if name not in named and name not in types:
+                    types[name] = [("", at)]
         assign_types(metas, types, rtypes)
         if specs:
             metas = [apply(specs.get(id(meta)), meta) for meta in metas]
