@@ -1,4 +1,5 @@
-# Test that compose keeps a return's empty type, and a colon in its type.
+# Test that compose keeps the colon after a return's name with no type,
+# and a colon in its type.
 === input
 Short.
 
@@ -17,7 +18,6 @@ style: numpydoc
   description: 'The total.'
   kind: returns
   key: 'returns'
-  type_name: ''
   is_generator: False
   return_name: 'total'
 - DocstringReturns

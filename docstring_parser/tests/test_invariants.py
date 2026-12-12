@@ -90,6 +90,30 @@ def test_no_text_is_dropped(style: DocstringStyle) -> None:
 
 STYLES = list(SYNTAX)
 
+# The texts that are None when missing, never "".
+TEXTS = (
+    "short_description",
+    "long_description",
+    "description",
+    "type_name",
+    "default",
+)
+
+
+@pytest.mark.parametrize("style", STYLES, ids=lambda s: s.name.lower())
+def test_missing_text_is_none(style: DocstringStyle) -> None:
+    """Test that no case input gives an empty description, type or
+    default, which are None when missing."""
+    for path in CASES:
+        docstring = try_parse(read_case(path).input, style).docstring
+        empty = [
+            f"{type(item).__name__}.{name}"
+            for item in (docstring, *docstring.meta)
+            for name in TEXTS
+            if getattr(item, name, None) == ""
+        ]
+        assert not empty, f"{path.relative_to(CASES_DIR)} gives {empty}"
+
 
 def _round_trips(text: str, style: DocstringStyle) -> T.List[str]:
     """Return the renderings in which a docstring parsed with no problems

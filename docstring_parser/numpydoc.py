@@ -272,7 +272,8 @@ class ParamSection(_KVSection):
         match = PARAM_KEY_REGEX.match(key)
         assert match is not None
         arg_name: str = match.group("name")
-        raw_type_name = match.group("type")
+        # A colon with nothing after it, as in ``x :``, gives no type.
+        raw_type_name = match.group("type") or None
         spec = param_spec(raw_type_name, value)
         return DocstringParam(
             key=self.key,
@@ -352,7 +353,7 @@ class ReturnsSection(_KVSection):
         match = RETURN_KEY_REGEX.match(key)
         if match is not None:
             return_name = match.group("name")
-            type_name = match.group("type")
+            type_name = match.group("type") or None
         else:
             return_name = None
             type_name = None
@@ -826,13 +827,9 @@ def compose(
                 head = f": {one.type_name}"
             else:
                 head = one.type_name
-        elif (
-            isinstance(one, DocstringReturns)
-            and head
-            and one.type_name is not None
-        ):
+        elif isinstance(one, DocstringReturns) and head:
             # A return's name alone would read back as its type; the colon
-            # after it says the type is empty.
+            # after it says it has none.
             head += " :"
         elif not head:
             head = ""

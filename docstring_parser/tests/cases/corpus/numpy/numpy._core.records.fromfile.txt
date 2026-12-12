@@ -89,7 +89,6 @@ style: numpydoc
   kind: param
   key: 'param'
   arg_name: 'formats'
-  type_name: ''
   is_optional: False
 - DocstringParam
   description: |
@@ -99,7 +98,6 @@ style: numpydoc
   kind: param
   key: 'param'
   arg_name: 'names'
-  type_name: ''
   is_optional: False
 - DocstringParam
   description: |
@@ -109,7 +107,6 @@ style: numpydoc
   kind: param
   key: 'param'
   arg_name: 'titles'
-  type_name: ''
   is_optional: False
 - DocstringParam
   description: |
@@ -119,7 +116,6 @@ style: numpydoc
   kind: param
   key: 'param'
   arg_name: 'aligned'
-  type_name: ''
   is_optional: False
 - DocstringParam
   description: |
@@ -129,7 +125,6 @@ style: numpydoc
   kind: param
   key: 'param'
   arg_name: 'byteorder'
-  type_name: ''
   is_optional: False
 - DocstringReturns
   description: 'record array consisting of data enclosed in file.'
@@ -208,23 +203,23 @@ shape : int or tuple of ints, optional
     shape of each array.
 offset : int, optional
     Position in the file to start reading from.
-formats : 
+formats
     If `dtype` is ``None``, these arguments are passed to
     `numpy.format_parser` to construct a dtype. See that function for
     detailed documentation
-names : 
+names
     If `dtype` is ``None``, these arguments are passed to
     `numpy.format_parser` to construct a dtype. See that function for
     detailed documentation
-titles : 
+titles
     If `dtype` is ``None``, these arguments are passed to
     `numpy.format_parser` to construct a dtype. See that function for
     detailed documentation
-aligned : 
+aligned
     If `dtype` is ``None``, these arguments are passed to
     `numpy.format_parser` to construct a dtype. See that function for
     detailed documentation
-byteorder : 
+byteorder
     If `dtype` is ``None``, these arguments are passed to
     `numpy.format_parser` to construct a dtype. See that function for
     detailed documentation

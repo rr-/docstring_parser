@@ -1,0 +1,93 @@
+# Test that a colon with no type after it, as in "x :", gives no type,
+# for params, attributes, returns and yields alike.
+=== input
+Short.
+
+Parameters
+----------
+x :
+    The x.
+y, z :
+    The y and z.
+
+Attributes
+----------
+a :
+    The a.
+
+Returns
+-------
+total :
+    The total.
+
+Yields
+------
+item :
+    An item.
+=== parse numpydoc
+short_description: 'Short.'
+blank_after_short_description: True
+blank_after_long_description: False
+style: numpydoc
+- DocstringParam
+  description: 'The x.'
+  kind: param
+  key: 'param'
+  arg_name: 'x'
+  is_optional: False
+- DocstringParam
+  description: 'The y and z.'
+  kind: param
+  key: 'param'
+  arg_name: 'y'
+  is_optional: False
+- DocstringParam
+  description: 'The y and z.'
+  kind: param
+  key: 'param'
+  arg_name: 'z'
+  is_optional: False
+- DocstringParam
+  description: 'The a.'
+  kind: attribute
+  key: 'attribute'
+  arg_name: 'a'
+  is_optional: False
+- DocstringReturns
+  description: 'The total.'
+  kind: returns
+  key: 'returns'
+  is_generator: False
+  return_name: 'total'
+- DocstringReturns
+  description: 'An item.'
+  kind: yields
+  key: 'yields'
+  is_generator: True
+  return_name: 'item'
+=== compose numpydoc
+Short.
+
+Parameters
+----------
+x
+    The x.
+y
+    The y and z.
+z
+    The y and z.
+
+Attributes
+----------
+a
+    The a.
+
+Returns
+-------
+total :
+    The total.
+
+Yields
+------
+item :
+    An item.
