@@ -227,3 +227,19 @@ def test_attribute_docstring_is_cleaned() -> None:
 
     docstring = parse_from_object(WithAttr)
     assert docstring.attrs[0].description == "Indented\n  attribute doc."
+
+
+def test_from_class_with_string_less_indented_than_class() -> None:
+    """Test a class holding a string line less indented than itself."""
+
+    class WithQuery:
+        """Class docstring."""
+
+        query = """
+SELECT 1
+"""
+        """The query to run."""
+
+    docstring = parse_from_object(WithQuery)
+    assert list(docstring.attrs_by_name) == ["query"]
+    assert docstring.attrs[0].description == "The query to run."
