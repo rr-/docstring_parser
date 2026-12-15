@@ -10,6 +10,7 @@ from .common import (
     DocstringParam,
     DocstringReturns,
     DocstringStyle,
+    Kind,
     RenderingStyle,
 )
 from .parser import compose, parse
@@ -131,7 +132,10 @@ def combine_docstrings(
                 meta_type = type(meta)
                 if meta_type in exclude:
                     continue
-                metas.setdefault(meta_type, []).append(meta)
+                # Attributes are params by type, but no signature lists
+                # them: combine them apart from the params.
+                key = meta.kind if meta.kind is Kind.ATTRIBUTE else meta_type
+                metas.setdefault(key, []).append(meta)
             for meta_type, meta in metas.items():
                 combined[meta_type] = meta
 
