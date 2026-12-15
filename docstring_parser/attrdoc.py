@@ -91,7 +91,14 @@ class AttributeDocstrings(ast.NodeVisitor):
             # Built-in classes and modules have no source.
             pass
         else:
-            tree = ast.parse(source)
+            if source.startswith((" ", "\t")):
+                # A string line less indented than the class keeps dedent
+                # from removing the indent: read the class in a block.
+                block = ast.parse("if True:\n" + source).body[0]
+                assert isinstance(block, ast.If)
+                tree = ast.Module(body=block.body, type_ignores=[])
+            else:
+                tree = ast.parse(source)
             if inspect.ismodule(component):
                 self.generic_visit(tree)
             elif isinstance(tree, ast.Module) and isinstance(
