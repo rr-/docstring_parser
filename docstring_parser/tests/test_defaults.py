@@ -66,6 +66,9 @@ def test_type_marks(style: DocstringStyle, type_name: str, expected) -> None:
     ("description", "default"),
     [
         ("Defaults to 3.", "3"),
+        ("Defaults to 1.5e-5.", "1.5e-5"),
+        ("Defaults to 1e-5.", "1e-5"),
+        ("Defaults to -2E+3.", "-2E+3"),
         ("X. Defaults to 3.", "3"),
         ("Value (default: 3).", "3"),
         ("Defaults to ``None``, meaning all.", "None"),
