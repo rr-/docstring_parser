@@ -180,3 +180,30 @@ def test_combine_docstrings_variadic_params(
         (arg_prefix + "args", "Positional values."),
         (kw_prefix + "kwargs", "Named values."),
     ]
+
+
+def test_combine_docstrings_keeps_attributes() -> None:
+    """Test that documented attributes are kept, not dropped as params."""
+
+    def source(name):
+        """Short.
+
+        Args:
+            name: The name.
+        """
+
+    @combine_docstrings(source)
+    def wrapped(name, size):
+        """Short.
+
+        Args:
+            size: The size.
+
+        Attributes:
+            area: The area.
+        """
+
+    docstring = parse(wrapped.__doc__ or "")
+    assert [param.arg_name for param in docstring.params] == ["name", "size"]
+    attrs = [(attr.arg_name, attr.description) for attr in docstring.attrs]
+    assert attrs == [("area", "The area.")]
