@@ -20,6 +20,7 @@
 - General: Stop `combine_docstrings` from taking a same-named attribute as a param
 - General: Apply every `exclude` type in `combine_docstrings`, params too, on each use
 - General: Leave nested class attributes out of `parse_from_object()`
+- General: Read attribute docs in `parse_from_object()` from a class holding a less indented string
 - General: Prefer the wrapper's params in `combine_docstrings`, then the rightmost source's
 - General: Keep `*args` and `**kwargs` documented in `combine_docstrings`
 - General: Give every meta a `kind` that tells what it documents
