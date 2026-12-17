@@ -3,7 +3,7 @@
 import pytest
 
 from docstring_parser import parse
-from docstring_parser.common import DocstringParam, DocstringReturns
+from docstring_parser.common import DocstringParam, DocstringReturns, Kind
 from docstring_parser.util import combine_docstrings
 
 
@@ -207,3 +207,70 @@ def test_combine_docstrings_keeps_attributes() -> None:
     assert [param.arg_name for param in docstring.params] == ["name", "size"]
     attrs = [(attr.arg_name, attr.description) for attr in docstring.attrs]
     assert attrs == [("area", "The area.")]
+
+
+def test_combine_docstrings_keeps_received_values() -> None:
+    """Test that received values are kept, apart from same-named params."""
+
+    @combine_docstrings()
+    def wrapped(n):
+        """Short.
+
+        Parameters
+        ----------
+        n : int
+            The start.
+
+        Receives
+        --------
+        n : int
+            The step.
+        """
+
+    docstring = parse(wrapped.__doc__ or "")
+    params = [(param.kind, param.description) for param in docstring.params]
+    assert params == [(Kind.PARAM, "The start."), (Kind.RECEIVES, "The step.")]
+
+
+def test_combine_docstrings_drops_unlisted_other_params() -> None:
+    """Test that other params not in the signature are still dropped."""
+
+    @combine_docstrings()
+    def wrapped(x):
+        """Short.
+
+        Parameters
+        ----------
+        x : int
+            The x.
+
+        Other Parameters
+        ----------------
+        y : int
+            The y.
+        """
+
+    docstring = parse(wrapped.__doc__ or "")
+    assert [param.arg_name for param in docstring.params] == ["x"]
+
+
+def test_combine_docstrings_merges_listed_keywords() -> None:
+    """Test that keywords in the signature are combined by name."""
+
+    def source(*, color=None):
+        """Short.
+
+        Keyword Args:
+            color: The color.
+        """
+
+    @combine_docstrings(source)
+    def wrapped(*, color=None, width=None):
+        """Short.
+
+        Keyword Args:
+            width: The width.
+        """
+
+    docstring = parse(wrapped.__doc__ or "")
+    assert [param.arg_name for param in docstring.params] == ["color", "width"]

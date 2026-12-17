@@ -17,6 +17,9 @@ from .parser import compose, parse
 
 _Func = T.Callable[..., T.Any]
 
+# Kinds of params that no signature lists.
+_UNLISTED_KINDS = frozenset({Kind.ATTRIBUTE, Kind.RECEIVES})
+
 assert DocstringReturns  # used in docstring
 
 
@@ -101,7 +104,11 @@ def combine_docstrings(
         params = dict(
             ChainMap(
                 *(
-                    {param.arg_name.lstrip("*"): param for param in doc.params}
+                    {
+                        param.arg_name.lstrip("*"): param
+                        for param in doc.params
+                        if param.kind not in _UNLISTED_KINDS
+                    }
                     for doc in reversed(docs)
                 )
             )
@@ -132,9 +139,9 @@ def combine_docstrings(
                 meta_type = type(meta)
                 if meta_type in exclude:
                     continue
-                # Attributes are params by type, but no signature lists
-                # them: combine them apart from the params.
-                key = meta.kind if meta.kind is Kind.ATTRIBUTE else meta_type
+                # Attributes and received values are params by type, but
+                # no signature lists them: combine them apart from params.
+                key = meta.kind if meta.kind in _UNLISTED_KINDS else meta_type
                 metas.setdefault(key, []).append(meta)
             for meta_type, meta in metas.items():
                 combined[meta_type] = meta
