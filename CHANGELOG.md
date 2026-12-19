@@ -84,6 +84,7 @@
 - Google: Parse param types wrapped over three or more lines
 - Google: Join wrapped item heads with spaces instead of gluing words together
 - Google: End a param's type at its matching parenthesis
+- Google: Ignore brackets in quoted subscript values such as `Literal["):"]`
 - Google: Keep every section when a title appears twice
 - Google: Keep the words after a param's type, as in `x (int) more:`, as `extra`
 - Google: Keep text after a section in the long description
