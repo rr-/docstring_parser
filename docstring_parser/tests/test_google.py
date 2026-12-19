@@ -53,6 +53,39 @@ def test_google_parser_multi_line_parameter_type() -> None:
     assert docstring.params[0].arg_name == "output_type"
 
 
+@pytest.mark.parametrize(
+    "type_name",
+    [
+        'Literal["):", ":)"]',
+        "Literal['[', '{']",
+        "Literal[r'end)']",
+        'Literal["(" "a", ")"]',
+        'Literal["(", "b" ")"]',
+        'Literal["open("r"close)"]',
+        'Annotated[str, "a(", "b)" * 2]',
+        'Annotated[str, {"open(": "close)"}]',
+        "str, B's label (users' choice)",
+        "str, '90s (users' choice)",
+        "list[str], B's label (users' choice) or list[int]",
+        "list of R's",
+        "str, '90s style",
+        'float, 1/2" units',
+        r'Annotated[str, "Use \"):\" as a separator"]',
+        'Literal["""a"):b"""]',
+    ],
+)
+def test_quoted_brackets_in_parameter_type(type_name: str) -> None:
+    """Brackets in a string belong to the value, not the type's syntax."""
+    doc = parse(
+        f"Args:\n    token ({type_name}): Separator: a:b.\n    rest: Text."
+    )
+    token, rest = doc.params
+    assert token.arg_name == "token"
+    assert token.type_name == type_name
+    assert token.description == "Separator: a:b."
+    assert rest.arg_name == "rest"
+
+
 def test_google_parser_custom_sections() -> None:
     """Test parsing an unknown section with custom GoogleParser
     configuration.

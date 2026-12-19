@@ -213,7 +213,35 @@ DEFAULT_SECTIONS = [
 # the text, as in ``1.2 Use bar instead.``
 # The colon ending an item's head on its first line, with no brackets
 # before it, as in ``x:``, or one pair of parentheses, as in ``x (int):``.
-_PLAIN_HEAD = re.compile(r"[^:()\[\]{}\n]*(?:\([^:()\n]*\)[^:()\[\]{}\n]*)?:")
+_PLAIN_HEAD = re.compile(
+    r"[^:()\[\]{}\n]*(?:\([^:()'\"\n]*\)[^:()\[\]{}\n]*)?:"
+)
+
+
+# Quoted strings and square brackets outside them, as in Literal[r"]"].
+_TYPE_TOKEN = re.compile(
+    r"""(?<!\\)('{3}|"{3}|['"])(?:\\.|(?!\1)[^\\])*\1|[][]"""
+)
+
+
+def _mask_values(text: str) -> str:
+    """Ignore quoted values in subscripts, leaving prose apostrophes alone."""
+    if "[" not in text or ('"' not in text and "'" not in text):
+        return text
+    depth = 0
+
+    def mask(match: T.Match[str]) -> str:
+        nonlocal depth
+        token = match[0]
+        if token == "[":
+            depth += 1
+        elif token == "]":
+            depth = max(0, depth - 1)
+        elif depth:
+            return " " * len(token)
+        return token
+
+    return _TYPE_TOKEN.sub(mask, text)
 
 
 def _head_colon(text: str) -> int:
@@ -228,7 +256,7 @@ def _head_colon(text: str) -> int:
     if match is not None:
         return match.end() - 1
     depth = 0
-    for i, char in enumerate(text):
+    for i, char in enumerate(_mask_values(text)):
         if char in "([{":
             depth += 1
         elif char in ")]}":
@@ -323,10 +351,11 @@ def _split_typed_arg(text: str) -> T.Optional[TypedArg]:
     if not name:
         return None
     depth = 0
+    masked = _mask_values(text)
     for closing in range(opening, len(text)):
-        if text[closing] in "([{":
+        if masked[closing] in "([{":
             depth += 1
-        elif text[closing] in ")]}":
+        elif masked[closing] in ")]}":
             depth -= 1
             if depth == 0:
                 break
