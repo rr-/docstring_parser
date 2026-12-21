@@ -367,9 +367,12 @@ class Parser(BaseParser):
             desc_chunk = text[: match.start()]
             meta_chunk = text[match.start() :]
         else:
+            if not directives:
+                split_description(ret, text)
+                return ParseResult(ret, [])
             desc_chunk = text
             meta_chunk = ""
-            if directives and text.endswith("\n"):
+            if text.endswith("\n"):
                 # A blank line set the description off from the directives
                 # cut from after it, as it would from fields.
                 desc_chunk += "\n"
