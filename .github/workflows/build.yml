@@ -19,35 +19,58 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-        python-version: ["3.8", "3.9", "3.10", "3.11", "3.12", "3.13", "3.14"]
+    env:
+      PYTHON_VERSIONS: "3.8 3.9 3.10 3.11 3.12 3.13 3.14"
     steps:
     - uses: actions/checkout@v6
-    - name: Set up uv with Python ${{ matrix.python-version }}
-      uses: astral-sh/setup-uv@v10.3.2
-      with:
-        python-version: ${{ matrix.python-version }}
+    - uses: astral-sh/setup-uv@v10.3.2
+    - name: Install Python versions
+      shell: bash
+      run: uv python install $PYTHON_VERSIONS
     - name: Run tests
-      run: uv run --locked --no-default-groups --group test pytest
+      shell: bash
+      run: |
+        failed=()
+        for version in $PYTHON_VERSIONS; do
+          echo "::group::Python $version"
+          if ! uv run --locked --no-default-groups --group test --python "$version" pytest; then
+            failed+=("$version")
+          fi
+          echo "::endgroup::"
+        done
+        if [ ${#failed[@]} -gt 0 ]; then
+          echo "::error::Tests failed on Python: ${failed[*]}"
+          exit 1
+        fi
 
   bench:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        python-version: ["3.8", "3.14"]
+    env:
+      PYTHON_VERSIONS: "3.8 3.14"
     steps:
     - uses: actions/checkout@v6
       with:
         fetch-depth: 0
-    - name: Set up uv with Python ${{ matrix.python-version }}
-      uses: astral-sh/setup-uv@v10.3.2
-      with:
-        python-version: ${{ matrix.python-version }}
+    - uses: astral-sh/setup-uv@v10.3.2
+    - name: Install Python versions
+      run: uv python install $PYTHON_VERSIONS
     - name: Compare speed with the base commit
-      run: >-
-        uv run --locked --no-default-groups --group test
-        python tools/bench.py --base ${{ github.event.pull_request.base.sha }}
+      shell: bash
+      run: |
+        failed=()
+        for version in $PYTHON_VERSIONS; do
+          echo "::group::Python $version"
+          if ! uv run --locked --no-default-groups --group test --python "$version" \
+              python tools/bench.py --base ${{ github.event.pull_request.base.sha }}; then
+            failed+=("$version")
+          fi
+          echo "::endgroup::"
+        done
+        if [ ${#failed[@]} -gt 0 ]; then
+          echo "::error::Benchmark failed on Python: ${failed[*]}"
+          exit 1
+        fi
 
   style:
     runs-on: ubuntu-latest
