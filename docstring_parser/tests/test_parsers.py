@@ -208,6 +208,21 @@ def test_rest_unescapes_types_and_attribute_directives() -> None:
     assert docstring.attrs[0].type_name == "my_type"
 
 
+@pytest.mark.parametrize(
+    "text",
+    [
+        r':param Literal["a\\"b"] x: X.',
+        r':type x: Literal["a\\"b"], optional',
+        ".. attribute:: x\n" r'   :type: Literal["a\\"b"]' "\n   :value: 1",
+    ],
+)
+def test_rest_compose_keeps_escaped_quotes_in_types(text: str) -> None:
+    doc = parse("Short.\n\n" + text, "rest")
+    again = parse(compose(doc, "rest"), "rest")
+    param = (again.params or again.attrs)[0]
+    assert param.raw_type_name == (doc.params or doc.attrs)[0].raw_type_name
+
+
 def test_rest_compose_escapes_trailing_underscore() -> None:
     """Test that ReST compose escapes an underscore ending a name, which
     docutils reads as a reference, and reads it back."""

@@ -583,6 +583,7 @@ def _attribute_directive(meta: DocstringParam, indent: str) -> str:
     lines = [f".. attribute:: {meta.arg_name}"]
     type_name = meta.raw_type_name or meta.type_name
     if type_name:
+        type_name = type_name.replace("\\", "\\\\")
         lines.append(f"{indent}:type: {type_name}")
     lines.append(f"{indent}:value: {meta.default}")
     if meta.description:
@@ -715,7 +716,11 @@ def compose(
                 # Only the directive gives an attribute a default of its
                 # own, as its value.
                 parts.append(_attribute_directive(meta, indent))
-            elif meta.description is None and (
+                continue
+            if type_name:
+                # Parsing a parameter type removes one layer of ReST escapes.
+                type_name = type_name.replace("\\", "\\\\")
+            if meta.description is None and (
                 meta.key in ("type", "vartype")
                 or (type_name and meta.key is None)
             ):

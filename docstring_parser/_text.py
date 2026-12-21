@@ -164,10 +164,15 @@ def _split_commas(text: str) -> T.List[str]:
     parts = []
     closing: T.List[str] = []
     quote = ""
+    escaped = False
     start = 0
     for i, char in enumerate(text):
         if quote:
-            if char == quote:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == quote:
                 quote = ""
         elif char in "'\"":
             quote = char

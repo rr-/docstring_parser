@@ -20,6 +20,7 @@ def _parse(style: DocstringStyle, type_name: str, description: str):
     if style == DocstringStyle.REST:
         text = f":param x: {description}"
         if type_name:
+            type_name = type_name.replace("\\", "\\\\")
             text += f"\n:type x: {type_name}"
     elif style == DocstringStyle.GOOGLE:
         head = f"x ({type_name})" if type_name else "x"
@@ -51,6 +52,9 @@ def _parse(style: DocstringStyle, type_name: str, description: str):
         ("int, default ``3``", ("int", True, "3")),
         ("List[int], default [1, 2]", ("List[int]", True, "[1, 2]")),
         ("str, default 'a, b'", ("str", True, "'a, b'")),
+        (r"str, default 'it\'s, fine'", ("str", True, r"'it\'s, fine'")),
+        (r'Literal["a\"b"], optional', (r'Literal["a\"b"]', True, None)),
+        (r'Literal["\\"], optional', (r'Literal["\\"]', True, None)),
     ],
 )
 def test_type_marks(style: DocstringStyle, type_name: str, expected) -> None:
