@@ -158,11 +158,14 @@ def _has_item_head(item: str) -> bool:
 
     That is a type alone on its first line, or something before a colon on
     it that is no sentence: a type, one word with no spaces, as in
-    ``~pkg.Error:``, or nothing at all.
+    ``~pkg.Error:``, or nothing at all. A type before dashes, as in
+    ``ValueError -- text``, is a docblockr head.
     """
     head, colon, _ = item.split("\n", 1)[0].partition(":")
     head = head.strip()
     if colon and (not head or not any(c.isspace() for c in head)):
+        return True
+    if _DOCBLOCKR_TYPE.match(item) is not None:
         return True
     return _BARE_TYPE.fullmatch(head) is not None
 
@@ -279,16 +282,54 @@ _PLAIN_PARAM_HEAD = re.compile(rf"{_ITEM_NAME}[ \t]*(?:\([^:()\n]*\)[ \t]*)?:")
 _BRACKETED = re.compile(r"\([^()]*\)|\[[^\[\]]*\]")
 # A param's head alone on its line, with no colon: ``x`` or ``x (int)``.
 _BARE_ITEM = re.compile(rf"({_ITEM_NAME})(?:[ \t]*\(([^()]*)\))?")
+# The dashes that end a docblockr head, as in ``x {int} -- text``, with
+# the description after them or on the lines below.
+_DASHES = r"[ \t]+--(?:[ \t]+|(?=\n)|[ \t]*$)"
+# A docblockr param's head: a name, with a type in braces or not.
+_DOCBLOCKR_PARAM = re.compile(
+    rf"({_ITEM_NAME})(?:[ \t]+\{{([^{{}}\n]*)\}})?{_DASHES}"
+)
+# A docblockr return's or raises' head: one type, as in
+# ``Dict[str, int] -- text``. A sentence before the dashes, as in
+# ``the value -- or None``, is no type.
+_DOCBLOCKR_TYPE = re.compile(rf"({_TYPE_WORD}){_DASHES}")
+
+
+def _docblockr_head(kind: Kind, text: str) -> T.Optional[T.Tuple[str, str]]:
+    """Split a docblockr item, as docblockr and autoDocstring write it,
+    into the head ``_multi_meta`` takes and the description.
+
+    A param's ``x {int} -- text`` gives ``x (int)``, and a return's or
+    raises' ``int -- text`` gives ``int``.
+    """
+    if kind in PARAM_KINDS:
+        match = _DOCBLOCKR_PARAM.match(text)
+        if match is None:
+            return None
+        name, type_name = match.groups()
+        type_name = (type_name or "").strip()
+        head = f"{name} ({type_name})" if type_name else name
+    elif kind in RETURNS_KINDS or kind in RAISES_KINDS:
+        match = _DOCBLOCKR_TYPE.match(text)
+        if match is None:
+            return None
+        head = match.group(1)
+    else:
+        return None
+    return head, text[match.end() :]
 
 
 def _has_param_head(item: str) -> bool:
     """Tell whether a param item starts with a head: names, with a type in
-    parentheses or not, before a colon or alone on the line.
+    parentheses or not, before a colon or alone on the line, or a
+    docblockr head, as in ``x {int} -- text``.
 
     A line that has none, such as wrapped prose, goes on with the item
     before it.
     """
     if _PLAIN_PARAM_HEAD.match(item) is not None:
+        return True
+    if _DOCBLOCKR_PARAM.match(item) is not None:
         return True
     colon = _head_colon(item)
     if colon < 0:
@@ -499,6 +540,26 @@ def _bare_param(section: Section, text: str) -> T.Optional[DocstringMeta]:
     return _multi_meta(section, head, dedent(rest).strip("\n"))
 
 
+def _item_description(desc: str) -> str:
+    """Tidy the description after an item's head, on its line and the
+    lines below."""
+    if not desc:
+        return desc
+    # The spaces after the head set the description off.
+    desc = desc.lstrip(" \t")
+    if "\n" in desc:
+        # Dedent every continuation line alike. cleandoc would strip the
+        # first of them entirely and lose its indent relative to the rest.
+        first_line, rest = desc.split("\n", 1)
+        # A first line of only whitespace is blank, as the others.
+        if not first_line.strip():
+            first_line = ""
+        desc = first_line + "\n" + dedent(rest)
+    elif not desc.strip():
+        desc = ""
+    return desc.strip("\n")
+
+
 def _multi_meta(section: Section, before: str, desc: str) -> DocstringMeta:
     kind = _section_kind(section)
     if kind in PARAM_KINDS:
@@ -626,6 +687,12 @@ class Parser(BaseParser):
 
         section = self.sections[title]
 
+        if section.type != SectionType.SINGULAR:
+            docblockr = _docblockr_head(_section_kind(section), text)
+            if docblockr is not None:
+                head, desc = docblockr
+                return _multi_meta(section, head, _item_description(desc))
+
         if (
             section.type == SectionType.SINGULAR_OR_MULTIPLE
             and not MULTIPLE_PATTERN.match(text)
@@ -667,23 +734,7 @@ class Parser(BaseParser):
         # Spaces before the colon, as in ``x : text``, set it off.
         before = before.rstrip()
 
-        if desc:
-            # The spaces after the colon set the description off.
-            desc = desc.lstrip(" \t")
-            if "\n" in desc:
-                # Dedent every continuation line alike. cleandoc would strip
-                # the first of them entirely and lose its indent relative
-                # to the rest.
-                first_line, rest = desc.split("\n", 1)
-                # A first line of only whitespace is blank, as the others.
-                if not first_line.strip():
-                    first_line = ""
-                desc = first_line + "\n" + dedent(rest)
-            elif not desc.strip():
-                desc = ""
-            desc = desc.strip("\n")
-
-        return _multi_meta(section, before, desc)
+        return _multi_meta(section, before, _item_description(desc))
 
     def add_section(self, section: T.Union[Section, SectionSpec]):
         """Add or replace a section.
