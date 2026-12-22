@@ -105,7 +105,6 @@ style: numpydoc
   arg_name: 'axis'
   type_name: 'None, int, or tuple of ints'
   is_optional: True
-  default: 'to'
   raw_type_name: 'None, int, or tuple of ints, optional'
 - DocstringReturns
   description: |

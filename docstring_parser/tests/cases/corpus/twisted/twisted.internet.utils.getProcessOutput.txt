@@ -61,8 +61,7 @@ style: epydoc
   kind: param
   key: 'param'
   arg_name: 'path'
-  is_optional: True
-  default: 'the'
+  is_optional: False
 - DocstringParam
   description: 'the reactor to use - defaults to the default reactor'
   kind: param
