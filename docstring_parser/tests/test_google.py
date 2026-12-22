@@ -5,7 +5,8 @@ import sys
 
 import pytest
 
-from docstring_parser import DocstringRaises, google
+import docstring_parser
+from docstring_parser import DocstringRaises, DocstringStyle, google
 from docstring_parser.google import (
     GoogleParser,
     Section,
@@ -434,3 +435,75 @@ def test_named_return_head(section: str) -> None:
     assert item[0].type_name == "Dict[str, int]"
     assert item[0].description == "The map."
     assert parse(compose(docstring)).meta[0].return_name == "x"
+
+
+_DOCBLOCKR = """An Example DocString
+
+Arguments:
+    text {str} -- The DocString Text
+    title {str} -- The complete __doc__ string
+
+Returns:
+    DocstringMeta -- Parsed Typed Document String Returned
+"""
+
+
+def test_docblockr_items() -> None:
+    """Test that docblockr items, as autoDocstring writes them, give their
+    names, types and descriptions (issue #18)."""
+    docstring = parse(_DOCBLOCKR)
+    assert [
+        (p.arg_name, p.type_name, p.description) for p in docstring.params
+    ] == [
+        ("text", "str", "The DocString Text"),
+        ("title", "str", "The complete __doc__ string"),
+    ]
+    assert docstring.returns is not None
+    assert docstring.returns.type_name == "DocstringMeta"
+    assert docstring.returns.description == (
+        "Parsed Typed Document String Returned"
+    )
+
+
+def test_docblockr_items_are_detected_as_google() -> None:
+    """Test that auto-detection reads docblockr items as Google."""
+    docstring = docstring_parser.parse(_DOCBLOCKR)
+    assert docstring.style == DocstringStyle.GOOGLE
+    assert [p.arg_name for p in docstring.params] == ["text", "title"]
+
+
+def test_docblockr_param_without_type() -> None:
+    """Test that a docblockr param with no type in braces has none, and that
+    its description goes on below its head."""
+    docstring = parse(
+        "Short.\n\nArgs:\n    name -- The name,\n        in full.\n"
+        "    size {Dict[str, int]} --\n        The sizes."
+    )
+    assert [
+        (p.arg_name, p.type_name, p.description) for p in docstring.params
+    ] == [
+        ("name", None, "The name,\nin full."),
+        ("size", "Dict[str, int]", "The sizes."),
+    ]
+
+
+def test_docblockr_raises() -> None:
+    """Test that a docblockr raises item gives its type."""
+    docstring = parse(
+        "Short.\n\nRaises:\n    ValueError -- Bad value.\n"
+        "    KeyError -- No key."
+    )
+    assert [(r.type_name, r.description) for r in docstring.raises] == [
+        ("ValueError", "Bad value."),
+        ("KeyError", "No key."),
+    ]
+
+
+@pytest.mark.parametrize("section", ["Returns", "Raises"])
+def test_sentence_before_dashes_is_no_type(section: str) -> None:
+    """Test that a sentence before a return's or raises' dashes is its
+    description, with no type."""
+    docstring = parse(f"Short.\n\n{section}:\n    the value -- or None")
+    assert len(docstring.meta) == 1
+    assert docstring.meta[0].type_name is None
+    assert docstring.meta[0].description == "the value -- or None"
