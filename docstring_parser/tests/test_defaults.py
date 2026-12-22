@@ -85,12 +85,37 @@ def test_type_marks(style: DocstringStyle, type_name: str, expected) -> None:
         ("By default, nothing.", None),
         ("Unlike the default :meth:`run`.", None),
         ("The default is 3 seconds.", None),
+        ("If None, the NumPy default is used.", None),
     ],
 )
 def test_default_in_description(
     style: DocstringStyle, description: str, default
 ) -> None:
     """Test that every style finds a default its description states."""
+    param = _parse(style, "int", description)
+    assert param.default == default
+    assert param.is_optional is (default is not None)
+
+
+@pytest.mark.parametrize("style", STYLES, ids=lambda s: s.name.lower())
+@pytest.mark.parametrize(
+    ("description", "default"),
+    [
+        ("Defaults to the\n        last axis.", None),
+        ("Defaults to the\n        `data_format` value.", None),
+        ("The default is to\n        use all of them.", None),
+        ("The NumPy default is\n        used.", None),
+        ("Defaults to zero\n        if unset.", "zero"),
+        ("Defaults to zero\n        Must be positive.", "zero"),
+        ("Defaults to None\n        for all of them.", "None"),
+        ("Defaults to 'x'\n        for all of them.", "'x'"),
+    ],
+)
+def test_default_before_line_break(
+    style: DocstringStyle, description: str, default
+) -> None:
+    """Test that a word is no default if its sentence goes on in the next
+    line."""
     param = _parse(style, "int", description)
     assert param.default == default
     assert param.is_optional is (default is not None)
