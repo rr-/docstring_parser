@@ -2292,6 +2292,38 @@
             <div class="kind">Constant</div>
             <div class="privacy">PRIVATE</div>
             <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="docstring_parser.google._DASHES">
+            
+            <div class="fullName">docstring<wbr></wbr>_parser<wbr></wbr>.google<wbr></wbr>._DASHES</div>
+            <div class="url">docstring_parser.google.html#_DASHES</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Constant</div>
+            <div class="privacy">PRIVATE</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="docstring_parser.google._DOCBLOCKR_PARAM">
+            
+            <div class="fullName">docstring<wbr></wbr>_parser<wbr></wbr>.google<wbr></wbr>._DOCBLOCKR<wbr></wbr>_PARAM</div>
+            <div class="url">docstring_parser.google.html#_DOCBLOCKR_PARAM</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Constant</div>
+            <div class="privacy">PRIVATE</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="docstring_parser.google._DOCBLOCKR_TYPE">
+            
+            <div class="fullName">docstring<wbr></wbr>_parser<wbr></wbr>.google<wbr></wbr>._DOCBLOCKR<wbr></wbr>_TYPE</div>
+            <div class="url">docstring_parser.google.html#_DOCBLOCKR_TYPE</div>
+            <div class="type">Attribute</div>
+            <div class="kind">Constant</div>
+            <div class="privacy">PRIVATE</div>
+            <div class="summary"><span class="rst-undocumented">Undocumented</span></div>
+          </li><li id="docstring_parser.google._docblockr_head">
+            
+            <div class="fullName">docstring<wbr></wbr>_parser<wbr></wbr>.google<wbr></wbr>._docblockr<wbr></wbr>_head</div>
+            <div class="url">docstring_parser.google.html#_docblockr_head</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PRIVATE</div>
+            <div class="summary">Split a docblockr item, as docblockr and autoDocstring write it, into the head <tt class="rst-docutils rst-literal">_multi_meta</tt> takes and the description.</div>
           </li><li id="docstring_parser.google._has_param_head">
             
             <div class="fullName">docstring<wbr></wbr>_parser<wbr></wbr>.google<wbr></wbr>._has<wbr></wbr>_param<wbr></wbr>_head</div>
@@ -2299,7 +2331,7 @@
             <div class="type">Function</div>
             <div class="kind">Function</div>
             <div class="privacy">PRIVATE</div>
-            <div class="summary">Tell whether a param item starts with a head: names, with a type in parentheses or not, before a colon or alone on the line.</div>
+            <div class="summary">Tell whether a param item starts with a head: names, with a type in parentheses or not, before a colon or alone on the line, or a docblockr head, as in <tt class="rst-docutils rst-literal">x {int} <span class="pre">--</span> text</tt>.</div>
           </li><li id="docstring_parser.google._VERSION">
             
             <div class="fullName">docstring<wbr></wbr>_parser<wbr></wbr>.google<wbr></wbr>._VERSION</div>
@@ -2468,6 +2500,14 @@
             <div class="kind">Function</div>
             <div class="privacy">PRIVATE</div>
             <div class="summary">Build a param from an item whose head has no colon, as in <tt class="rst-docutils rst-literal">x</tt> or <tt class="rst-docutils rst-literal">x (int)</tt>, with its description, if any, indented below it. A method's head is its whole first line, as in <tt class="rst-docutils rst-literal">run(x)</tt>.</div>
+          </li><li id="docstring_parser.google._item_description">
+            
+            <div class="fullName">docstring<wbr></wbr>_parser<wbr></wbr>.google<wbr></wbr>._item<wbr></wbr>_description</div>
+            <div class="url">docstring_parser.google.html#_item_description</div>
+            <div class="type">Function</div>
+            <div class="kind">Function</div>
+            <div class="privacy">PRIVATE</div>
+            <div class="summary">Tidy the description after an item's head, on its line and the lines below.</div>
           </li><li id="docstring_parser.google._multi_meta">
             
             <div class="fullName">docstring<wbr></wbr>_parser<wbr></wbr>.google<wbr></wbr>._multi<wbr></wbr>_meta</div>
