@@ -1,0 +1,17 @@
+# Test that a field can name something by its dotted path.
+=== input
+Short description
+@raise urllib.error.HTTPError: If the request fails.
+=== parse epydoc
+short_description: 'Short description'
+blank_after_short_description: False
+blank_after_long_description: False
+style: epydoc
+- DocstringRaises
+  description: 'If the request fails.'
+  kind: raises
+  key: 'raise'
+  type_name: 'urllib.error.HTTPError'
+=== compose epydoc
+Short description
+@raise urllib.error.HTTPError: If the request fails.
