@@ -131,6 +131,7 @@
 - Epydoc: Read `@deprecated` as a deprecation, and compose it with its version
 - Epydoc: Keep blank lines in a field's description
 - Epydoc: Read an empty `@type x:` as no type, and ignore an empty `@rtype:` or `@ytype:`, instead of giving an empty type
+- Epydoc: Read fields with a dotted name, such as `@raise urllib.error.HTTPError:`
 - ReST, Numpydoc: Read text after the fields as the description when there is none
 - ReST, Epydoc: Compose each param with its kind's field, such as `:keyword:` or `@ivar`
 - ReST, Epydoc: Give each of a name's repeated type fields to its next item
