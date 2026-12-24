@@ -20,7 +20,17 @@ _Func = T.Callable[..., T.Any]
 # Kinds of params that no signature lists.
 _UNLISTED_KINDS = frozenset({Kind.ATTRIBUTE, Kind.RECEIVES})
 
-assert DocstringReturns  # used in docstring
+
+def _group(meta: DocstringMeta) -> T.Hashable:
+    """Return what a meta is combined by: the metas of one function replace
+    those of the same group from another."""
+    if isinstance(meta, DocstringReturns):
+        return DocstringReturns
+    # Attributes and received values are params by type, but no signature
+    # lists them: combine them apart from params.
+    if isinstance(meta, DocstringParam) and meta.kind not in _UNLISTED_KINDS:
+        return DocstringParam
+    return meta.kind, meta.key if meta.kind is Kind.TEXT else None
 
 
 def combine_docstrings(
@@ -132,19 +142,13 @@ def combine_docstrings(
             )
             break
 
-        combined = {}
+        combined: T.Dict[T.Hashable, T.List[DocstringMeta]] = {}
         for doc in docs:
-            metas = {}
+            metas: T.Dict[T.Hashable, T.List[DocstringMeta]] = {}
             for meta in doc.meta:
-                meta_type = type(meta)
-                if meta_type in exclude:
-                    continue
-                # Attributes and received values are params by type, but
-                # no signature lists them: combine them apart from params.
-                key = meta.kind if meta.kind in _UNLISTED_KINDS else meta_type
-                metas.setdefault(key, []).append(meta)
-            for meta_type, meta in metas.items():
-                combined[meta_type] = meta
+                if type(meta) not in exclude:
+                    metas.setdefault(_group(meta), []).append(meta)
+            combined.update(metas)
 
         if DocstringParam not in exclude:
             combined[DocstringParam] = [

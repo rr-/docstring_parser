@@ -232,6 +232,69 @@ def test_combine_docstrings_keeps_received_values() -> None:
     assert params == [(Kind.PARAM, "The start."), (Kind.RECEIVES, "The step.")]
 
 
+def test_combine_docstrings_keeps_sections_of_other_kinds() -> None:
+    """Test that a section replaces only the same section of the others."""
+
+    def source():
+        """Short.
+
+        Raises:
+            ValueError: If it fails.
+
+        Note:
+            The source's note.
+
+        Todo:
+            The source's todo.
+        """
+
+    @combine_docstrings(source)
+    def wrapped():
+        """Short.
+
+        Warns:
+            UserWarning: If it is slow.
+
+        Todo:
+            The wrapper's todo.
+        """
+
+    docstring = parse(wrapped.__doc__ or "")
+    assert [
+        (meta.kind, meta.key, meta.description) for meta in docstring.meta
+    ] == [
+        (Kind.RAISES, "raises", "If it fails."),
+        (Kind.TEXT, "notes", "The source's note."),
+        (Kind.TEXT, "todo", "The wrapper's todo."),
+        (Kind.WARNS, "warns", "If it is slow."),
+    ]
+
+
+def test_combine_docstrings_replaces_returns_with_yields() -> None:
+    """Test that a decorated generator drops the return of the others."""
+
+    def source():
+        """Short.
+
+        Returns:
+            int: The number.
+        """
+
+    @combine_docstrings(source)
+    def wrapped():
+        """Short.
+
+        Yields:
+            int: Each number.
+        """
+
+    docstring = parse(wrapped.__doc__ or "")
+    assert docstring.returns is None
+    assert [item.description for item in docstring.many_yields] == [
+        "Each number."
+    ]
+
+
 def test_combine_docstrings_drops_unlisted_other_params() -> None:
     """Test that other params not in the signature are still dropped."""
 
