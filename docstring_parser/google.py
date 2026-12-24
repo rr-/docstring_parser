@@ -88,7 +88,7 @@ class Section(namedtuple("SectionBase", "title key type")):
 # styles share, in ``_text.param_spec``.
 GOOGLE_ARG_DESC_REGEX = re.compile(r".*\. Defaults to (.+)\.")
 MULTIPLE_PATTERN = re.compile(
-    r"(\s*[^:\s]+:)|"  # simple word:
+    r"(\s*[^:\s]+:(?!//))|"  # simple word:, but not a URL
     r"([^:]*\]:.*)|"  # name[type]:
     r"(\s*\w+(?:\s*\|\s*\w+)+:)"  # word | word | ... :  (PEP 604 union)
 )
