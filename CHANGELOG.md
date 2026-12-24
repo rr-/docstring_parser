@@ -133,7 +133,8 @@
 - Epydoc: Keep blank lines in a field's description
 - Epydoc: Read an empty `@type x:` as no type, and ignore an empty `@rtype:` or `@ytype:`, instead of giving an empty type
 - Epydoc: Read fields with a dotted name, such as `@raise urllib.error.HTTPError:`
-- Epydoc: Compose the type of an empty `@return:` or `@yield:` field, or of a return that is only a type, as a type field; keep empty `@param` and `@ivar` fields that have a type
+- Epydoc: Compose the type of a return or yield without a description as `@rtype:` or `@ytype:`
+- Epydoc: Keep an empty `@param` or `@ivar` field that has a type
 - ReST, Numpydoc: Read text after the fields as the description when there is none
 - ReST, Epydoc: Compose each param with its kind's field, such as `:keyword:` or `@ivar`
 - ReST, Epydoc: Give each of a name's repeated type fields to its next item
