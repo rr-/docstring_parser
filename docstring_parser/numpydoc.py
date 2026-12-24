@@ -134,11 +134,32 @@ PARAM_OPTIONAL_REGEX = OPTIONAL_REGEX
 PARAM_DEFAULT_REGEX = DEFAULT_REGEX
 PARAM_DEFAULT_REGEX_IN_DESC = DEFAULT_IN_DESCRIPTION
 
-# The colon after a return's name is not one of a role's, as in a type
-# alone such as ``:class:`numpy.ndarray```.
-RETURN_KEY_REGEX = re.compile(
-    r"^(?:(?P<name>.*?)\s*:(?!`|[\w.+-]+(?::[\w.+-]+)*:`)\s*)?(?P<type>.*?)$"
-)
+# A colon inside brackets or backticks belongs to the name or type.
+# A role's colons, as in ``:class:`numpy.ndarray```, are not separators.
+_RETURN_TOKEN = re.compile(r"``|`|[()\[\]{}]|:(?!`|[\w.+-]+(?::[\w.+-]+)*:`)")
+
+
+def _split_return_key(key: str) -> T.Tuple[T.Optional[str], str]:
+    brackets: T.List[str] = []
+    quote: T.Optional[str] = None
+    closing = {"(": ")", "[": "]", "{": "}"}
+    for match in _RETURN_TOKEN.finditer(key):
+        token = match.group()
+        if quote is not None:
+            if token == quote:
+                quote: T.Optional[str] = None
+        elif token in ("`", "``"):
+            quote = token
+        elif token in closing:
+            brackets.append(closing[token])
+        elif token in (")", "]", "}"):
+            if not brackets or brackets.pop() != token:
+                break
+        elif not brackets:
+            return key[: match.start()].rstrip(), key[match.end() :].lstrip()
+    return None, key
+
+
 # A raises item's head that starts its description after a type and a
 # colon, as in ``ValueError : if bad.``, which napoleon reads too.
 _RAISES_HEAD = re.compile(
@@ -350,18 +371,12 @@ class ReturnsSection(_KVSection):
     is_generator = False
 
     def _parse_item(self, key: str, value: str) -> DocstringReturns:
-        match = RETURN_KEY_REGEX.match(key)
-        if match is not None:
-            return_name = match.group("name")
-            type_name = match.group("type") or None
-        else:
-            return_name = None
-            type_name = None
+        return_name, type_name = _split_return_key(key)
 
         return DocstringReturns(
             key=self.key,
             description=clean_str(value),
-            type_name=type_name,
+            type_name=type_name or None,
             is_generator=self.is_generator,
             return_name=return_name,
         )
@@ -818,12 +833,8 @@ def compose(
             # A colon on the first line of a return's type would read back
             # as one after its name, unless a colon before it says there
             # is none. A role's colons, as in ``:class:`int```, do not.
-            named = RETURN_KEY_REGEX.match(one.type_name.split("\n", 1)[0])
-            if (
-                isinstance(one, DocstringReturns)
-                and named is not None
-                and named["name"] is not None
-            ):
+            name, _ = _split_return_key(one.type_name.split("\n", 1)[0])
+            if isinstance(one, DocstringReturns) and name is not None:
                 head = f": {one.type_name}"
             else:
                 head = one.type_name

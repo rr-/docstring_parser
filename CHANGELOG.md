@@ -126,6 +126,7 @@
 - Numpydoc: Keep text before a section's first item apart from the summary when read back
 - Numpydoc: Keep a return type that starts with a role, such as ``:class:`int` ``, whole
 - Numpydoc: Read `x :`, with nothing after the colon, as no type instead of an empty one
+- Numpydoc: Keep a return type with a colon inside backticks or brackets, such as `dict of {str: int}`, whole
 - Epydoc: Match fields only at line starts, and stop hanging on colonless headers (thanks to @akshitkhokhani)
 - Epydoc: Take a param's key and kind from its own field, not an earlier `@type`
 - Epydoc: Give a name described by two fields an item for each
