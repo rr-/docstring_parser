@@ -99,6 +99,7 @@
 - Google: Make a param optional when its type says `(optional)` or a default
 - Google: Read bare param names, unindented wrapped lines and colons in types
 - Google: Read a short return type, such as `list of str:`, as the type
+- Google: Read a `Returns:` description that starts with a URL as text
 - Google: Read a return's `name (type): text` head as its name and type
 - Google: Drop spaces before an item's colon, as in `x : text`
 - Google: Read docblockr items, as in `x {int} -- text` and `int -- text`

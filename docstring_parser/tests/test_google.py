@@ -535,3 +535,13 @@ def test_raises_leading_role(
     assert len(docstring.raises) == 1
     assert docstring.raises[0].type_name == type_name
     assert docstring.raises[0].description == description
+
+
+@pytest.mark.parametrize("section", ["Returns", "Yields"])
+def test_url_is_no_type(section: str) -> None:
+    """Test that a URL's colon does not end a type."""
+    text = "http://example.com is the result."
+    docstring = parse(f"Short.\n\n{section}:\n    {text}")
+    assert len(docstring.meta) == 1
+    assert docstring.meta[0].type_name is None
+    assert docstring.meta[0].description == text
