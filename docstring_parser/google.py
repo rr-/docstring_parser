@@ -153,6 +153,14 @@ _BARE_TYPE = re.compile(
 )
 
 
+# A Sphinx role or several, as in ``:class:\`KeyError\` or :exc:\`OSError\```,
+# whose colons do not end an item's head.
+_ROLE = r"(?::[A-Za-z][\w+.-]*)+:`[^`\n]*`"
+_LEADING_ROLES = re.compile(
+    rf"[ \t]*{_ROLE}(?:[ \t]*(?:,|\||[ \t]or[ \t])[ \t]*{_ROLE})*"
+)
+
+
 def _has_item_head(item: str) -> bool:
     """Tell whether a raises item starts with a head.
 
@@ -161,7 +169,12 @@ def _has_item_head(item: str) -> bool:
     ``~pkg.Error:``, or nothing at all. A type before dashes, as in
     ``ValueError -- text``, is a docblockr head.
     """
-    head, colon, _ = item.split("\n", 1)[0].partition(":")
+    line = item.split("\n", 1)[0]
+    roles = _LEADING_ROLES.match(line)
+    if roles:
+        rest = line[roles.end() :].lstrip()
+        return not rest or rest.startswith(":")
+    head, colon, _ = line.partition(":")
     head = head.strip()
     if colon and (not head or not any(c.isspace() for c in head)):
         return True
@@ -702,11 +715,20 @@ class Parser(BaseParser):
         ) or section.type == SectionType.SINGULAR:
             return _single_meta(section, text)
 
+        start = 0
         if _section_kind(section) in RAISES_KINDS:
             # A type alone on its line, with the description, if any,
             # indented below it.
             first, _, rest = text.partition("\n")
-            if ":" not in first and _BARE_TYPE.fullmatch(first.strip()):
+            roles = _LEADING_ROLES.match(first)
+            if roles:
+                start = roles.end()
+                alone = not first[start:].strip()
+            else:
+                alone = ":" not in first and bool(
+                    _BARE_TYPE.fullmatch(first.strip())
+                )
+            if alone:
                 return DocstringRaises(
                     description=dedent(rest).strip("\n") or None,
                     type_name=first.strip(),
@@ -714,7 +736,9 @@ class Parser(BaseParser):
                     key=section.key,
                 )
 
-        colon = _head_colon(text)
+        colon = _head_colon(text[start:])
+        if colon >= 0:
+            colon += start
         if colon < 0:
             bare = _bare_param(section, text)
             if bare is not None:
