@@ -1,0 +1,79 @@
+# Test parsing return types with a colon inside backticks or brackets.
+=== input
+Short description
+
+Returns
+-------
+:class:`numpy:numpy.random.RandomState`
+    The random state.
+dict of {str: int}
+    The counts.
+counts : dict of {str: int}
+    The named counts.
+(x, y): tuple of float
+    The point.
+``a:b``
+    The literal.
+literal : ``a:b``
+    The named literal.
+=== parse numpydoc
+short_description: 'Short description'
+blank_after_short_description: True
+blank_after_long_description: False
+style: numpydoc
+- DocstringReturns
+  description: 'The random state.'
+  kind: returns
+  key: 'returns'
+  type_name: ':class:`numpy:numpy.random.RandomState`'
+  is_generator: False
+- DocstringReturns
+  description: 'The counts.'
+  kind: returns
+  key: 'returns'
+  type_name: 'dict of {str: int}'
+  is_generator: False
+- DocstringReturns
+  description: 'The named counts.'
+  kind: returns
+  key: 'returns'
+  type_name: 'dict of {str: int}'
+  is_generator: False
+  return_name: 'counts'
+- DocstringReturns
+  description: 'The point.'
+  kind: returns
+  key: 'returns'
+  type_name: 'tuple of float'
+  is_generator: False
+  return_name: '(x, y)'
+- DocstringReturns
+  description: 'The literal.'
+  kind: returns
+  key: 'returns'
+  type_name: '``a:b``'
+  is_generator: False
+- DocstringReturns
+  description: 'The named literal.'
+  kind: returns
+  key: 'returns'
+  type_name: '``a:b``'
+  is_generator: False
+  return_name: 'literal'
+=== compose numpydoc
+Short description
+
+Returns
+-------
+:class:`numpy:numpy.random.RandomState`
+    The random state.
+dict of {str: int}
+    The counts.
+counts : dict of {str: int}
+    The named counts.
+(x, y) : tuple of float
+    The point.
+``a:b``
+    The literal.
+literal : ``a:b``
+    The named literal.

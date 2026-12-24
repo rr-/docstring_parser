@@ -535,3 +535,21 @@ def test_exact_underline() -> None:
             "bad-underline"
         ]
         assert result.docstring.params[0].arg_name == "x"
+
+
+@pytest.mark.parametrize(
+    "name",
+    ["(((x, y), z), w)", "[[[x, y], z], w]", "{x: {y: {z: w}}}"],
+)
+def test_return_name_nested_brackets_round_trip(name: str) -> None:
+    """Test that a colon in nested brackets stays in the return name."""
+    text = f"Returns\n-------\n{name} : tuple\n    A result."
+    result = parse(text)
+    assert result.returns is not None
+    assert result.returns.return_name == name
+    assert result.returns.type_name == "tuple"
+    assert compose(result) == text
+    again = parse(compose(result))
+    assert again.returns is not None
+    assert again.returns.return_name == name
+    assert again.returns.type_name == "tuple"
