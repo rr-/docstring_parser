@@ -1,0 +1,11 @@
+# Test that an empty return field keeps its type apart.
+=== input
+Short description.
+
+@return:
+@rtype: int
+=== compose epydoc
+Short description.
+
+@rtype: int
+@return:

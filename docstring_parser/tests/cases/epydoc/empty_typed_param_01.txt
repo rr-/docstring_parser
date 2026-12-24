@@ -1,0 +1,17 @@
+# Test that params with a type and no description keep their own fields.
+=== input
+Short description.
+
+@param x:
+@type x: int
+@ivar y:
+@type y: str
+@type z: bool
+=== compose epydoc
+Short description.
+
+@type x: int
+@param x:
+@type y: str
+@ivar y:
+@type z: bool
