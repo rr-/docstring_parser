@@ -507,3 +507,31 @@ def test_sentence_before_dashes_is_no_type(section: str) -> None:
     assert len(docstring.meta) == 1
     assert docstring.meta[0].type_name is None
     assert docstring.meta[0].description == "the value -- or None"
+
+
+@pytest.mark.parametrize(
+    "item, type_name, description",
+    [
+        (":class:`ValueError`: If bad.", ":class:`ValueError`", "If bad."),
+        (":py:exc:`~os.error`: If bad.", ":py:exc:`~os.error`", "If bad."),
+        (
+            ":exc:`KeyError` or :exc:`OSError`: If bad.",
+            ":exc:`KeyError` or :exc:`OSError`",
+            "If bad.",
+        ),
+        (":exc:`ValueError`", ":exc:`ValueError`", None),
+        (
+            ":exc:`ValueError` if x is bad.",
+            None,
+            ":exc:`ValueError` if x is bad.",
+        ),
+    ],
+)
+def test_raises_leading_role(
+    item: str, type_name: str, description: str
+) -> None:
+    """Test that a Sphinx role's colons do not end a raises item's head."""
+    docstring = parse(f"Short.\n\nRaises:\n    {item}")
+    assert len(docstring.raises) == 1
+    assert docstring.raises[0].type_name == type_name
+    assert docstring.raises[0].description == description
