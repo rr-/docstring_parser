@@ -350,6 +350,19 @@ def _param_key(meta: DocstringParam) -> str:
     return field_name(meta, _OWN_PARAM_FIELDS, _PARAM_FIELD_OF_KIND)
 
 
+def _is_type_alone(docstring: Docstring, meta: DocstringMeta) -> bool:
+    """Whether a type field alone gives an item with no description.
+
+    One read from an empty field of its own, such as ``@return:``, keeps
+    that field too.
+    """
+    return meta.description is None and not (
+        docstring.style == DocstringStyle.EPYDOC
+        and meta.key not in _TYPE_FIELDS
+        and _KIND_OF_FIELD.get(meta.key or "") is meta.kind
+    )
+
+
 def compose(
     docstring: Docstring,
     rendering_style: RenderingStyle = RenderingStyle.COMPACT,
@@ -393,7 +406,7 @@ def compose(
                 text = f"@type {meta.arg_name}:"
                 text += process_desc(type_name, True)
                 parts.append(text)
-            if meta.description is None and type_name:
+            if type_name and _is_type_alone(docstring, meta):
                 # The type field alone reads back as a param with no
                 # description.
                 continue
@@ -409,9 +422,10 @@ def compose(
             )
             # A type field alone keeps the name it was read from, and is
             # written for a return with a type and no description.
-            alone = meta.description is None and bool(meta.type_name)
+            alone = bool(meta.type_name) and _is_type_alone(docstring, meta)
             if alone:
-                type_key = _own_key(meta, type_key)
+                if meta.key in _TYPE_FIELDS:
+                    type_key = _own_key(meta, type_key)
             else:
                 arg_key = _own_key(meta, arg_key)
             if meta.type_name:

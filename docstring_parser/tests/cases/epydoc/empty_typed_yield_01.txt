@@ -1,0 +1,11 @@
+# Test that an empty yield field keeps its type apart.
+=== input
+Short description.
+
+@yield:
+@ytype: int
+=== compose epydoc
+Short description.
+
+@ytype: int
+@yield:

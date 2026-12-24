@@ -1,0 +1,10 @@
+# Test that a return with only a type stays a type in Epydoc.
+=== input
+Short description.
+
+Returns:
+    int:
+=== convert google epydoc
+Short description.
+
+@rtype: int
