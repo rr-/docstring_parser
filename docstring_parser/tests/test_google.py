@@ -545,3 +545,37 @@ def test_url_is_no_type(section: str) -> None:
     assert len(docstring.meta) == 1
     assert docstring.meta[0].type_name is None
     assert docstring.meta[0].description == text
+
+
+@pytest.mark.parametrize(
+    ("section", "url"),
+    [
+        ("Raises", "http://example.com"),
+        ("Raises", "https://example.com"),
+        ("Warns", "https://example.com"),
+    ],
+)
+def test_raises_url_is_no_type(section: str, url: str) -> None:
+    """Test that a leading URL in Raises/Warns is parsed as prose."""
+    text = f"{url} explains the errors."
+    docstring = parse(f"Short.\n\n{section}:\n    {text}")
+    assert len(docstring.meta) == 1
+    assert docstring.meta[0].type_name is None
+    assert docstring.meta[0].description == text
+    again = parse(compose(docstring))
+    assert repr(again.meta) == repr(docstring.meta)
+
+
+def test_raises_wrapped_url_stays_in_description() -> None:
+    """Test that a wrapped line starting with a URL stays attached."""
+    docstring = parse(
+        "Short.\n\n"
+        "Raises:\n"
+        "    ValueError: See\n"
+        "    https://example.com for details."
+    )
+    assert len(docstring.raises) == 1
+    assert docstring.raises[0].type_name == "ValueError"
+    assert docstring.raises[0].description == (
+        "See\nhttps://example.com for details."
+    )
