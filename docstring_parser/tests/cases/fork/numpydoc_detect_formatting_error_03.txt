@@ -8,17 +8,23 @@ Parameters
  arg1 : str
     This is arg 1
 === detect
-rest
+numpydoc
 === parse numpydoc
 short_description: 'This is a function'
-long_description: |
-  arg1 : str
-      This is arg 1
 blank_after_short_description: True
 blank_after_long_description: False
 style: numpydoc
+- DocstringParam
+  description: 'This is arg 1'
+  kind: param
+  key: 'param'
+  arg_name: 'arg1'
+  type_name: 'str'
+  is_optional: False
 === compose numpydoc
 This is a function
 
+Parameters
+----------
 arg1 : str
     This is arg 1

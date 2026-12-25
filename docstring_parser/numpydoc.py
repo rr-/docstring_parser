@@ -67,6 +67,31 @@ _UNDERLINE = re.compile(r"^-{3,}[ \t]*$", flags=re.M)
 _NOT_WORD = re.compile(r"[^0-9a-z]+")
 
 
+def _indented_item(chunk: str) -> int:
+    """Find the first item of a section indented as a whole.
+
+    An item is a line at the section's least indent with a deeper line
+    after it, its description. Return where it starts, or the end of the
+    chunk if there is none, so that prose alone is no item.
+    """
+    lines = chunk.splitlines(keepends=True)
+    indents = [
+        len(line) - len(line.lstrip()) if line.strip() else None
+        for line in lines
+    ]
+    margin = min((i for i in indents if i is not None), default=0)
+    offset = 0
+    for pos, line in enumerate(lines):
+        if indents[pos] == margin:
+            after = next(
+                (i for i in indents[pos + 1 :] if i is not None), None
+            )
+            if after is not None and after > margin:
+                return offset
+        offset += len(line)
+    return len(chunk)
+
+
 def _headings(
     text: str, known: T.List[T.Match[str]]
 ) -> T.List[T.Tuple[int, int, str]]:
@@ -677,11 +702,20 @@ class Parser(BaseParser):
                 chunk, loose = _split_directive(chunk)
                 loose_chunks.append(loose)
             if isinstance(factory, _KVSection):
-                # Indented text before the first item is no item.
                 first = _KV_REGEX.search(chunk)
-                split = first.start() if first else len(chunk)
-                loose_chunks.append(chunk[:split])
-                chunk = chunk[split:]
+                if first is None:
+                    # The section is indented as a whole, items and all.
+                    split = _indented_item(chunk)
+                    if split < len(chunk):
+                        loose_chunks.append(dedent(chunk[:split]))
+                        chunk = dedent(chunk[split:])
+                    else:
+                        loose_chunks.append(chunk)
+                        chunk = ""
+                else:
+                    # Indented text before the first item is no item.
+                    loose_chunks.append(chunk[: first.start()])
+                    chunk = chunk[first.start() :]
             spec = factory._spec
             ret.meta.extend(
                 apply(spec, meta) for meta in factory._parse(chunk)
