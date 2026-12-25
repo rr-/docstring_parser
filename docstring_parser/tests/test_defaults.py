@@ -88,6 +88,12 @@ def test_type_marks(style: DocstringStyle, type_name: str, expected) -> None:
         ("By default, nothing.", None),
         ("Unlike the default :meth:`run`.", None),
         ("The default is 3 seconds.", None),
+        ("Defaults to 0.5.", "0.5"),
+        ("Defaults to 0.5 seconds.", None),
+        ("Defaults to 1,000 rows.", None),
+        ("Defaults to np.pi radians.", None),
+        ("Defaults to sizes.max[0].", None),
+        ("Defaults to None.If unset, all.", "None"),
         ("If None, the NumPy default is used.", None),
     ],
 )
