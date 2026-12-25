@@ -579,3 +579,44 @@ def test_raises_wrapped_url_stays_in_description() -> None:
     assert docstring.raises[0].description == (
         "See\nhttps://example.com for details."
     )
+
+
+@pytest.mark.parametrize("section", ["Returns", "Yields"])
+@pytest.mark.parametrize(
+    "head",
+    [
+        ":class:`Foo`",
+        ":py:class:`~pkg.Foo`",
+        ":obj:`Dict[str, int]`",
+        ":class:`Foo` or None",
+        ":obj:`int` | dict[:obj:`str`, :obj:`int`] | None",
+        "list of :class:`Foo`",
+    ],
+)
+def test_return_type_with_role(section: str, head: str) -> None:
+    """Test that a Sphinx role's colons do not end a return's type, which
+    composes to text that reads back the same."""
+    docstring = parse(f"Short.\n\n{section}:\n    {head}: The :obj:`x`: y.")
+    assert len(docstring.meta) == 1
+    assert docstring.meta[0].type_name == head
+    assert docstring.meta[0].description == "The :obj:`x`: y."
+    again = parse(compose(docstring))
+    assert repr(again.meta) == repr(docstring.meta)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        ":class:`Foo`",
+        ":class:`Foo` instance: a new one.",
+        "The :class:`Foo` in items[0]: a new one.",
+        ":class:`Foo`::\n\nfoo = Foo()",
+    ],
+)
+def test_return_sentence_with_role_is_no_type(text: str) -> None:
+    """Test that a return's sentence with a role is its description."""
+    body = text.replace("\n", "\n    ")
+    docstring = parse(f"Short.\n\nReturns:\n    {body}")
+    assert docstring.returns is not None
+    assert docstring.returns.type_name is None
+    assert docstring.returns.description == text

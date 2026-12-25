@@ -159,6 +159,32 @@ _ROLE = r"(?::[A-Za-z][\w+.-]*)+:`[^`\n]*`"
 _LEADING_ROLES = re.compile(
     rf"[ \t]*{_ROLE}(?:[ \t]*(?:,|\||[ \t]or[ \t])[ \t]*{_ROLE})*"
 )
+# A role anywhere. It starts after no character of a role's name, so that
+# a row of colons and words is read in one pass.
+_ANY_ROLE = re.compile(rf"(?<![\w+.-]){_ROLE}")
+# A return's type and the colon after it, once each role is made one word.
+_ROLE_TYPE_HEAD = re.compile(
+    rf"[ \t]*{_TYPE_WORD}"
+    rf"(?:(?:[ \t]+(?:of|or)[ \t]+|[ \t]*\|[ \t]*){_TYPE_WORD})*"
+    r"[ \t]*:(?=\s|$)"
+)
+
+
+def _role_type_colon(text: str) -> int:
+    """Find the colon that ends a return's type written with Sphinx roles,
+    as in ``list of :class:`Foo`: text``, or -1 if it has no such type.
+
+    The words around the roles are read as in a type without them, so a
+    sentence such as ``:class:`Foo` instance: text`` has none.
+    """
+    line = text.split("\n", 1)[0]
+    if ":`" not in line:
+        return -1
+    words = _ANY_ROLE.sub(lambda role: "_" * len(role[0]), line)
+    head = _ROLE_TYPE_HEAD.match(words)
+    if head is None or line.startswith(head[0]):
+        return -1
+    return head.end() - 1
 
 
 def _has_item_head(item: str) -> bool:
@@ -703,10 +729,16 @@ class Parser(BaseParser):
         section = self.sections[title]
 
         if section.type != SectionType.SINGULAR:
-            docblockr = _docblockr_head(_section_kind(section), text)
+            kind = _section_kind(section)
+            docblockr = _docblockr_head(kind, text)
             if docblockr is not None:
                 head, desc = docblockr
                 return _multi_meta(section, head, _item_description(desc))
+            if kind in RETURNS_KINDS:
+                colon = _role_type_colon(text)
+                if colon >= 0:
+                    head, desc = text[:colon].strip(), text[colon + 1 :]
+                    return _multi_meta(section, head, _item_description(desc))
 
         if (
             section.type == SectionType.SINGULAR_OR_MULTIPLE
