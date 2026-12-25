@@ -206,8 +206,9 @@ def _build_meta(args: T.List[str], desc: str, kind: Kind) -> DocstringMeta:
 _NAME = r"((?:[^:\n]|:(?![\s`]))*):(?=\s|\Z)"
 _FIELD_NAME = re.compile(_NAME)
 # What follows the colon starting a field: a name, or a line with no other
-# colon, as in ``:param x``, which is a field that cannot be read.
-_STARTS_FIELD = rf"{_NAME}|[^:\n]*$"
+# colon, as in ``:param x``, which is a field that cannot be read. A line
+# of only ``::``, which opens a literal block, starts no field.
+_STARTS_FIELD = rf"(?!:[^\S\n]*$){_NAME}|[^:\n]*$"
 _START = rf"^:(?={_STARTS_FIELD})"
 _FIELD_START = re.compile(_START, flags=re.M)
 # A field ends at the next field, at the end of the text (``\Z``), or at a

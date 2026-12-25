@@ -1,0 +1,47 @@
+# Test that a line of only "::", which opens a literal block, is no field.
+=== input
+Set it.
+
+::
+
+    f(1)
+
+:param name: The name.
+=== parse rest
+short_description: 'Set it.'
+long_description: |
+  ::
+  
+      f(1)
+blank_after_short_description: True
+blank_after_long_description: True
+style: rest
+- DocstringParam
+  description: 'The name.'
+  kind: param
+  key: 'param'
+  arg_name: 'name'
+  is_optional: False
+=== parse auto
+short_description: 'Set it.'
+long_description: |
+  ::
+  
+      f(1)
+blank_after_short_description: True
+blank_after_long_description: True
+style: rest
+- DocstringParam
+  description: 'The name.'
+  kind: param
+  key: 'param'
+  arg_name: 'name'
+  is_optional: False
+=== compose rest
+Set it.
+
+::
+
+    f(1)
+
+:param name: The name.
