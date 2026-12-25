@@ -1,0 +1,33 @@
+# Test that a literal block after a field ends the field list, as other
+# unindented text does. Spaces can follow its "::".
+=== input
+Set it.
+
+:param a: The a.
+
+::  
+
+    f(a)
+
+:param b: The b.
+=== parse rest
+short_description: 'Set it.'
+long_description: |
+  ::  
+  
+      f(a)
+blank_after_short_description: True
+blank_after_long_description: True
+style: rest
+- DocstringParam
+  description: 'The a.'
+  kind: param
+  key: 'param'
+  arg_name: 'a'
+  is_optional: False
+- DocstringParam
+  description: 'The b.'
+  kind: param
+  key: 'param'
+  arg_name: 'b'
+  is_optional: False

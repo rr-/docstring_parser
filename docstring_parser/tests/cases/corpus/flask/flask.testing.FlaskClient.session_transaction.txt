@@ -23,19 +23,19 @@ short_description: |
   the test client uses.  Once the ``with`` block is left the session is
   stored back.
 long_description: |
+  ::
+  
+      with client.session_transaction() as session:
+          session['value'] = 42
+  
   Internally this is implemented by going through a temporary test
   request context and since session handling could depend on
   request variables this function accepts the same arguments as
   :meth:`~flask.Flask.test_request_context` which are directly
   passed through.
 blank_after_short_description: True
-blank_after_long_description: True
+blank_after_long_description: False
 style: rest
-- DocstringMeta
-  description: "session['value'] = 42"
-  kind: text
-  key: 'with'
-  name: 'client.session_transaction() as session'
 === detect
 rest
 === compose rest
@@ -44,10 +44,13 @@ session transaction.  This can be used to modify the session that
 the test client uses.  Once the ``with`` block is left the session is
 stored back.
 
+::
+
+    with client.session_transaction() as session:
+        session['value'] = 42
+
 Internally this is implemented by going through a temporary test
 request context and since session handling could depend on
 request variables this function accepts the same arguments as
 :meth:`~flask.Flask.test_request_context` which are directly
 passed through.
-
-:with client.session_transaction() as session: session['value'] = 42
