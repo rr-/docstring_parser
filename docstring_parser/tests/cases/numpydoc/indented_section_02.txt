@@ -1,0 +1,38 @@
+# Test that prose before the first item of a section indented as a whole
+# stays out of the items.
+=== input
+Short description.
+
+Parameters
+----------
+    Some prose about the params,
+    not items at all.
+
+    x : int
+        The x.
+=== detect
+numpydoc
+=== parse numpydoc
+short_description: 'Short description.'
+long_description: |
+  Some prose about the params,
+  not items at all.
+blank_after_short_description: True
+blank_after_long_description: False
+style: numpydoc
+- DocstringParam
+  description: 'The x.'
+  kind: param
+  key: 'param'
+  arg_name: 'x'
+  type_name: 'int'
+  is_optional: False
+=== compose numpydoc
+Short description.
+
+Some prose about the params,
+not items at all.
+Parameters
+----------
+x : int
+    The x.

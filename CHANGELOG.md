@@ -119,6 +119,7 @@
 - Numpydoc: Rebuild the default parser when a `DEFAULT_SECTIONS` title changes in place
 - Numpydoc: Compose raises written as ReST's `:raise:` or `:except:` instead of dropping them
 - Numpydoc: Keep indented text before a section's first item in the long description
+- Numpydoc: Read the items of a section indented as a whole, from its first item on, instead of moving them to the long description
 - Numpydoc: Split a `Raises` or `Warns` head such as `ValueError : if bad.` after its type
 - Numpydoc: Compose sections and deprecations in the items' order
 - Numpydoc: Accept a title underline of `-` or `=` signs, at least 3 by default

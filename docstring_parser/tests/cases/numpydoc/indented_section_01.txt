@@ -1,0 +1,75 @@
+# Test that a section indented as a whole is read as one at the margin.
+# The Returns section is from scipy.sparse's argmin.
+=== input
+Return indices of minimum elements along an axis.
+
+Parameters
+----------
+    axis : int, optional
+        Axis along which the argmin is computed.
+    out : None, optional
+        Only there for NumPy compatibility.
+
+Returns
+-------
+ ind : numpy.matrix or int
+    Indices of minimum elements.
+
+Raises
+------
+    ValueError
+        If the axis is out of range.
+=== detect
+numpydoc
+=== parse numpydoc
+short_description: 'Return indices of minimum elements along an axis.'
+blank_after_short_description: True
+blank_after_long_description: False
+style: numpydoc
+- DocstringParam
+  description: 'Axis along which the argmin is computed.'
+  kind: param
+  key: 'param'
+  arg_name: 'axis'
+  type_name: 'int'
+  is_optional: True
+  raw_type_name: 'int, optional'
+- DocstringParam
+  description: 'Only there for NumPy compatibility.'
+  kind: param
+  key: 'param'
+  arg_name: 'out'
+  type_name: 'None'
+  is_optional: True
+  raw_type_name: 'None, optional'
+- DocstringReturns
+  description: 'Indices of minimum elements.'
+  kind: returns
+  key: 'returns'
+  type_name: 'numpy.matrix or int'
+  is_generator: False
+  return_name: 'ind'
+- DocstringRaises
+  description: 'If the axis is out of range.'
+  kind: raises
+  key: 'raises'
+  type_name: 'ValueError'
+=== compose numpydoc
+Return indices of minimum elements along an axis.
+
+Parameters
+----------
+axis : int, optional
+    Axis along which the argmin is computed.
+out : None, optional
+    Only there for NumPy compatibility.
+
+Returns
+-------
+ind : numpy.matrix or int
+    Indices of minimum elements.
+
+Raises
+------
+ValueError
+    If the axis is out of range.
