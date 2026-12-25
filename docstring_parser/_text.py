@@ -278,7 +278,9 @@ DEFAULT_IN_DESCRIPTION = re.compile(
     r"|[-+]?(?:\d+(?:\.\d*)?|\.\d+)e[-+]\d+"
     r"|[-+]?[\w.]*\w(?:\([^()\n]*\))?"
     r")"
-    r"(?=\s*(?:[.,;)]|$)|\s+(?:\(|(?:if|when|unless)\b))",
+    # A point or comma inside a number or a name does not end the value.
+    r"(?=\s*(?:\.(?!(?-i:[a-z_\d]))|,(?!\d)|[;)]|$)"
+    r"|\s+(?:\(|(?:if|when|unless)\b))",
     flags=re.I | re.M,
 )
 
