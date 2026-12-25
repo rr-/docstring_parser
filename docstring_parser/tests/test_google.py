@@ -620,3 +620,27 @@ def test_return_sentence_with_role_is_no_type(text: str) -> None:
     assert docstring.returns is not None
     assert docstring.returns.type_name is None
     assert docstring.returns.description == text
+
+
+@pytest.mark.parametrize(
+    ("title", "body"),
+    [
+        ("Example", "for x in y:\n    foo(x)"),
+        ("Note", "for x in y:\n    foo(x)"),
+        ("Todo", "* Fix the parser:\n    * nested lists\n    * code blocks"),
+        ("Warning", "This is risky\n    and the line continues here."),
+        (
+            "Example",
+            ".. code-block:: python\n\n    x = 1\n\n    y = 2",
+        ),
+    ],
+)
+def test_section_body_keeps_indent_below_first_line(
+    title: str, body: str
+) -> None:
+    """A section's body keeps lines indented below its first line."""
+    indented = "\n".join(
+        f"    {line}" if line else "" for line in body.split("\n")
+    )
+    text = f"Summary.\n\n{title}:\n{indented}\n"
+    assert parse(text).meta[0].description == body

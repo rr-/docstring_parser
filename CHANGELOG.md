@@ -109,6 +109,7 @@
   `:class:\`KeyError\`: text`
 - Google: Do not read a URL at the start of a `Raises:` or `Warns:` item as a type
 - Google: Read a return type written with Sphinx roles, as in ``:class:`Foo`: text`` or ``list of :class:`Foo`: text``
+- Google: Keep lines indented below the first line of a section such as `Examples` or `Note` (thanks to @menttii)
 - Numpydoc: Fix the type hint of `NumpydocParser`'s `sections` argument
 - Numpydoc: Compose sections such as See Also with their own titles
 - Numpydoc: Stop adding a blank line each round trip without a long description
