@@ -17,7 +17,7 @@ style: google
   key: 'examples'
   snippet: |
     >>> if Confirm.ask("Continue"):
-    run_job()
+            run_job()
 === detect
 google
 === compose google
@@ -25,4 +25,4 @@ A yes / no confirmation prompt.
 
 Examples:
     >>> if Confirm.ask("Continue"):
-    run_job()
+            run_job()

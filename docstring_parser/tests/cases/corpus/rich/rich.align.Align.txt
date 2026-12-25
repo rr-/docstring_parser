@@ -100,16 +100,16 @@ style: google
   description: |
     .. code-block:: python
     
-    from rich.console import Console
-    from rich.align import Align
-    from rich.panel import Panel
+        from rich.console import Console
+        from rich.align import Align
+        from rich.panel import Panel
     
-    console = Console()
-    # Create a panel 20 characters wide
-    p = Panel("Hello, [b]World[/b]!", style="on green", width=20)
+        console = Console()
+        # Create a panel 20 characters wide
+        p = Panel("Hello, [b]World[/b]!", style="on green", width=20)
     
-    # Renders the panel centered in the terminal
-    console.print(Align(p, align="center"))
+        # Renders the panel centered in the terminal
+        console.print(Align(p, align="center"))
   kind: examples
   key: 'examples'
 === detect
@@ -132,13 +132,13 @@ Raises:
 Examples:
     .. code-block:: python
 
-    from rich.console import Console
-    from rich.align import Align
-    from rich.panel import Panel
+        from rich.console import Console
+        from rich.align import Align
+        from rich.panel import Panel
 
-    console = Console()
-    # Create a panel 20 characters wide
-    p = Panel("Hello, [b]World[/b]!", style="on green", width=20)
+        console = Console()
+        # Create a panel 20 characters wide
+        p = Panel("Hello, [b]World[/b]!", style="on green", width=20)
 
-    # Renders the panel centered in the terminal
-    console.print(Align(p, align="center"))
+        # Renders the panel centered in the terminal
+        console.print(Align(p, align="center"))

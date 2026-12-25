@@ -931,8 +931,13 @@ class Parser(BaseParser):
                 SectionType.SINGULAR,
                 SectionType.SINGULAR_OR_MULTIPLE,
             ]:
-                part = cleandoc(chunk)
                 section = self.sections[title]
+                # A return is an item, whose wrapped lines are dedented.
+                # Other text keeps lines indented below its first one.
+                if _section_kind(section) in RETURNS_KINDS:
+                    part = cleandoc(chunk)
+                else:
+                    part = cleandoc("\n" + chunk)
                 if _section_kind(section) is Kind.EXAMPLES:
                     # One meta per example, as doctest reads them. A
                     # section with nothing in it still gives one, empty.
