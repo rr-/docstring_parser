@@ -174,7 +174,9 @@ def _has_item_head(item: str) -> bool:
     if roles:
         rest = line[roles.end() :].lstrip()
         return not rest or rest.startswith(":")
-    head, colon, _ = line.partition(":")
+    head, colon, rest = line.partition(":")
+    if colon and rest.startswith("//"):
+        return False
     head = head.strip()
     if colon and (not head or not any(c.isspace() for c in head)):
         return True
