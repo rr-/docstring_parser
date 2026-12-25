@@ -314,6 +314,16 @@
         
 
         
+            <div class="itemName"><code><a href="#_indented_item" class="internal-link" title="docstring_parser.numpydoc._indented_item">_indented<wbr></wbr>_item</a></code>
+            </div>
+        
+
+    </li><li class="private">
+        
+        
+        
+
+        
             <div class="itemName"><code><a href="#_merge_heads" class="internal-link" title="docstring_parser.numpydoc._merge_heads">_merge<wbr></wbr>_heads</a></code>
             </div>
         
@@ -358,6 +368,16 @@
             </div>
         
 
+    </li><li class="private">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#_split_return_key" class="internal-link" title="docstring_parser.numpydoc._split_return_key">_split<wbr></wbr>_return<wbr></wbr>_key</a></code>
+            </div>
+        
+
     </li>
 </ul> 
 
@@ -384,16 +404,6 @@
 
         
             <div class="itemName"><code><a href="#PARAM_KEY_REGEX" class="internal-link" title="docstring_parser.numpydoc.PARAM_KEY_REGEX">PARAM<wbr></wbr>_KEY<wbr></wbr>_REGEX</a></code>
-            </div>
-        
-
-    </li><li class="">
-        
-        
-        
-
-        
-            <div class="itemName"><code><a href="#RETURN_KEY_REGEX" class="internal-link" title="docstring_parser.numpydoc.RETURN_KEY_REGEX">RETURN<wbr></wbr>_KEY<wbr></wbr>_REGEX</a></code>
             </div>
         
 
@@ -444,6 +454,16 @@
 
         
             <div class="itemName"><code><a href="#_RAISES_HEAD" class="internal-link" title="docstring_parser.numpydoc._RAISES_HEAD">_RAISES<wbr></wbr>_HEAD</a></code>
+            </div>
+        
+
+    </li><li class="private">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#_RETURN_TOKEN" class="internal-link" title="docstring_parser.numpydoc._RETURN_TOKEN">_RETURN<wbr></wbr>_TOKEN</a></code>
             </div>
         
 
@@ -911,7 +931,7 @@
         </div>
 
         <div class="extrasDocstring">
-          <a href="https://github.com/rr-/docstring_parser/tree/aa0db870513481810c8e89b8f0a6d1bbafd1da94/docstring_parser/numpydoc.py" class="sourceLink">(source)</a>
+          <a href="https://github.com/rr-/docstring_parser/tree/d98afade34f6bbce2b0bbce405e30ac7c8e7b031/docstring_parser/numpydoc.py" class="sourceLink">(source)</a>
         </div>
 
         <div class="moduleDocstring">
@@ -997,11 +1017,6 @@
     <td>Constant</td>
     <td><code><a href="#PARAM_KEY_REGEX" class="internal-link" title="docstring_parser.numpydoc.PARAM_KEY_REGEX">PARAM<wbr></wbr>_KEY<wbr></wbr>_REGEX</a></code></td>
     <td><span class="rst-undocumented">Undocumented</span></td>
-  </tr><tr class="constant">
-    
-    <td>Constant</td>
-    <td><code><a href="#RETURN_KEY_REGEX" class="internal-link" title="docstring_parser.numpydoc.RETURN_KEY_REGEX">RETURN<wbr></wbr>_KEY<wbr></wbr>_REGEX</a></code></td>
-    <td><span class="rst-undocumented">Undocumented</span></td>
   </tr><tr class="class private">
     
     <td>Class</td>
@@ -1030,6 +1045,11 @@
   </tr><tr class="function private">
     
     <td>Function</td>
+    <td><code><a href="#_indented_item" class="internal-link" title="docstring_parser.numpydoc._indented_item">_indented<wbr></wbr>_item</a></code></td>
+    <td>Find the first item of a section indented as a whole.</td>
+  </tr><tr class="function private">
+    
+    <td>Function</td>
     <td><code><a href="#_merge_heads" class="internal-link" title="docstring_parser.numpydoc._merge_heads">_merge<wbr></wbr>_heads</a></code></td>
     <td>Put the headings among the declared sections, in order.</td>
   </tr><tr class="function private">
@@ -1052,6 +1072,11 @@
     <td>Function</td>
     <td><code><a href="#_split_directive" class="internal-link" title="docstring_parser.numpydoc._split_directive">_split<wbr></wbr>_directive</a></code></td>
     <td>Split a directive from the unindented text that follows its body.</td>
+  </tr><tr class="function private">
+    
+    <td>Function</td>
+    <td><code><a href="#_split_return_key" class="internal-link" title="docstring_parser.numpydoc._split_return_key">_split<wbr></wbr>_return<wbr></wbr>_key</a></code></td>
+    <td><span class="rst-undocumented">Undocumented</span></td>
   </tr><tr class="constant private">
     
     <td>Constant</td>
@@ -1076,6 +1101,11 @@
     
     <td>Constant</td>
     <td><code><a href="#_RAISES_HEAD" class="internal-link" title="docstring_parser.numpydoc._RAISES_HEAD">_RAISES<wbr></wbr>_HEAD</a></code></td>
+    <td><span class="rst-undocumented">Undocumented</span></td>
+  </tr><tr class="constant private">
+    
+    <td>Constant</td>
+    <td><code><a href="#_RETURN_TOKEN" class="internal-link" title="docstring_parser.numpydoc._RETURN_TOKEN">_RETURN<wbr></wbr>_TOKEN</a></code></td>
     <td><span class="rst-undocumented">Undocumented</span></td>
   </tr><tr class="constant private">
     
@@ -1123,7 +1153,7 @@
     
     
     <span class="py-keyword">def</span>&#160;<span class="py-defname">compose</span><span class="function-signature long-signature">(<span class="rst-sig-param">docstring: <code>Docstring</code>, </span><span class="rst-sig-param">rendering_style: <code>RenderingStyle</code> = RenderingStyle.COMPACT, </span><span class="rst-sig-param">indent: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a></code> = <span class="rst-variable-quote">'</span><span class="rst-variable-string">    </span><span class="rst-variable-quote">'</span></span>) -&gt; <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a></code>:</span>
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/aa0db870513481810c8e89b8f0a6d1bbafd1da94/docstring_parser/numpydoc.py#L772">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/d98afade34f6bbce2b0bbce405e30ac7c8e7b031/docstring_parser/numpydoc.py#L821">
       
       (source)
     </a>
@@ -1150,7 +1180,7 @@
     
     
     <span class="py-keyword">def</span>&#160;<span class="py-defname">default_sections</span><span class="function-signature">() -&gt; <code><a href="https://docs.python.org/3/builtins/stdtypes.html#list" class="intersphinx-link">list</a>[<wbr></wbr>SectionSpec]</code>:</span>
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/aa0db870513481810c8e89b8f0a6d1bbafd1da94/docstring_parser/numpydoc.py#L524">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/d98afade34f6bbce2b0bbce405e30ac7c8e7b031/docstring_parser/numpydoc.py#L564">
       
       (source)
     </a>
@@ -1177,7 +1207,7 @@
     
     
     <span class="py-keyword">def</span>&#160;<span class="py-defname">parse</span><span class="function-signature long-signature">(<span class="rst-sig-param">text: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a> | <a href="https://docs.python.org/3/builtins/constants.html#None" class="intersphinx-link">None</a></code>, </span><span class="rst-sig-param">sections: <code><a href="https://docs.python.org/3/library/typing.html#typing.Sequence" class="intersphinx-link">T.Sequence</a>[<wbr></wbr><a href="docstring_parser.numpydoc.Section.html" class="internal-link" title="docstring_parser.numpydoc.Section">Section</a> | SectionSpec] | <a href="https://docs.python.org/3/builtins/constants.html#None" class="intersphinx-link">None</a></code> = <a href="https://docs.python.org/3/builtins/constants.html#None" class="intersphinx-link">None</a></span>) -&gt; <code>Docstring</code>:</span>
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/aa0db870513481810c8e89b8f0a6d1bbafd1da94/docstring_parser/numpydoc.py#L727">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/d98afade34f6bbce2b0bbce405e30ac7c8e7b031/docstring_parser/numpydoc.py#L776">
       
       (source)
     </a>
@@ -1205,7 +1235,7 @@
     
     
     <span class="py-keyword">def</span>&#160;<span class="py-defname">try_parse</span><span class="function-signature long-signature">(<span class="rst-sig-param">text: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a> | <a href="https://docs.python.org/3/builtins/constants.html#None" class="intersphinx-link">None</a></code>, </span><span class="rst-sig-param">sections: <code><a href="https://docs.python.org/3/library/typing.html#typing.Sequence" class="intersphinx-link">T.Sequence</a>[<wbr></wbr><a href="docstring_parser.numpydoc.Section.html" class="internal-link" title="docstring_parser.numpydoc.Section">Section</a> | SectionSpec] | <a href="https://docs.python.org/3/builtins/constants.html#None" class="intersphinx-link">None</a></code> = <a href="https://docs.python.org/3/builtins/constants.html#None" class="intersphinx-link">None</a></span>) -&gt; <code>ParseResult</code>:</span>
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/aa0db870513481810c8e89b8f0a6d1bbafd1da94/docstring_parser/numpydoc.py#L740">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/d98afade34f6bbce2b0bbce405e30ac7c8e7b031/docstring_parser/numpydoc.py#L789">
       
       (source)
     </a>
@@ -1233,7 +1263,7 @@ read, whose text goes to the long description</td></tr></table></div>
   <div class="functionHeader">
     
     <span class="py-defname">DEFAULT_SECTIONS</span> =
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/aa0db870513481810c8e89b8f0a6d1bbafd1da94/docstring_parser/numpydoc.py#L430">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/d98afade34f6bbce2b0bbce405e30ac7c8e7b031/docstring_parser/numpydoc.py#L470">
       
       (source)
     </a>
@@ -1267,7 +1297,7 @@ read, whose text goes to the long description</td></tr></table></div>
   <div class="functionHeader">
     
     <span class="py-defname">PARAM_KEY_REGEX</span> =
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/aa0db870513481810c8e89b8f0a6d1bbafd1da94/docstring_parser/numpydoc.py#L130">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/d98afade34f6bbce2b0bbce405e30ac7c8e7b031/docstring_parser/numpydoc.py#L155">
       
       (source)
     </a>
@@ -1282,34 +1312,6 @@ read, whose text goes to the long description</td></tr></table></div>
     <div><p class="undocumented">Undocumented</p></div>
     <table class="valueTable"><tr class="fieldStart"><td class="fieldName">Value</td></tr><tr><td><pre class="constant-value"><code><a href="https://docs.python.org/3/library/re.html#re.compile" class="intersphinx-link">re.compile</a>(r<span class="rst-variable-quote">'</span>^<span class="rst-re-group">(?P&lt;</span><span class="rst-re-ref">name</span><span class="rst-re-group">&gt;</span>.<span class="rst-re-op">*?</span><span class="rst-re-group">)</span><span class="rst-re-group">(?:</span>\s<span class="rst-re-op">*</span>:\s<span class="rst-re-op">*</span><span class="rst-re-group">(?P&lt;</span><span class="rst-re-ref">type</span><span class="rst-re-group">&gt;</span>.<span class="rst-re-op">*?</span><span class="rst-re-group">)</span><span class="rst-re-group">)</span><span class="rst-re-op">?</span>$<span class="rst-variable-quote">'</span>)</code></pre></td></tr></table>
   </div>
-</div><div class="baseconstant">
-  
-  
-  <a name="docstring_parser.numpydoc.RETURN_KEY_REGEX">
-    
-  </a>
-  <a name="RETURN_KEY_REGEX">
-    
-  </a>
-  <div class="functionHeader">
-    
-    <span class="py-defname">RETURN_KEY_REGEX</span> =
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/aa0db870513481810c8e89b8f0a6d1bbafd1da94/docstring_parser/numpydoc.py#L139">
-      
-      (source)
-    </a>
-    <a class="headerLink" href="#RETURN_KEY_REGEX" title="docstring_parser.numpydoc.RETURN_KEY_REGEX">
-      
-      
-      ¶
-    </a>
-  </div>
-  <div class="functionBody">
-    
-    <div><p class="undocumented">Undocumented</p></div>
-    <table class="valueTable"><tr class="fieldStart"><td class="fieldName">Value</td></tr><tr><td><pre class="constant-value"><code><a href="https://docs.python.org/3/library/re.html#re.compile" class="intersphinx-link">re.compile</a>(r<span class="rst-variable-quote">'</span>^<span class="rst-re-group">(?:</span><span class="rst-re-group">(?P&lt;</span><span class="rst-re-ref">name</span><span class="rst-re-group">&gt;</span>.<span class="rst-re-op">*?</span><span class="rst-re-group">)</span>\s<span class="rst-re-op">*</span>:<span class="rst-re-group">(?!</span>`<span class="rst-re-op">|</span><span class="rst-re-group">[</span>\w\.\+-<span class="rst-re-group">]</span><span class="rst-re-op">+</span><span class="rst-re-group">(?:</span>:<span class="rst-re-group">[</span>\w\.\+-<span class="rst-re-group">]</span><span class="rst-re-op">+</span><span class="rst-re-group">)</span><span class="rst-re-op">*</span>:`<span class="rst-re-group">)</span>\s<span class="rst-re-op">*</span><span class="rst-re-group">)</span><span class="rst-re-op">?</span><span class="rst-re-group">(?P&lt;</span><span class="rst-re-ref">typ</span><span class="rst-variable-linewrap">↵</span>
-<span class="rst-re-ref">e</span><span class="rst-re-group">&gt;</span>.<span class="rst-re-op">*?</span><span class="rst-re-group">)</span>$<span class="rst-variable-quote">'</span>)</code></pre></td></tr></table>
-  </div>
 </div><div class="basefunction private">
   
   
@@ -1323,7 +1325,7 @@ read, whose text goes to the long description</td></tr></table></div>
     
     
     <span class="py-keyword">def</span>&#160;<span class="py-defname">_from_spec</span><span class="function-signature">(<span class="rst-sig-param">section: <code><a href="docstring_parser.numpydoc.Section.html" class="internal-link" title="docstring_parser.numpydoc.Section">Section</a> | SectionSpec</code></span>) -&gt; <code><a href="https://docs.python.org/3/builtins/stdtypes.html#list" class="intersphinx-link">list</a>[<wbr></wbr><a href="docstring_parser.numpydoc.Section.html" class="internal-link" title="docstring_parser.numpydoc.Section">Section</a>]</code>:</span>
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/aa0db870513481810c8e89b8f0a6d1bbafd1da94/docstring_parser/numpydoc.py#L512">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/d98afade34f6bbce2b0bbce405e30ac7c8e7b031/docstring_parser/numpydoc.py#L552">
       
       (source)
     </a>
@@ -1350,7 +1352,7 @@ read, whose text goes to the long description</td></tr></table></div>
     
     
     <span class="py-keyword">def</span>&#160;<span class="py-defname">_heading_key</span><span class="function-signature">(<span class="rst-sig-param">title: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a></code></span>) -&gt; <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a></code>:</span>
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/aa0db870513481810c8e89b8f0a6d1bbafd1da94/docstring_parser/numpydoc.py#L125">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/d98afade34f6bbce2b0bbce405e30ac7c8e7b031/docstring_parser/numpydoc.py#L150">
       
       (source)
     </a>
@@ -1377,7 +1379,7 @@ read, whose text goes to the long description</td></tr></table></div>
     
     
     <span class="py-keyword">def</span>&#160;<span class="py-defname">_headings</span><span class="function-signature">(<span class="rst-sig-param">text: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a></code>, </span><span class="rst-sig-param">known: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#list" class="intersphinx-link">list</a>[<wbr></wbr><a href="https://docs.python.org/3/library/typing.html#typing.Match" class="intersphinx-link">T.Match</a>[<wbr></wbr><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a>]]</code></span>) -&gt; <code><a href="https://docs.python.org/3/builtins/stdtypes.html#list" class="intersphinx-link">list</a>[<wbr></wbr><a href="https://docs.python.org/3/builtins/stdtypes.html#tuple" class="intersphinx-link">tuple</a>[<wbr></wbr><a href="https://docs.python.org/3/builtins/functions.html#int" class="intersphinx-link">int</a>, <wbr></wbr><a href="https://docs.python.org/3/builtins/functions.html#int" class="intersphinx-link">int</a>, <wbr></wbr><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a>]]</code>:</span>
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/aa0db870513481810c8e89b8f0a6d1bbafd1da94/docstring_parser/numpydoc.py#L70">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/d98afade34f6bbce2b0bbce405e30ac7c8e7b031/docstring_parser/numpydoc.py#L95">
       
       (source)
     </a>
@@ -1397,6 +1399,37 @@ characters, as a section's title is.</p>
 </div><div class="basefunction private">
   
   
+  <a name="docstring_parser.numpydoc._indented_item">
+    
+  </a>
+  <a name="_indented_item">
+    
+  </a>
+  <div class="functionHeader">
+    
+    
+    <span class="py-keyword">def</span>&#160;<span class="py-defname">_indented_item</span><span class="function-signature">(<span class="rst-sig-param">chunk: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a></code></span>) -&gt; <code><a href="https://docs.python.org/3/builtins/functions.html#int" class="intersphinx-link">int</a></code>:</span>
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/d98afade34f6bbce2b0bbce405e30ac7c8e7b031/docstring_parser/numpydoc.py#L70">
+      
+      (source)
+    </a>
+    <a class="headerLink" href="#_indented_item" title="docstring_parser.numpydoc._indented_item">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Find the first item of a section indented as a whole.</p>
+<p>An item is a line at the section's least indent with a deeper line
+after it, its description. Return where it starts, or the end of the
+chunk if there is none, so that prose alone is no item.</p>
+</div>
+  </div>
+</div><div class="basefunction private">
+  
+  
   <a name="docstring_parser.numpydoc._merge_heads">
     
   </a>
@@ -1407,7 +1440,7 @@ characters, as a section's title is.</p>
     
     
     <span class="py-keyword">def</span>&#160;<span class="py-defname">_merge_heads</span><span class="function-signature long-signature">(<span class="rst-sig-param">known: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#list" class="intersphinx-link">list</a>[<wbr></wbr><a href="https://docs.python.org/3/builtins/stdtypes.html#tuple" class="intersphinx-link">tuple</a>[<wbr></wbr><a href="https://docs.python.org/3/builtins/functions.html#int" class="intersphinx-link">int</a>, <wbr></wbr><a href="https://docs.python.org/3/builtins/functions.html#int" class="intersphinx-link">int</a>, <wbr></wbr><a href="https://docs.python.org/3/library/typing.html#typing.Any" class="intersphinx-link">T.Any</a>]]</code>, </span><span class="rst-sig-param">others: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#list" class="intersphinx-link">list</a>[<wbr></wbr><a href="https://docs.python.org/3/builtins/stdtypes.html#tuple" class="intersphinx-link">tuple</a>[<wbr></wbr><a href="https://docs.python.org/3/builtins/functions.html#int" class="intersphinx-link">int</a>, <wbr></wbr><a href="https://docs.python.org/3/builtins/functions.html#int" class="intersphinx-link">int</a>, <wbr></wbr><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a>]]</code></span>) -&gt; <code><a href="https://docs.python.org/3/builtins/stdtypes.html#list" class="intersphinx-link">list</a>[<wbr></wbr><a href="https://docs.python.org/3/builtins/stdtypes.html#tuple" class="intersphinx-link">tuple</a>[<wbr></wbr><a href="https://docs.python.org/3/builtins/functions.html#int" class="intersphinx-link">int</a>, <wbr></wbr><a href="https://docs.python.org/3/builtins/functions.html#int" class="intersphinx-link">int</a>, <wbr></wbr><a href="https://docs.python.org/3/library/typing.html#typing.Any" class="intersphinx-link">T.Any</a>]]</code>:</span>
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/aa0db870513481810c8e89b8f0a6d1bbafd1da94/docstring_parser/numpydoc.py#L104">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/d98afade34f6bbce2b0bbce405e30ac7c8e7b031/docstring_parser/numpydoc.py#L129">
       
       (source)
     </a>
@@ -1437,7 +1470,7 @@ there may hold a table whose header row looks underlined.</p>
     
     
     <span class="py-keyword">def</span>&#160;<span class="py-defname">_pairwise</span><span class="function-signature">(<span class="rst-sig-param">iterable: <code><a href="https://docs.python.org/3/library/typing.html#typing.Iterable" class="intersphinx-link">T.Iterable</a></code>, </span><span class="rst-sig-param">end=<a href="https://docs.python.org/3/builtins/constants.html#None" class="intersphinx-link">None</a></span>) -&gt; <code><a href="https://docs.python.org/3/library/typing.html#typing.Iterable" class="intersphinx-link">T.Iterable</a></code>:</span>
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/aa0db870513481810c8e89b8f0a6d1bbafd1da94/docstring_parser/numpydoc.py#L58">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/d98afade34f6bbce2b0bbce405e30ac7c8e7b031/docstring_parser/numpydoc.py#L58">
       
       (source)
     </a>
@@ -1464,7 +1497,7 @@ there may hold a table whose header row looks underlined.</p>
     
     
     <span class="py-keyword">def</span>&#160;<span class="py-defname">_parser</span><span class="function-signature">(<span class="rst-sig-param">sections: <code><a href="https://docs.python.org/3/library/typing.html#typing.Sequence" class="intersphinx-link">T.Sequence</a>[<wbr></wbr><a href="docstring_parser.numpydoc.Section.html" class="internal-link" title="docstring_parser.numpydoc.Section">Section</a> | SectionSpec] | <a href="https://docs.python.org/3/builtins/constants.html#None" class="intersphinx-link">None</a></code></span>) -&gt; <code><a href="docstring_parser.numpydoc.Parser.html" class="internal-link" title="docstring_parser.numpydoc.Parser">Parser</a></code>:</span>
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/aa0db870513481810c8e89b8f0a6d1bbafd1da94/docstring_parser/numpydoc.py#L710">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/d98afade34f6bbce2b0bbce405e30ac7c8e7b031/docstring_parser/numpydoc.py#L759">
       
       (source)
     </a>
@@ -1491,7 +1524,7 @@ there may hold a table whose header row looks underlined.</p>
     
     
     <span class="py-keyword">def</span>&#160;<span class="py-defname">_section_kind</span><span class="function-signature">(<span class="rst-sig-param">section: <code><a href="docstring_parser.numpydoc.Section.html" class="internal-link" title="docstring_parser.numpydoc.Section">Section</a></code></span>) -&gt; <code>Kind</code>:</span>
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/aa0db870513481810c8e89b8f0a6d1bbafd1da94/docstring_parser/numpydoc.py#L476">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/d98afade34f6bbce2b0bbce405e30ac7c8e7b031/docstring_parser/numpydoc.py#L516">
       
       (source)
     </a>
@@ -1518,7 +1551,7 @@ there may hold a table whose header row looks underlined.</p>
     
     
     <span class="py-keyword">def</span>&#160;<span class="py-defname">_split_directive</span><span class="function-signature">(<span class="rst-sig-param">text: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a></code></span>) -&gt; <code><a href="https://docs.python.org/3/builtins/stdtypes.html#tuple" class="intersphinx-link">tuple</a>[<wbr></wbr><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a>, <wbr></wbr><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a>]</code>:</span>
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/aa0db870513481810c8e89b8f0a6d1bbafd1da94/docstring_parser/numpydoc.py#L376">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/d98afade34f6bbce2b0bbce405e30ac7c8e7b031/docstring_parser/numpydoc.py#L416">
       
       (source)
     </a>
@@ -1535,6 +1568,33 @@ there may hold a table whose header row looks underlined.</p>
 It ends at a blank line followed by an unindented one.</p>
 </div>
   </div>
+</div><div class="basefunction private">
+  
+  
+  <a name="docstring_parser.numpydoc._split_return_key">
+    
+  </a>
+  <a name="_split_return_key">
+    
+  </a>
+  <div class="functionHeader">
+    
+    
+    <span class="py-keyword">def</span>&#160;<span class="py-defname">_split_return_key</span><span class="function-signature">(<span class="rst-sig-param">key: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a></code></span>) -&gt; <code><a href="https://docs.python.org/3/builtins/stdtypes.html#tuple" class="intersphinx-link">tuple</a>[<wbr></wbr><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a> | <a href="https://docs.python.org/3/builtins/constants.html#None" class="intersphinx-link">None</a>, <wbr></wbr><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a>]</code>:</span>
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/d98afade34f6bbce2b0bbce405e30ac7c8e7b031/docstring_parser/numpydoc.py#L167">
+      
+      (source)
+    </a>
+    <a class="headerLink" href="#_split_return_key" title="docstring_parser.numpydoc._split_return_key">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p class="undocumented">Undocumented</p></div>
+  </div>
 </div><div class="baseconstant private">
   
   
@@ -1547,7 +1607,7 @@ It ends at a blank line followed by an unindented one.</p>
   <div class="functionHeader">
     
     <span class="py-defname">_COMPOSE_SECTIONS</span> =
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/aa0db870513481810c8e89b8f0a6d1bbafd1da94/docstring_parser/numpydoc.py#L755">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/d98afade34f6bbce2b0bbce405e30ac7c8e7b031/docstring_parser/numpydoc.py#L804">
       
       (source)
     </a>
@@ -1581,7 +1641,7 @@ It ends at a blank line followed by an unindented one.</p>
   <div class="functionHeader">
     
     <span class="py-defname">_KV_REGEX</span> =
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/aa0db870513481810c8e89b8f0a6d1bbafd1da94/docstring_parser/numpydoc.py#L64">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/d98afade34f6bbce2b0bbce405e30ac7c8e7b031/docstring_parser/numpydoc.py#L64">
       
       (source)
     </a>
@@ -1609,7 +1669,7 @@ It ends at a blank line followed by an unindented one.</p>
   <div class="functionHeader">
     
     <span class="py-defname">_NOT_WORD</span> =
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/aa0db870513481810c8e89b8f0a6d1bbafd1da94/docstring_parser/numpydoc.py#L67">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/d98afade34f6bbce2b0bbce405e30ac7c8e7b031/docstring_parser/numpydoc.py#L67">
       
       (source)
     </a>
@@ -1636,7 +1696,7 @@ It ends at a blank line followed by an unindented one.</p>
   <div class="functionHeader">
     
     <span class="py-defname">_PARAM_KINDS</span> =
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/aa0db870513481810c8e89b8f0a6d1bbafd1da94/docstring_parser/numpydoc.py#L150">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/d98afade34f6bbce2b0bbce405e30ac7c8e7b031/docstring_parser/numpydoc.py#L196">
       
       (source)
     </a>
@@ -1667,7 +1727,7 @@ It ends at a blank line followed by an unindented one.</p>
   <div class="functionHeader">
     
     <span class="py-defname">_RAISES_HEAD</span> =
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/aa0db870513481810c8e89b8f0a6d1bbafd1da94/docstring_parser/numpydoc.py#L144">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/d98afade34f6bbce2b0bbce405e30ac7c8e7b031/docstring_parser/numpydoc.py#L190">
       
       (source)
     </a>
@@ -1685,6 +1745,33 @@ It ends at a blank line followed by an unindented one.</p>
 </div><div class="baseconstant private">
   
   
+  <a name="docstring_parser.numpydoc._RETURN_TOKEN">
+    
+  </a>
+  <a name="_RETURN_TOKEN">
+    
+  </a>
+  <div class="functionHeader">
+    
+    <span class="py-defname">_RETURN_TOKEN</span> =
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/d98afade34f6bbce2b0bbce405e30ac7c8e7b031/docstring_parser/numpydoc.py#L164">
+      
+      (source)
+    </a>
+    <a class="headerLink" href="#_RETURN_TOKEN" title="docstring_parser.numpydoc._RETURN_TOKEN">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="functionBody">
+    
+    <div><p class="undocumented">Undocumented</p></div>
+    <table class="valueTable"><tr class="fieldStart"><td class="fieldName">Value</td></tr><tr><td><pre class="constant-value"><code><a href="https://docs.python.org/3/library/re.html#re.compile" class="intersphinx-link">re.compile</a>(r<span class="rst-variable-quote">'</span>``<span class="rst-re-op">|</span>`<span class="rst-re-op">|</span><span class="rst-re-group">[</span>\(\)\[\]\{\}<span class="rst-re-group">]</span><span class="rst-re-op">|</span>:<span class="rst-re-group">(?!</span>`<span class="rst-re-op">|</span><span class="rst-re-group">[</span>\w\.\+-<span class="rst-re-group">]</span><span class="rst-re-op">+</span><span class="rst-re-group">(?:</span>:<span class="rst-re-group">[</span>\w\.\+-<span class="rst-re-group">]</span><span class="rst-re-op">+</span><span class="rst-re-group">)</span><span class="rst-re-op">*</span>:`<span class="rst-re-group">)</span><span class="rst-variable-quote">'</span>)</code></pre></td></tr></table>
+  </div>
+</div><div class="baseconstant private">
+  
+  
   <a name="docstring_parser.numpydoc._SECTION_CLASS">
     
   </a>
@@ -1694,7 +1781,7 @@ It ends at a blank line followed by an unindented one.</p>
   <div class="functionHeader">
     
     <span class="py-defname">_SECTION_CLASS</span> =
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/aa0db870513481810c8e89b8f0a6d1bbafd1da94/docstring_parser/numpydoc.py#L495">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/d98afade34f6bbce2b0bbce405e30ac7c8e7b031/docstring_parser/numpydoc.py#L535">
       
       (source)
     </a>
@@ -1728,7 +1815,7 @@ It ends at a blank line followed by an unindented one.</p>
   <div class="functionHeader">
     
     <span class="py-defname">_UNDERLINE</span> =
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/aa0db870513481810c8e89b8f0a6d1bbafd1da94/docstring_parser/numpydoc.py#L66">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/d98afade34f6bbce2b0bbce405e30ac7c8e7b031/docstring_parser/numpydoc.py#L66">
       
       (source)
     </a>
@@ -1756,7 +1843,7 @@ It ends at a blank line followed by an unindented one.</p>
   <div class="functionHeader">
     
     <span class="py-defname">_default_parser</span>: <code><a href="docstring_parser.numpydoc.Parser.html" class="internal-link" title="docstring_parser.numpydoc.Parser">Parser</a> | <a href="https://docs.python.org/3/builtins/constants.html#None" class="intersphinx-link">None</a></code> =
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/aa0db870513481810c8e89b8f0a6d1bbafd1da94/docstring_parser/numpydoc.py#L703">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/d98afade34f6bbce2b0bbce405e30ac7c8e7b031/docstring_parser/numpydoc.py#L752">
       
       (source)
     </a>
@@ -1783,7 +1870,7 @@ It ends at a blank line followed by an unindented one.</p>
   <div class="functionHeader">
     
     <span class="py-defname">_default_parser_sections</span>: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#tuple" class="intersphinx-link">tuple</a>[<wbr></wbr><a href="https://docs.python.org/3/builtins/stdtypes.html#list" class="intersphinx-link">list</a>[<wbr></wbr><a href="docstring_parser.numpydoc.Section.html" class="internal-link" title="docstring_parser.numpydoc.Section">Section</a>], <wbr></wbr><a href="https://docs.python.org/3/builtins/stdtypes.html#list" class="intersphinx-link">list</a>[<wbr></wbr><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a>]]</code> =
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/aa0db870513481810c8e89b8f0a6d1bbafd1da94/docstring_parser/numpydoc.py#L704">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/d98afade34f6bbce2b0bbce405e30ac7c8e7b031/docstring_parser/numpydoc.py#L753">
       
       (source)
     </a>
@@ -1810,7 +1897,7 @@ It ends at a blank line followed by an unindented one.</p>
   <div class="functionHeader">
     
     <span class="py-defname">_parsers</span>: <code><a href="docstring_parser._sections.ParserCache.html" class="internal-link" title="docstring_parser._sections.ParserCache">ParserCache</a>[<wbr></wbr><a href="docstring_parser.numpydoc.Parser.html" class="internal-link" title="docstring_parser.numpydoc.Parser">Parser</a>]</code> =
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/aa0db870513481810c8e89b8f0a6d1bbafd1da94/docstring_parser/numpydoc.py#L707">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/d98afade34f6bbce2b0bbce405e30ac7c8e7b031/docstring_parser/numpydoc.py#L756">
       
       (source)
     </a>
@@ -1837,7 +1924,7 @@ It ends at a blank line followed by an unindented one.</p>
   <div class="container-fluid">
     <a href="index.html">API Documentation</a> for <a href="https://github.com/rr-/docstring_parser" class="projecthome">docstring_parser</a>,
   generated by <a href="https://github.com/twisted/pydoctor/">pydoctor</a>
-    25.10.1 at 2026-12-25 10:55:50.
+    25.10.1 at 2026-12-25 16:16:41.
   </div>
 
   <!-- Search related scripts needs to be loaded at the end of HTML 
