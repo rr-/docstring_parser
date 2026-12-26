@@ -196,7 +196,7 @@
 
 # 0.13 (2021-11-17)
 
-- Google: Added support for Example / Examples section
+- Google: Added support for Example / Examples section (thanks to @yewentao)
 - Google: Read and compose `.. deprecated::` directives with their version
 
 # 0.12 (2021-10-15)
