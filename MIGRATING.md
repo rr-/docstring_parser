@@ -9,6 +9,36 @@ example runs as a test.
 >>> from docstring_parser import DocstringStyle, parse
 ```
 
+## Attributes are in `attrs`, not `params`
+
+Attributes moved from `params` to the new `attrs` in 1.0, with `kind`
+`ATTRIBUTE`. Code that reads only `params` silently drops them, with no
+error: a CLI tool such as tyro that takes option help from `params` loses
+the help text of every option documented as an attribute.
+
+These moved from `params` to `attrs`:
+
+- items of Google and Numpydoc `Attributes` sections;
+- Epydoc `@ivar`, `@cvar` and `@var` fields;
+- attribute docstrings, the string literal right after a field, found by
+  `parse_from_object`.
+
+ReST `:ivar:`, `:var:` and `:cvar:` fields were not read as attributes in
+0.18, so they are new in `attrs` rather than moved.
+
+To read params and attributes together on both 0.18 and 1.0, add `attrs`
+when it is there. 0.18 has no `attrs`, and its `params` already holds the
+attributes.
+
+```python
+>>> doc = parse("Do it.\n\nAttributes:\n    a: The a.", "google")
+>>> # Before: [p.arg_name for p in doc.params] == ['a']
+>>> doc.params, [a.arg_name for a in doc.attrs]
+([], ['a'])
+>>> [p.arg_name for p in doc.params + getattr(doc, "attrs", [])]
+['a']
+```
+
 ## `DocstringMeta.args` is gone
 
 `args` was the field's words as a list, such as `['param', 'int', 'x']`.
@@ -51,18 +81,6 @@ They were numbers. A style can now be given by name anywhere one is taken.
 'google'
 >>> parse("Short.", "google").style is DocstringStyle.GOOGLE
 True
-```
-
-## Attributes are in `attrs`, not `params`
-
-Google and Numpydoc `Attributes` items were in `params`. They are in the
-new `attrs`, with `kind` `ATTRIBUTE`; `params` no longer holds them.
-
-```python
->>> doc = parse("Do it.\n\nAttributes:\n    a: The a.", "google")
->>> # Before: [p.arg_name for p in doc.params] == ['a']
->>> doc.params, [a.arg_name for a in doc.attrs]
-([], ['a'])
 ```
 
 ## Yields are in `yields`, not `returns`
