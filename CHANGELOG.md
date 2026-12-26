@@ -83,6 +83,7 @@
 - ReST: Compose a return's type as `:rtype:` or `:ytype:`, not in the head of `:returns:`, which Sphinx rejects; `rest.compose(..., return_type_style=ReturnTypeStyle.INLINE)` keeps the old form
 - ReST: Parse short docstrings with no fields about 15–30% faster (thanks to @g4lb)
 - ReST: Read a line of only `::`, which opens a literal block, as text, not as a field with no name (thanks to @FullerPing)
+- ReST, Epydoc: Keep the indents of a field's description that starts on the line below its head, such as those of a code block (thanks to @ardazeybek-dev)
 - Google: Parse union return and yield types such as `dict[str, int] | None` (thanks to @binggao1230)
 - Google: Parse param types without slow regex backtracking (thanks to @akshitkhokhani)
 - Google: Parse docstrings that open with a section title (thanks to @HardMax71)

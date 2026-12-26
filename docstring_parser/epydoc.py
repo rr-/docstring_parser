@@ -16,7 +16,7 @@ from ._compose import (
     written_type,
 )
 from ._fields import ParamTypes, ReturnTypes, assign_types
-from ._lines import Lines, dedent
+from ._lines import Lines, item_description
 from ._sections import ParserCache, SectionSpec, apply
 from ._text import (
     append_loose,
@@ -40,6 +40,7 @@ from .common import (
     ParseResult,
     Problem,
     RenderingStyle,
+    continuation_indented,
     excerpt,
 )
 
@@ -204,12 +205,7 @@ class Parser(BaseParser):
                     continue
                 generator = is_generator
 
-            desc = chunk[header.end() :].strip()
-            if "\n" in desc:
-                first_line, rest = desc.split("\n", 1)
-                # Dedent every continuation line alike, keeping blank lines
-                # and indents relative to each other, as ReST does.
-                desc = first_line + "\n" + dedent(rest)
+            desc = item_description(chunk[header.end() :]).strip()
 
             if key in _TYPE_FIELDS:
                 if base == "param" and not desc:
@@ -382,7 +378,11 @@ def compose(
             return ""
 
         if rendering_style == RenderingStyle.EXPANDED or (
-            rendering_style == RenderingStyle.CLEAN and not is_type
+            not is_type
+            and (
+                rendering_style == RenderingStyle.CLEAN
+                or continuation_indented(desc)
+            )
         ):
             (first, *rest) = desc.split("\n")
             return hang("\n" + indent + first, rest, indent)
