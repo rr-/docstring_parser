@@ -14,9 +14,10 @@ blank_after_short_description: False
 blank_after_long_description: False
 style: google
 - DocstringReturns
-  description: '`dict[str, Any]`: Dictionary of all the attributes that make up this configuration instance,'
+  description: 'Dictionary of all the attributes that make up this configuration instance,'
   kind: returns
   key: 'returns'
+  type_name: '`dict[str, Any]`'
   is_generator: False
 === detect
 google

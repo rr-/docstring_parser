@@ -393,6 +393,40 @@ def test_short_return_type(head: str, type_name: str) -> None:
     assert docstring.returns.description == "The result."
 
 
+@pytest.mark.parametrize(
+    "section, head",
+    [
+        ("Returns", "`dict[str, Any]`"),
+        ("Returns", "`list[dict[str, Any]]`"),
+        ("Yields", "``tuple[int, str]``"),
+        ("Returns", "`dict[str, list[tuple[int, str]]]`"),
+    ],
+)
+def test_return_type_with_backticks(section: str, head: str) -> None:
+    """A backtick-wrapped generic is the type, including its markup."""
+    docstring = parse(f"Short.\n\n{section}:\n    {head}: The result.")
+    assert len(docstring.meta) == 1
+    assert docstring.meta[0].type_name == head
+    assert docstring.meta[0].description == "The result."
+    assert repr(parse(compose(docstring)).meta) == repr(docstring.meta)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "A `dict[str, Any]`: The result.",
+        "`list[str] or [None]`: The result.",
+        "`list[str]` or `None`: The result.",
+    ],
+)
+def test_backticks_around_more_than_a_generic_are_no_type(text: str) -> None:
+    """Backticks that hold more than one generic do not make a type."""
+    docstring = parse(f"Short.\n\nReturns:\n    {text}")
+    assert docstring.returns is not None
+    assert docstring.returns.type_name is None
+    assert docstring.returns.description == text
+
+
 @pytest.mark.parametrize("head", ["The value", "A list of str"])
 def test_sentence_before_return_colon_is_no_type(head: str) -> None:
     """Test that a sentence before a return's colon is its description."""
