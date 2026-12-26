@@ -1,0 +1,23 @@
+# Test that empty return type fields do not conflict with a yield.
+=== input
+Short.
+
+@rtype:
+@yield: A value.
+@returntype:
+=== parse epydoc
+short_description: 'Short.'
+blank_after_short_description: True
+blank_after_long_description: False
+style: epydoc
+- DocstringReturns
+  description: 'A value.'
+  kind: yields
+  key: 'yield'
+  is_generator: True
+=== detect
+epydoc
+=== compose epydoc
+Short.
+
+@yield: A value.
