@@ -148,6 +148,7 @@
 - Epydoc: Read fields with a dotted name, such as `@raise urllib.error.HTTPError:` (thanks to @Kelpy2004)
 - Epydoc: Compose the type of a return or yield without a description as `@rtype:` or `@ytype:` (thanks to @Kelpy2004)
 - Epydoc: Keep an empty `@param` or `@ivar` field that has a type (thanks to @Kelpy2004)
+- Epydoc: Ignore empty type fields when checking for mixed returns and yields
 - ReST, Numpydoc: Read text after the fields as the description when there is none
 - ReST, Epydoc: Compose each param with its kind's field, such as `:keyword:` or `@ivar`
 - ReST, Epydoc: Give each of a name's repeated type fields to its next item
