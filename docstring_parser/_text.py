@@ -196,8 +196,31 @@ _DEFAULT_PART = re.compile(
     r"defaults?(?:\s*[=:]\s*|\s+(?:is\s+|to\s+)?)(?P<value>\S.*)",
     flags=re.I | re.S,
 )
-# The mark written after the type without a comma, as in ``int (optional)``.
-_OPTIONAL_SUFFIX = re.compile(r"\s*\(optional\)$", flags=re.I)
+# Marks in parentheses after the type or another mark, as in
+# ``int (optional)`` or ``optional (default=1)``.
+_MARKS_SUFFIX = re.compile(
+    r"\((?P<marks>(?:optional|default)(?:[^()]|\([^()]*\))*)\)$",
+    flags=re.I,
+)
+
+
+def _type_parts(type_name: str) -> T.List[str]:
+    """Split a type on its commas, and off it the marks in parentheses."""
+    parts = []
+    for part in _split_commas(type_name):
+        part = part.strip()
+        suffix = _MARKS_SUFFIX.search(part)
+        if suffix is not None:
+            marks = [m.strip() for m in _split_commas(suffix.group("marks"))]
+            if all(
+                _OPTIONAL.fullmatch(m) or _DEFAULT_PART.fullmatch(m)
+                for m in marks
+            ):
+                parts.append(part[: suffix.start()].rstrip())
+                parts.extend(marks)
+                continue
+        parts.append(part)
+    return parts
 
 
 def _strip_backticks(value: str) -> str:
@@ -215,12 +238,13 @@ def type_spec(type_name: T.Optional[str]) -> TypeSpec:
 
     The type is split on the commas outside brackets and quotes:
 
-    - A part ``optional``, in any case or emphasized as ``*optional*``, a
-      part ending in ``(optional)`` and a part ending in ``?`` mark the
-      param optional.
+    - A part ``optional``, in any case or emphasized as ``*optional*``, and
+      a part ending in ``?`` mark the param optional.
     - A part ``default 1``, ``default=1``, ``default: 1``, ``default is
       1``, ``defaults to 1`` or ``defaults 1`` gives the default, without
       backticks around it, and makes the param optional too.
+    - Both marks may be in parentheses at the end of a part, as in ``int
+      (optional)`` or ``int, optional (default=1)``.
     - The other parts are the type, with each run of whitespace made one
       space, unless the part quotes text.
 
@@ -231,8 +255,7 @@ def type_spec(type_name: T.Optional[str]) -> TypeSpec:
     is_optional = False
     default = None
     kept = []
-    for part in _split_commas(type_name):
-        part = part.strip()
+    for part in _type_parts(type_name):
         if _OPTIONAL.fullmatch(part):
             is_optional = True
             continue
@@ -241,10 +264,6 @@ def type_spec(type_name: T.Optional[str]) -> TypeSpec:
             is_optional = True
             default = _strip_backticks(match.group("value").strip())
             continue
-        suffix = _OPTIONAL_SUFFIX.search(part)
-        if suffix is not None:
-            is_optional = True
-            part = part[: suffix.start()]
         if part.endswith("?"):
             is_optional = True
             part = part[:-1].rstrip()
