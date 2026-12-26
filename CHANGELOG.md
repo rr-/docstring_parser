@@ -38,12 +38,12 @@
 - General: Give `ParseError` all the docstring's `problems` and the partial `result`
 - General: Show only the fields that are set in a docstring's or meta's `repr()`
 - General: Read optional marks and defaults in types by one rule in every style
-- General: Keep escaped quotes in parameter types when splitting off optional marks and defaults
+- General: Keep escaped quotes in parameter types when splitting off optional marks and defaults (thanks to @anticipate218)
 - General: Take a default stated in a param's description, and make the param optional
 - General: Keep a default with a signed exponent, such as `1e-5`, whole when read from a description
-- General: Stop reading a word of a sentence as a default, as in `Defaults to the` at the end of a line or `the default is used`
-- General: Stop reading part of a number or name as a default, as in `Defaults to 0.5 seconds`
-- General: Read marks in parentheses in a type, as in `int, optional (default=3)`
+- General: Stop reading a word of a sentence as a default, as in `Defaults to the` at the end of a line or `the default is used` (thanks to @noegng)
+- General: Stop reading part of a number or name as a default, as in `Defaults to 0.5 seconds` (thanks to @tm-droid)
+- General: Read marks in parentheses in a type, as in `int, optional (default=3)` (thanks to @tm-droid)
 - General: Add `raw_type_name` to params, the type as written
 - General: Keep class attributes named like a param in `parse_from_object()`
 - General: Handle built-ins and a non-string `__doc__` in `parse_from_object()` without raising
@@ -56,7 +56,7 @@
 - General: Make each run of whitespace in a type one space
 - General: Clean attribute docstrings in `parse_from_object()` as other docstrings
 - General: Add `BEHAVIOR.md`, on what the output promises, and `MIGRATING.md`, on each breaking change
-- General: Combine raises, warns and text sections separately in `combine_docstrings()`, so that one no longer replaces another
+- General: Combine raises, warns and text sections separately in `combine_docstrings()`, so that one no longer replaces another (thanks to @Kelpy2004)
 - ReST: Stop the last field from absorbing text after the field list (thanks to @apoorvdarshan)
 - ReST: Raise `ParseError`, not `IndexError`, for a field with no name
 - ReST: Indent compact continuation lines so a leading role isn't read as a field
@@ -81,8 +81,8 @@
 - ReST: Ignore an empty `:rtype:` or `:ytype:` instead of giving an empty type
 - ReST: Compose an empty `:return:` field typed by `:rtype:` instead of dropping it
 - ReST: Compose a return's type as `:rtype:` or `:ytype:`, not in the head of `:returns:`, which Sphinx rejects; `rest.compose(..., return_type_style=ReturnTypeStyle.INLINE)` keeps the old form
-- ReST: Parse short docstrings with no fields about 15–30% faster
-- ReST: Read a line of only `::`, which opens a literal block, as text, not as a field with no name
+- ReST: Parse short docstrings with no fields about 15–30% faster (thanks to @g4lb)
+- ReST: Read a line of only `::`, which opens a literal block, as text, not as a field with no name (thanks to @FullerPing)
 - Google: Parse union return and yield types such as `dict[str, int] | None` (thanks to @binggao1230)
 - Google: Parse param types without slow regex backtracking
 - Google: Parse docstrings that open with a section title (thanks to @HardMax71)
@@ -91,7 +91,7 @@
 - Google: Parse param types wrapped over three or more lines
 - Google: Join wrapped item heads with spaces instead of gluing words together
 - Google: End a param's type at its matching parenthesis
-- Google: Ignore brackets in quoted subscript values such as `Literal["):"]`
+- Google: Ignore brackets in quoted subscript values such as `Literal["):"]` (thanks to @Boulea7)
 - Google: Keep every section when a title appears twice
 - Google: Keep the words after a param's type, as in `x (int) more:`, as `extra`
 - Google: Keep text after a section in the long description
@@ -102,14 +102,14 @@
 - Google: Make a param optional when its type says `(optional)` or a default
 - Google: Read bare param names, unindented wrapped lines and colons in types
 - Google: Read a short return type, such as `list of str:`, as the type
-- Google: Read a `Returns:` description that starts with a URL as text
+- Google: Read a `Returns:` description that starts with a URL as text (thanks to @FullerPing)
 - Google: Read a return's `name (type): text` head as its name and type
 - Google: Drop spaces before an item's colon, as in `x : text`
 - Google: Read docblockr items, as in `x {int} -- text` and `int -- text`
 - Google: Keep a Sphinx role whole in a `Raises:` item, as in
-  `:class:\`KeyError\`: text`
-- Google: Do not read a URL at the start of a `Raises:` or `Warns:` item as a type
-- Google: Read a return type written with Sphinx roles, as in ``:class:`Foo`: text`` or ``list of :class:`Foo`: text``
+  `:class:\`KeyError\`: text` (thanks to @FullerPing)
+- Google: Do not read a URL at the start of a `Raises:` or `Warns:` item as a type (thanks to @vvvspec)
+- Google: Read a return type written with Sphinx roles, as in ``:class:`Foo`: text`` or ``list of :class:`Foo`: text`` (thanks to @tm-droid)
 - Google: Keep lines indented below the first line of a section such as `Examples` or `Note` (thanks to @menttii)
 - Numpydoc: Fix the type hint of `NumpydocParser`'s `sections` argument
 - Numpydoc: Compose sections such as See Also with their own titles
@@ -123,7 +123,7 @@
 - Numpydoc: Rebuild the default parser when a `DEFAULT_SECTIONS` title changes in place
 - Numpydoc: Compose raises written as ReST's `:raise:` or `:except:` instead of dropping them
 - Numpydoc: Keep indented text before a section's first item in the long description
-- Numpydoc: Read the items of a section indented as a whole, from its first item on, instead of moving them to the long description
+- Numpydoc: Read the items of a section indented as a whole, from its first item on, instead of moving them to the long description (thanks to @ardazeybek-dev)
 - Numpydoc: Split a `Raises` or `Warns` head such as `ValueError : if bad.` after its type
 - Numpydoc: Compose sections and deprecations in the items' order
 - Numpydoc: Accept a title underline of `-` or `=` signs, at least 3 by default
@@ -131,7 +131,7 @@
 - Numpydoc: Keep text before a section's first item apart from the summary when read back
 - Numpydoc: Keep a return type that starts with a role, such as ``:class:`int` ``, whole
 - Numpydoc: Read `x :`, with nothing after the colon, as no type instead of an empty one
-- Numpydoc: Keep a return type with a colon inside backticks or brackets, such as `dict of {str: int}`, whole
+- Numpydoc: Keep a return type with a colon inside backticks or brackets, such as `dict of {str: int}`, whole (thanks to @JACKAUSTN)
 - Epydoc: Match fields only at line starts, and stop hanging on colonless headers (thanks to @akshitkhokhani)
 - Epydoc: Take a param's key and kind from its own field, not an earlier `@type`
 - Epydoc: Give a name described by two fields an item for each
@@ -143,9 +143,9 @@
 - Epydoc: Read `@deprecated` as a deprecation, and compose it with its version
 - Epydoc: Keep blank lines in a field's description
 - Epydoc: Read an empty `@type x:` as no type, and ignore an empty `@rtype:` or `@ytype:`, instead of giving an empty type
-- Epydoc: Read fields with a dotted name, such as `@raise urllib.error.HTTPError:`
-- Epydoc: Compose the type of a return or yield without a description as `@rtype:` or `@ytype:`
-- Epydoc: Keep an empty `@param` or `@ivar` field that has a type
+- Epydoc: Read fields with a dotted name, such as `@raise urllib.error.HTTPError:` (thanks to @Kelpy2004)
+- Epydoc: Compose the type of a return or yield without a description as `@rtype:` or `@ytype:` (thanks to @Kelpy2004)
+- Epydoc: Keep an empty `@param` or `@ivar` field that has a type (thanks to @Kelpy2004)
 - ReST, Numpydoc: Read text after the fields as the description when there is none
 - ReST, Epydoc: Compose each param with its kind's field, such as `:keyword:` or `@ivar`
 - ReST, Epydoc: Give each of a name's repeated type fields to its next item
