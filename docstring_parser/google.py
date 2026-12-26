@@ -23,7 +23,7 @@ from ._directives import (
     directive_pattern,
     lead_directive,
 )
-from ._lines import Lines, dedent
+from ._lines import Lines, dedent, item_description
 from ._sections import Layout, ParserCache, SectionSpec, apply
 from ._text import (
     EXCEPTION_TYPE,
@@ -581,26 +581,6 @@ def _bare_param(section: Section, text: str) -> T.Optional[DocstringMeta]:
     return _multi_meta(section, head, dedent(rest).strip("\n"))
 
 
-def _item_description(desc: str) -> str:
-    """Tidy the description after an item's head, on its line and the
-    lines below."""
-    if not desc:
-        return desc
-    # The spaces after the head set the description off.
-    desc = desc.lstrip(" \t")
-    if "\n" in desc:
-        # Dedent every continuation line alike. cleandoc would strip the
-        # first of them entirely and lose its indent relative to the rest.
-        first_line, rest = desc.split("\n", 1)
-        # A first line of only whitespace is blank, as the others.
-        if not first_line.strip():
-            first_line = ""
-        desc = first_line + "\n" + dedent(rest)
-    elif not desc.strip():
-        desc = ""
-    return desc.strip("\n")
-
-
 def _multi_meta(section: Section, before: str, desc: str) -> DocstringMeta:
     kind = _section_kind(section)
     if kind in PARAM_KINDS:
@@ -733,12 +713,12 @@ class Parser(BaseParser):
             docblockr = _docblockr_head(kind, text)
             if docblockr is not None:
                 head, desc = docblockr
-                return _multi_meta(section, head, _item_description(desc))
+                return _multi_meta(section, head, item_description(desc))
             if kind in RETURNS_KINDS:
                 colon = _role_type_colon(text)
                 if colon >= 0:
                     head, desc = text[:colon].strip(), text[colon + 1 :]
-                    return _multi_meta(section, head, _item_description(desc))
+                    return _multi_meta(section, head, item_description(desc))
 
         if (
             section.type == SectionType.SINGULAR_OR_MULTIPLE
@@ -792,7 +772,7 @@ class Parser(BaseParser):
         # Spaces before the colon, as in ``x : text``, set it off.
         before = before.rstrip()
 
-        return _multi_meta(section, before, _item_description(desc))
+        return _multi_meta(section, before, item_description(desc))
 
     def add_section(self, section: T.Union[Section, SectionSpec]):
         """Add or replace a section.

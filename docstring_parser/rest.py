@@ -23,7 +23,7 @@ from ._directives import (
     lead_directive,
 )
 from ._fields import AFTER_ALL, ParamTypes, ReturnTypes, assign_types
-from ._lines import Lines, dedent
+from ._lines import Lines, dedent, item_description
 from ._sections import ParserCache, SectionSpec, apply
 from ._text import (
     append_loose,
@@ -448,13 +448,7 @@ class Parser(BaseParser):
                 loose_chunks.append(chunk)
                 after_item = False
                 continue
-            desc = desc_chunk.strip()
-
-            if "\n" in desc:
-                # Dedent every continuation line alike, keeping blank lines and
-                # indents relative to each other, as Google does.
-                first_line, rest = desc.split("\n", 1)
-                desc = first_line + "\n" + dedent(rest)
+            desc = item_description(desc_chunk).strip()
 
             # Add special handling for :type a: typename
             if len(args) == 2 and args[0] in ("type", "vartype"):

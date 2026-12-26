@@ -83,6 +83,26 @@ def dedent(text: str) -> str:
     return "\n".join(line[cut:] if line.strip() else "" for line in lines)
 
 
+def item_description(desc: str) -> str:
+    """Tidy the description after the head of an item or a field, on its
+    line and the lines below."""
+    if not desc:
+        return desc
+    # The spaces after the head set the description off.
+    desc = desc.lstrip(" \t")
+    if "\n" in desc:
+        # Dedent every continuation line alike. cleandoc would strip the
+        # first of them entirely and lose its indent relative to the rest.
+        first_line, rest = desc.split("\n", 1)
+        # A first line of only whitespace is blank, as the others.
+        if not first_line.strip():
+            first_line = ""
+        desc = first_line + "\n" + dedent(rest)
+    elif not desc.strip():
+        desc = ""
+    return desc.strip("\n")
+
+
 def cleandoc(text: str) -> str:
     """Dedent a docstring as ``inspect.cleandoc`` did before Python 3.13.
 

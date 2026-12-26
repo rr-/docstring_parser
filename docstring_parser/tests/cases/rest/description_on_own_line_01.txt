@@ -1,0 +1,28 @@
+# Test that a description on its own line keeps the indents below it.
+=== input
+Short.
+
+:param x:
+    The code::
+
+        a = 1
+
+    and a list:
+      - b
+=== parse rest
+short_description: 'Short.'
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringParam
+  description: |
+    The code::
+    
+        a = 1
+    
+    and a list:
+      - b
+  kind: param
+  key: 'param'
+  arg_name: 'x'
+  is_optional: False
