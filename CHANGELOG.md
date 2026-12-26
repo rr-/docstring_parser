@@ -18,13 +18,13 @@
 - General: Auto-detect docstrings with no fields or sections about 47% faster
 - General: Raise `ValueError`, not `KeyError`, from `compose()` when no style is known
 - General: Stop `combine_docstrings` from taking a same-named attribute as a param
-- General: Apply every `exclude` type in `combine_docstrings`, params too, on each use
-- General: Leave nested class attributes out of `parse_from_object()`
-- General: Read attribute docs in `parse_from_object()` from a class holding a less indented string
-- General: Prefer the wrapper's params in `combine_docstrings`, then the rightmost source's
-- General: Keep `*args` and `**kwargs` documented in `combine_docstrings`
-- General: Keep documented attributes in `combine_docstrings`
-- General: Keep documented received values in `combine_docstrings`
+- General: Apply every `exclude` type in `combine_docstrings`, params too, on each use (thanks to @Aschenbath)
+- General: Leave nested class attributes out of `parse_from_object()` (thanks to @Aschenbath)
+- General: Read attribute docs in `parse_from_object()` from a class holding a less indented string (thanks to @1AbdullahButt)
+- General: Prefer the wrapper's params in `combine_docstrings`, then the rightmost source's (thanks to @Aschenbath)
+- General: Keep `*args` and `**kwargs` documented in `combine_docstrings` (thanks to @Aschenbath)
+- General: Keep documented attributes in `combine_docstrings` (thanks to @1AbdullahButt)
+- General: Keep documented received values in `combine_docstrings` (thanks to @youdie006)
 - General: Give every meta a `kind` that tells what it documents
 - General: Compose items by `kind`, so hand-made metas may need `kind=`
 - General: Add `docstring_parser.sections`, whose `SectionSpec` declares sections for any style
@@ -40,7 +40,7 @@
 - General: Read optional marks and defaults in types by one rule in every style
 - General: Keep escaped quotes in parameter types when splitting off optional marks and defaults (thanks to @anticipate218)
 - General: Take a default stated in a param's description, and make the param optional
-- General: Keep a default with a signed exponent, such as `1e-5`, whole when read from a description
+- General: Keep a default with a signed exponent, such as `1e-5`, whole when read from a description (thanks to @lw-liuwang)
 - General: Stop reading a word of a sentence as a default, as in `Defaults to the` at the end of a line or `the default is used` (thanks to @noegng)
 - General: Stop reading part of a number or name as a default, as in `Defaults to 0.5 seconds` (thanks to @tm-droid)
 - General: Read marks in parentheses in a type, as in `int, optional (default=3)` (thanks to @tm-droid)
@@ -84,7 +84,7 @@
 - ReST: Parse short docstrings with no fields about 15–30% faster (thanks to @g4lb)
 - ReST: Read a line of only `::`, which opens a literal block, as text, not as a field with no name (thanks to @FullerPing)
 - Google: Parse union return and yield types such as `dict[str, int] | None` (thanks to @binggao1230)
-- Google: Parse param types without slow regex backtracking
+- Google: Parse param types without slow regex backtracking (thanks to @akshitkhokhani)
 - Google: Parse docstrings that open with a section title (thanks to @HardMax71)
 - Google: Compose an untyped return without a colon that grew each round trip
 - Google: Keep relative indents and blank lines in descriptions
@@ -130,7 +130,7 @@
 - Numpydoc: Report a short underline as `bad-underline`; set `min_underline` or `exact_underline`
 - Numpydoc: Keep text before a section's first item apart from the summary when read back
 - Numpydoc: Keep a return type that starts with a role, such as ``:class:`int` ``, whole
-- Numpydoc: Read `x :`, with nothing after the colon, as no type instead of an empty one
+- Numpydoc: Read `x :`, with nothing after the colon, as no type instead of an empty one (thanks to @mdemrc)
 - Numpydoc: Keep a return type with a colon inside backticks or brackets, such as `dict of {str: int}`, whole (thanks to @JACKAUSTN)
 - Epydoc: Match fields only at line starts, and stop hanging on colonless headers (thanks to @akshitkhokhani)
 - Epydoc: Take a param's key and kind from its own field, not an earlier `@type`
@@ -142,7 +142,7 @@
 - Epydoc: Compose type fields and field names, such as `@arg`, that read back
 - Epydoc: Read `@deprecated` as a deprecation, and compose it with its version
 - Epydoc: Keep blank lines in a field's description
-- Epydoc: Read an empty `@type x:` as no type, and ignore an empty `@rtype:` or `@ytype:`, instead of giving an empty type
+- Epydoc: Read an empty `@type x:` as no type, and ignore an empty `@rtype:` or `@ytype:`, instead of giving an empty type (thanks to @mdemrc)
 - Epydoc: Read fields with a dotted name, such as `@raise urllib.error.HTTPError:` (thanks to @Kelpy2004)
 - Epydoc: Compose the type of a return or yield without a description as `@rtype:` or `@ytype:` (thanks to @Kelpy2004)
 - Epydoc: Keep an empty `@param` or `@ivar` field that has a type (thanks to @Kelpy2004)
