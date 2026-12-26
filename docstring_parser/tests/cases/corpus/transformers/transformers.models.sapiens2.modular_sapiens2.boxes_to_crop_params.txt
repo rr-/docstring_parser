@@ -58,12 +58,13 @@ style: google
   raw_type_name: '`float`, *optional*, defaults to `1.25`'
 - DocstringReturns
   description: |
-    `tuple[torch.Tensor, torch.Tensor]`: A pair `(center, scale)` where `center` has shape
+    A pair `(center, scale)` where `center` has shape
     `(..., 2)` with (x, y) in input-image pixel coordinates, and `scale` has shape `(..., 2)`
     with (width, height) in input-image pixels representing the dimensions of the padded,
     aspect-ratio-corrected crop window.
   kind: returns
   key: 'returns'
+  type_name: '`tuple[torch.Tensor, torch.Tensor]`'
   is_generator: False
 === detect
 google
@@ -83,6 +84,6 @@ Args:
 
 Returns:
     `tuple[torch.Tensor, torch.Tensor]`: A pair `(center, scale)` where `center` has shape
-    `(..., 2)` with (x, y) in input-image pixel coordinates, and `scale` has shape `(..., 2)`
-    with (width, height) in input-image pixels representing the dimensions of the padded,
-    aspect-ratio-corrected crop window.
+        `(..., 2)` with (x, y) in input-image pixel coordinates, and `scale` has shape `(..., 2)`
+        with (width, height) in input-image pixels representing the dimensions of the padded,
+        aspect-ratio-corrected crop window.

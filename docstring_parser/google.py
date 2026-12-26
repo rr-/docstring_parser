@@ -90,7 +90,12 @@ GOOGLE_ARG_DESC_REGEX = re.compile(r".*\. Defaults to (.+)\.")
 MULTIPLE_PATTERN = re.compile(
     r"(\s*[^:\s]+:(?!//))|"  # simple word:, but not a URL
     r"([^:]*\]:.*)|"  # name[type]:
-    r"(\s*\w+(?:\s*\|\s*\w+)+:)"  # word | word | ... :  (PEP 604 union)
+    r"(\s*\w+(?:\s*\|\s*\w+)+:)|"  # word | word | ... :  (PEP 604 union)
+    # A generic wrapped in one or two backticks, as in `dict[str, Any]`:
+    r"(?P<ticks>`{1,2})[A-Za-z_][\w.]*"
+    # whose subscript, up to three levels deep, closes at the backticks:
+    r"\[(?:[^`\[\]\n]|\[(?:[^`\[\]\n]|\[[^`\[\]\n]*\])*\])*\]"
+    r"(?P=ticks)[ \t]*:(?!//)"
 )
 
 # A return's type of two or three words before a colon, joined by ``of``,

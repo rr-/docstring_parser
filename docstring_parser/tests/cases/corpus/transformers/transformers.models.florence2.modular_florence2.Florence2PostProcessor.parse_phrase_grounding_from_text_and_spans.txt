@@ -32,9 +32,10 @@ style: google
   type_name: '`tuple[int, int]`'
   is_optional: False
 - DocstringReturns
-  description: "`list[dict[str, Any]]`: list of instances with 'bbox' and 'cat_name'."
+  description: "list of instances with 'bbox' and 'cat_name'."
   kind: returns
   key: 'returns'
+  type_name: '`list[dict[str, Any]]`'
   is_generator: False
 === detect
 google
