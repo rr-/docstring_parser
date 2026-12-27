@@ -274,6 +274,16 @@
         
 
         
+            <div class="itemName"><code><a href="#_is_name" class="internal-link" title="docstring_parser._text._is_name">_is<wbr></wbr>_name</a></code>
+            </div>
+        
+
+    </li><li class="private">
+        
+        
+        
+
+        
             <div class="itemName"><code><a href="#_split_commas" class="internal-link" title="docstring_parser._text._split_commas">_split<wbr></wbr>_commas</a></code>
             </div>
         
@@ -424,6 +434,16 @@
 
         
             <div class="itemName"><code><a href="#_NAMES" class="internal-link" title="docstring_parser._text._NAMES">_NAMES</a></code>
+            </div>
+        
+
+    </li><li class="private">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="#_ONE_NAME" class="internal-link" title="docstring_parser._text._ONE_NAME">_ONE<wbr></wbr>_NAME</a></code>
             </div>
         
 
@@ -871,7 +891,7 @@
         </div>
 
         <div class="extrasDocstring">
-          <a href="https://github.com/rr-/docstring_parser/tree/c82b54aff9baa5e6a83e550945d7ccb91588e095/docstring_parser/_text.py" class="sourceLink">(source)</a>
+          <a href="https://github.com/rr-/docstring_parser/tree/4f68ddf7be70d810bc8cd54c7a1528525388b172/docstring_parser/_text.py" class="sourceLink">(source)</a>
         </div>
 
         <div class="moduleDocstring">
@@ -975,6 +995,11 @@
   </tr><tr class="function private">
     
     <td>Function</td>
+    <td><code><a href="#_is_name" class="internal-link" title="docstring_parser._text._is_name">_is<wbr></wbr>_name</a></code></td>
+    <td>Tell whether one part of an item head is a name, by the ASCII pattern or as a Python identifier, so <tt class="rst-docutils rst-literal">α</tt> and <tt class="rst-docutils rst-literal">x²</tt> both count.</td>
+  </tr><tr class="function private">
+    
+    <td>Function</td>
     <td><code><a href="#_split_commas" class="internal-link" title="docstring_parser._text._split_commas">_split<wbr></wbr>_commas</a></code></td>
     <td>Split a type on the commas outside brackets and quotes.</td>
   </tr><tr class="function private">
@@ -1030,6 +1055,11 @@
   </tr><tr class="constant private">
     
     <td>Constant</td>
+    <td><code><a href="#_ONE_NAME" class="internal-link" title="docstring_parser._text._ONE_NAME">_ONE<wbr></wbr>_NAME</a></code></td>
+    <td><span class="rst-undocumented">Undocumented</span></td>
+  </tr><tr class="constant private">
+    
+    <td>Constant</td>
     <td><code><a href="#_OPTIONAL" class="internal-link" title="docstring_parser._text._OPTIONAL">_OPTIONAL</a></code></td>
     <td><span class="rst-undocumented">Undocumented</span></td>
   </tr><tr class="constant private">
@@ -1063,7 +1093,7 @@
     
     
     <span class="py-keyword">def</span>&#160;<span class="py-defname">append_loose</span><span class="function-signature">(<span class="rst-sig-param">ret: <code>Docstring</code>, </span><span class="rst-sig-param">chunks: <code><a href="https://docs.python.org/3/library/typing.html#typing.Iterable" class="intersphinx-link">T.Iterable</a>[<wbr></wbr><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a>]</code>, </span><span class="rst-sig-param">blank_around: <code><a href="https://docs.python.org/3/builtins/functions.html#bool" class="intersphinx-link">bool</a></code></span>):</span>
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/c82b54aff9baa5e6a83e550945d7ccb91588e095/docstring_parser/_text.py#L104">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/4f68ddf7be70d810bc8cd54c7a1528525388b172/docstring_parser/_text.py#L117">
       
       (source)
     </a>
@@ -1090,7 +1120,7 @@
     
     
     <span class="py-keyword">def</span>&#160;<span class="py-defname">clean_str</span><span class="function-signature">(<span class="rst-sig-param">string: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a></code></span>) -&gt; <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a> | <a href="https://docs.python.org/3/builtins/constants.html#None" class="intersphinx-link">None</a></code>:</span>
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/c82b54aff9baa5e6a83e550945d7ccb91588e095/docstring_parser/_text.py#L10">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/4f68ddf7be70d810bc8cd54c7a1528525388b172/docstring_parser/_text.py#L10">
       
       (source)
     </a>
@@ -1117,7 +1147,7 @@
     
     
     <span class="py-keyword">def</span>&#160;<span class="py-defname">default_in</span><span class="function-signature">(<span class="rst-sig-param">description: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a> | <a href="https://docs.python.org/3/builtins/constants.html#None" class="intersphinx-link">None</a></code></span>) -&gt; <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a> | <a href="https://docs.python.org/3/builtins/constants.html#None" class="intersphinx-link">None</a></code>:</span>
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/c82b54aff9baa5e6a83e550945d7ccb91588e095/docstring_parser/_text.py#L307">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/4f68ddf7be70d810bc8cd54c7a1528525388b172/docstring_parser/_text.py#L320">
       
       (source)
     </a>
@@ -1144,7 +1174,7 @@
     
     
     <span class="py-keyword">def</span>&#160;<span class="py-defname">leading_deprecation</span><span class="function-signature">(<span class="rst-sig-param">docstring: <code>Docstring</code></span>) -&gt; <code>DocstringDeprecated | <a href="https://docs.python.org/3/builtins/constants.html#None" class="intersphinx-link">None</a></code>:</span>
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/c82b54aff9baa5e6a83e550945d7ccb91588e095/docstring_parser/_text.py#L84">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/4f68ddf7be70d810bc8cd54c7a1528525388b172/docstring_parser/_text.py#L97">
       
       (source)
     </a>
@@ -1177,7 +1207,7 @@ back as the directive's body.</p>
     
     
     <span class="py-keyword">def</span>&#160;<span class="py-defname">param_spec</span><span class="function-signature">(<span class="rst-sig-param">type_name: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a> | <a href="https://docs.python.org/3/builtins/constants.html#None" class="intersphinx-link">None</a></code>, </span><span class="rst-sig-param">description: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a> | <a href="https://docs.python.org/3/builtins/constants.html#None" class="intersphinx-link">None</a></code></span>) -&gt; <code><a href="docstring_parser._text.TypeSpec.html" class="internal-link" title="docstring_parser._text.TypeSpec">TypeSpec</a></code>:</span>
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/c82b54aff9baa5e6a83e550945d7ccb91588e095/docstring_parser/_text.py#L317">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/4f68ddf7be70d810bc8cd54c7a1528525388b172/docstring_parser/_text.py#L330">
       
       (source)
     </a>
@@ -1205,7 +1235,7 @@ its description. A param with a default is optional.</p></div>
     
     
     <span class="py-keyword">def</span>&#160;<span class="py-defname">renamed</span><span class="function-signature">(<span class="rst-sig-param">param: <code>DocstringParam</code>, </span><span class="rst-sig-param">name: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a></code></span>) -&gt; <code>DocstringParam</code>:</span>
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/c82b54aff9baa5e6a83e550945d7ccb91588e095/docstring_parser/_text.py#L39">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/4f68ddf7be70d810bc8cd54c7a1528525388b172/docstring_parser/_text.py#L52">
       
       (source)
     </a>
@@ -1232,7 +1262,7 @@ its description. A param with a default is optional.</p></div>
     
     
     <span class="py-keyword">def</span>&#160;<span class="py-defname">split_description</span><span class="function-signature">(<span class="rst-sig-param">ret: <code>Docstring</code>, </span><span class="rst-sig-param">text: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a></code></span>):</span>
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/c82b54aff9baa5e6a83e550945d7ccb91588e095/docstring_parser/_text.py#L51">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/4f68ddf7be70d810bc8cd54c7a1528525388b172/docstring_parser/_text.py#L64">
       
       (source)
     </a>
@@ -1265,7 +1295,7 @@ lose.</p>
     
     
     <span class="py-keyword">def</span>&#160;<span class="py-defname">split_examples</span><span class="function-signature">(<span class="rst-sig-param">text: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a></code></span>) -&gt; <code><a href="https://docs.python.org/3/builtins/stdtypes.html#list" class="intersphinx-link">list</a>[<wbr></wbr><a href="docstring_parser._text.Example.html" class="internal-link" title="docstring_parser._text.Example">Example</a>]</code>:</span>
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/c82b54aff9baa5e6a83e550945d7ccb91588e095/docstring_parser/_text.py#L349">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/4f68ddf7be70d810bc8cd54c7a1528525388b172/docstring_parser/_text.py#L362">
       
       (source)
     </a>
@@ -1297,7 +1327,7 @@ snippet is an example of its own, with no snippet.</p>
     
     
     <span class="py-keyword">def</span>&#160;<span class="py-defname">split_names</span><span class="function-signature">(<span class="rst-sig-param">name: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a> | <a href="https://docs.python.org/3/builtins/constants.html#None" class="intersphinx-link">None</a></code></span>) -&gt; <code><a href="https://docs.python.org/3/builtins/stdtypes.html#list" class="intersphinx-link">list</a>[<wbr></wbr><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a>] | <a href="https://docs.python.org/3/builtins/constants.html#None" class="intersphinx-link">None</a></code>:</span>
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/c82b54aff9baa5e6a83e550945d7ccb91588e095/docstring_parser/_text.py#L22">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/4f68ddf7be70d810bc8cd54c7a1528525388b172/docstring_parser/_text.py#L32">
       
       (source)
     </a>
@@ -1325,7 +1355,7 @@ that does not.</p></div>
     
     
     <span class="py-keyword">def</span>&#160;<span class="py-defname">type_spec</span><span class="function-signature">(<span class="rst-sig-param">type_name: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a> | <a href="https://docs.python.org/3/builtins/constants.html#None" class="intersphinx-link">None</a></code></span>) -&gt; <code><a href="docstring_parser._text.TypeSpec.html" class="internal-link" title="docstring_parser._text.TypeSpec">TypeSpec</a></code>:</span>
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/c82b54aff9baa5e6a83e550945d7ccb91588e095/docstring_parser/_text.py#L236">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/4f68ddf7be70d810bc8cd54c7a1528525388b172/docstring_parser/_text.py#L249">
       
       (source)
     </a>
@@ -1366,7 +1396,7 @@ space, unless the part quotes text.</li>
     
     
     <span class="py-keyword">def</span>&#160;<span class="py-defname">unescape</span><span class="function-signature">(<span class="rst-sig-param">name: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a></code></span>) -&gt; <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a></code>:</span>
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/c82b54aff9baa5e6a83e550945d7ccb91588e095/docstring_parser/_text.py#L33">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/4f68ddf7be70d810bc8cd54c7a1528525388b172/docstring_parser/_text.py#L46">
       
       (source)
     </a>
@@ -1393,7 +1423,7 @@ space, unless the part quotes text.</li>
   <div class="functionHeader">
     
     <span class="py-defname">DEFAULT_IN_DESCRIPTION</span> =
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/c82b54aff9baa5e6a83e550945d7ccb91588e095/docstring_parser/_text.py#L289">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/4f68ddf7be70d810bc8cd54c7a1528525388b172/docstring_parser/_text.py#L302">
       
       (source)
     </a>
@@ -1426,7 +1456,7 @@ en<span class="rst-re-op">|</span>unless<span class="rst-re-group">)</span>\b<sp
   <div class="functionHeader">
     
     <span class="py-defname">DEFAULT_REGEX</span> =
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/c82b54aff9baa5e6a83e550945d7ccb91588e095/docstring_parser/_text.py#L146">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/4f68ddf7be70d810bc8cd54c7a1528525388b172/docstring_parser/_text.py#L159">
       
       (source)
     </a>
@@ -1454,7 +1484,7 @@ en<span class="rst-re-op">|</span>unless<span class="rst-re-group">)</span>\b<sp
   <div class="functionHeader">
     
     <span class="py-defname">EXCEPTION_TYPE</span>: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a></code> =
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/c82b54aff9baa5e6a83e550945d7ccb91588e095/docstring_parser/_text.py#L136">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/4f68ddf7be70d810bc8cd54c7a1528525388b172/docstring_parser/_text.py#L149">
       
       (source)
     </a>
@@ -1481,7 +1511,7 @@ en<span class="rst-re-op">|</span>unless<span class="rst-re-group">)</span>\b<sp
   <div class="functionHeader">
     
     <span class="py-defname">OPTIONAL_REGEX</span> =
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/c82b54aff9baa5e6a83e550945d7ccb91588e095/docstring_parser/_text.py#L138">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/4f68ddf7be70d810bc8cd54c7a1528525388b172/docstring_parser/_text.py#L151">
       
       (source)
     </a>
@@ -1509,7 +1539,7 @@ en<span class="rst-re-op">|</span>unless<span class="rst-re-group">)</span>\b<sp
     
     
     <span class="py-keyword">def</span>&#160;<span class="py-defname">_intro</span><span class="function-signature">(<span class="rst-sig-param">lines: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#list" class="intersphinx-link">list</a>[<wbr></wbr><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a>]</code></span>) -&gt; <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a> | <a href="https://docs.python.org/3/builtins/constants.html#None" class="intersphinx-link">None</a></code>:</span>
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/c82b54aff9baa5e6a83e550945d7ccb91588e095/docstring_parser/_text.py#L343">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/4f68ddf7be70d810bc8cd54c7a1528525388b172/docstring_parser/_text.py#L356">
       
       (source)
     </a>
@@ -1526,6 +1556,34 @@ en<span class="rst-re-op">|</span>unless<span class="rst-re-group">)</span>\b<sp
 </div><div class="basefunction private">
   
   
+  <a name="docstring_parser._text._is_name">
+    
+  </a>
+  <a name="_is_name">
+    
+  </a>
+  <div class="functionHeader">
+    
+    
+    <span class="py-keyword">def</span>&#160;<span class="py-defname">_is_name</span><span class="function-signature">(<span class="rst-sig-param">item: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a></code></span>) -&gt; <code><a href="https://docs.python.org/3/builtins/functions.html#bool" class="intersphinx-link">bool</a></code>:</span>
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/4f68ddf7be70d810bc8cd54c7a1528525388b172/docstring_parser/_text.py#L23">
+      
+      (source)
+    </a>
+    <a class="headerLink" href="#_is_name" title="docstring_parser._text._is_name">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="docstring functionBody">
+    
+    <div><p>Tell whether one part of an item head is a name, by the ASCII
+pattern or as a Python identifier, so <tt class="rst-docutils rst-literal">α</tt> and <tt class="rst-docutils rst-literal">x²</tt> both count.</p></div>
+  </div>
+</div><div class="basefunction private">
+  
+  
   <a name="docstring_parser._text._split_commas">
     
   </a>
@@ -1536,7 +1594,7 @@ en<span class="rst-re-op">|</span>unless<span class="rst-re-group">)</span>\b<sp
     
     
     <span class="py-keyword">def</span>&#160;<span class="py-defname">_split_commas</span><span class="function-signature">(<span class="rst-sig-param">text: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a></code></span>) -&gt; <code><a href="https://docs.python.org/3/builtins/stdtypes.html#list" class="intersphinx-link">list</a>[<wbr></wbr><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a>]</code>:</span>
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/c82b54aff9baa5e6a83e550945d7ccb91588e095/docstring_parser/_text.py#L162">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/4f68ddf7be70d810bc8cd54c7a1528525388b172/docstring_parser/_text.py#L175">
       
       (source)
     </a>
@@ -1563,7 +1621,7 @@ en<span class="rst-re-op">|</span>unless<span class="rst-re-group">)</span>\b<sp
     
     
     <span class="py-keyword">def</span>&#160;<span class="py-defname">_strip_backticks</span><span class="function-signature">(<span class="rst-sig-param">value: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a></code></span>) -&gt; <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a></code>:</span>
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/c82b54aff9baa5e6a83e550945d7ccb91588e095/docstring_parser/_text.py#L226">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/4f68ddf7be70d810bc8cd54c7a1528525388b172/docstring_parser/_text.py#L239">
       
       (source)
     </a>
@@ -1590,7 +1648,7 @@ en<span class="rst-re-op">|</span>unless<span class="rst-re-group">)</span>\b<sp
     
     
     <span class="py-keyword">def</span>&#160;<span class="py-defname">_type_parts</span><span class="function-signature">(<span class="rst-sig-param">type_name: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a></code></span>) -&gt; <code><a href="https://docs.python.org/3/builtins/stdtypes.html#list" class="intersphinx-link">list</a>[<wbr></wbr><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a>]</code>:</span>
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/c82b54aff9baa5e6a83e550945d7ccb91588e095/docstring_parser/_text.py#L207">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/4f68ddf7be70d810bc8cd54c7a1528525388b172/docstring_parser/_text.py#L220">
       
       (source)
     </a>
@@ -1616,7 +1674,7 @@ en<span class="rst-re-op">|</span>unless<span class="rst-re-group">)</span>\b<sp
   <div class="functionHeader">
     
     <span class="py-defname">_CLOSING</span>: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#dict" class="intersphinx-link">dict</a>[<wbr></wbr><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a>, <wbr></wbr><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a>]</code> =
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/c82b54aff9baa5e6a83e550945d7ccb91588e095/docstring_parser/_text.py#L159">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/4f68ddf7be70d810bc8cd54c7a1528525388b172/docstring_parser/_text.py#L172">
       
       (source)
     </a>
@@ -1643,7 +1701,7 @@ en<span class="rst-re-op">|</span>unless<span class="rst-re-group">)</span>\b<sp
   <div class="functionHeader">
     
     <span class="py-defname">_DEFAULT_PART</span> =
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/c82b54aff9baa5e6a83e550945d7ccb91588e095/docstring_parser/_text.py#L195">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/4f68ddf7be70d810bc8cd54c7a1528525388b172/docstring_parser/_text.py#L208">
       
       (source)
     </a>
@@ -1671,7 +1729,7 @@ en<span class="rst-re-op">|</span>unless<span class="rst-re-group">)</span>\b<sp
   <div class="functionHeader">
     
     <span class="py-defname">_ESCAPE</span> =
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/c82b54aff9baa5e6a83e550945d7ccb91588e095/docstring_parser/_text.py#L30">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/4f68ddf7be70d810bc8cd54c7a1528525388b172/docstring_parser/_text.py#L43">
       
       (source)
     </a>
@@ -1699,7 +1757,7 @@ en<span class="rst-re-op">|</span>unless<span class="rst-re-group">)</span>\b<sp
   <div class="functionHeader">
     
     <span class="py-defname">_LOOSE_SPACE</span> =
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/c82b54aff9baa5e6a83e550945d7ccb91588e095/docstring_parser/_text.py#L232">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/4f68ddf7be70d810bc8cd54c7a1528525388b172/docstring_parser/_text.py#L245">
       
       (source)
     </a>
@@ -1726,7 +1784,7 @@ en<span class="rst-re-op">|</span>unless<span class="rst-re-group">)</span>\b<sp
   <div class="functionHeader">
     
     <span class="py-defname">_MARKS_SUFFIX</span> =
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/c82b54aff9baa5e6a83e550945d7ccb91588e095/docstring_parser/_text.py#L201">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/4f68ddf7be70d810bc8cd54c7a1528525388b172/docstring_parser/_text.py#L214">
       
       (source)
     </a>
@@ -1754,7 +1812,7 @@ en<span class="rst-re-op">|</span>unless<span class="rst-re-group">)</span>\b<sp
   <div class="functionHeader">
     
     <span class="py-defname">_NAME</span>: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a></code> =
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/c82b54aff9baa5e6a83e550945d7ccb91588e095/docstring_parser/_text.py#L17">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/4f68ddf7be70d810bc8cd54c7a1528525388b172/docstring_parser/_text.py#L17">
       
       (source)
     </a>
@@ -1781,7 +1839,7 @@ en<span class="rst-re-op">|</span>unless<span class="rst-re-group">)</span>\b<sp
   <div class="functionHeader">
     
     <span class="py-defname">_NAME_SEPARATOR</span> =
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/c82b54aff9baa5e6a83e550945d7ccb91588e095/docstring_parser/_text.py#L19">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/4f68ddf7be70d810bc8cd54c7a1528525388b172/docstring_parser/_text.py#L19">
       
       (source)
     </a>
@@ -1808,7 +1866,7 @@ en<span class="rst-re-op">|</span>unless<span class="rst-re-group">)</span>\b<sp
   <div class="functionHeader">
     
     <span class="py-defname">_NAMES</span> =
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/c82b54aff9baa5e6a83e550945d7ccb91588e095/docstring_parser/_text.py#L18">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/4f68ddf7be70d810bc8cd54c7a1528525388b172/docstring_parser/_text.py#L18">
       
       (source)
     </a>
@@ -1826,6 +1884,33 @@ en<span class="rst-re-op">|</span>unless<span class="rst-re-group">)</span>\b<sp
 </div><div class="baseconstant private">
   
   
+  <a name="docstring_parser._text._ONE_NAME">
+    
+  </a>
+  <a name="_ONE_NAME">
+    
+  </a>
+  <div class="functionHeader">
+    
+    <span class="py-defname">_ONE_NAME</span> =
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/4f68ddf7be70d810bc8cd54c7a1528525388b172/docstring_parser/_text.py#L20">
+      
+      (source)
+    </a>
+    <a class="headerLink" href="#_ONE_NAME" title="docstring_parser._text._ONE_NAME">
+      
+      
+      ¶
+    </a>
+  </div>
+  <div class="functionBody">
+    
+    <div><p class="undocumented">Undocumented</p></div>
+    <table class="valueTable"><tr class="fieldStart"><td class="fieldName">Value</td></tr><tr><td><pre class="constant-value"><code><a href="https://docs.python.org/3/library/re.html#re.compile" class="intersphinx-link">re.compile</a>(<wbr></wbr><a href="#_NAME" class="internal-link" title="docstring_parser._text._NAME">_NAME</a>)</code></pre></td></tr></table>
+  </div>
+</div><div class="baseconstant private">
+  
+  
   <a name="docstring_parser._text._OPTIONAL">
     
   </a>
@@ -1835,7 +1920,7 @@ en<span class="rst-re-op">|</span>unless<span class="rst-re-group">)</span>\b<sp
   <div class="functionHeader">
     
     <span class="py-defname">_OPTIONAL</span> =
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/c82b54aff9baa5e6a83e550945d7ccb91588e095/docstring_parser/_text.py#L191">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/4f68ddf7be70d810bc8cd54c7a1528525388b172/docstring_parser/_text.py#L204">
       
       (source)
     </a>
@@ -1863,7 +1948,7 @@ en<span class="rst-re-op">|</span>unless<span class="rst-re-group">)</span>\b<sp
   <div class="functionHeader">
     
     <span class="py-defname">_PARAGRAPH_LINES</span> =
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/c82b54aff9baa5e6a83e550945d7ccb91588e095/docstring_parser/_text.py#L48">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/4f68ddf7be70d810bc8cd54c7a1528525388b172/docstring_parser/_text.py#L61">
       
       (source)
     </a>
@@ -1890,7 +1975,7 @@ en<span class="rst-re-op">|</span>unless<span class="rst-re-group">)</span>\b<sp
   <div class="functionHeader">
     
     <span class="py-defname">_QUOTE</span> =
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/c82b54aff9baa5e6a83e550945d7ccb91588e095/docstring_parser/_text.py#L233">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/4f68ddf7be70d810bc8cd54c7a1528525388b172/docstring_parser/_text.py#L246">
       
       (source)
     </a>
@@ -1917,7 +2002,7 @@ en<span class="rst-re-op">|</span>unless<span class="rst-re-group">)</span>\b<sp
   <div class="container-fluid">
     <a href="index.html">API Documentation</a> for <a href="https://github.com/rr-/docstring_parser" class="projecthome">docstring_parser</a>,
   generated by <a href="https://github.com/twisted/pydoctor/">pydoctor</a>
-    25.10.1 at 2026-12-27 12:13:24.
+    25.10.1 at 2026-12-27 12:49:43.
   </div>
 
   <!-- Search related scripts needs to be loaded at the end of HTML 
