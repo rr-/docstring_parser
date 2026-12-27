@@ -152,6 +152,7 @@
 - ReST, Numpydoc: Read text after the fields as the description when there is none
 - ReST, Epydoc: Compose each param with its kind's field, such as `:keyword:` or `@ivar`
 - ReST, Epydoc: Give each of a name's repeated type fields to its next item
+- ReST, Epydoc: Keep type fields that no item takes in the order written (thanks to @Chorispora)
 - Google, Numpydoc: Reuse the default parser between `parse()` calls, about 30–50% faster
 - Google, Numpydoc: Compose params of every kind instead of dropping those without a section
 - Google, Numpydoc: Compose ReST's `:ivar:` and Epydoc's `@ivar` fields as attributes

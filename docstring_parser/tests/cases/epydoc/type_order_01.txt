@@ -1,0 +1,34 @@
+# Test that type fields no item takes keep the order they are written in,
+# not grouped by kind.
+=== input
+Short.
+
+@rtype: str
+@type a: int
+@note: Tail.
+=== parse epydoc
+short_description: 'Short.'
+blank_after_short_description: True
+blank_after_long_description: False
+style: epydoc
+- DocstringReturns
+  kind: returns
+  key: 'rtype'
+  type_name: 'str'
+  is_generator: False
+- DocstringParam
+  kind: param
+  key: 'type'
+  arg_name: 'a'
+  type_name: 'int'
+  is_optional: False
+- DocstringMeta
+  description: 'Tail.'
+  kind: text
+  key: 'note'
+=== compose epydoc
+Short.
+
+@rtype: str
+@type a: int
+@note: Tail.

@@ -5,13 +5,15 @@ import typing as T
 from ._text import type_spec
 from .common import DocstringMeta, DocstringParam, DocstringReturns, Kind
 
-# Each name's type fields, in order: the type, and how many metas had been
-# read when the field was.
-ParamTypes = T.Dict[str, T.List[T.Tuple[str, int]]]
+# Metadata insertion index and source offset of a type field.
+FieldPos = T.Tuple[int, int]
+
+# Each name's type fields, in order: the type and its position.
+ParamTypes = T.Dict[str, T.List[T.Tuple[str, FieldPos]]]
 # The same for return types, with the kind and key of a return that a type
 # left over makes.
 ReturnTypes = T.Dict[
-    T.Optional[str], T.List[T.Tuple[str, int, Kind, T.Optional[str]]]
+    T.Optional[str], T.List[T.Tuple[str, FieldPos, Kind, T.Optional[str]]]
 ]
 
 # A position after every meta, for adding a meta at the end.
@@ -40,7 +42,7 @@ def assign_types(
     A name's metas take its types in order, and the last type goes to any
     metas left, so one type field types every meta of its name. A type no
     meta takes is a meta of its own, where its field is, and types left
-    over at one place keep their order.
+    over at one place keep their source order, whatever their kinds.
 
     :param ytypes: types that only yields take; a yields of a name with
         none takes from ``rtypes``
@@ -82,7 +84,7 @@ def assign_types(
             if text is not None and not meta.type_name:
                 meta.type_name = text
 
-    extra: T.List[T.Tuple[int, DocstringMeta]] = []
+    extra: T.List[T.Tuple[FieldPos, DocstringMeta]] = []
     for tag, kind, key, table in (
         (True, Kind.PARAM, "type", types),
         ("var", Kind.ATTRIBUTE, "vartype", vartypes),
@@ -111,12 +113,12 @@ def assign_types(
     if not extra:
         return
     # Each goes before the meta read after its field, and those of one
-    # place keep their fields' order, which the stable sort keeps.
+    # place are ordered by source offset, not by the type lookup table.
     extra.sort(key=lambda entry: entry[0])
     merged: T.List[DocstringMeta] = []
     k = 0
     for i, meta in enumerate(metas):
-        while k < len(extra) and extra[k][0] <= i:
+        while k < len(extra) and extra[k][0][0] <= i:
             merged.append(extra[k][1])
             k += 1
         merged.append(meta)
