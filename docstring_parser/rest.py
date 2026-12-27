@@ -22,7 +22,7 @@ from ._directives import (
     directive_pattern,
     lead_directive,
 )
-from ._fields import AFTER_ALL, ParamTypes, ReturnTypes, assign_types
+from ._fields import AFTER_ALL, FieldPos, ParamTypes, ReturnTypes, assign_types
 from ._lines import Lines, dedent, item_description
 from ._sections import ParserCache, SectionSpec, apply
 from ._text import (
@@ -383,7 +383,7 @@ class Parser(BaseParser):
         types: ParamTypes = {}
         vartypes: ParamTypes = {}
         # The type fields with no type, by field name, name and position.
-        untyped: T.List[T.Tuple[str, str, int]] = []
+        untyped: T.List[T.Tuple[str, str, FieldPos]] = []
         rtypes: ReturnTypes = {}
         ytypes: ReturnTypes = {}
         # Whether the field before gave an item, rather than a type.
@@ -452,15 +452,14 @@ class Parser(BaseParser):
 
             # Add special handling for :type a: typename
             if len(args) == 2 and args[0] in ("type", "vartype"):
+                pos = (len(ret.meta), at)
                 if desc:
                     by_name = types if args[0] == "type" else vartypes
                     by_name.setdefault(_unescape(args[1]), []).append(
-                        (_unescape(desc), len(ret.meta))
+                        (_unescape(desc), pos)
                     )
                 else:
-                    untyped.append(
-                        (args[0], _unescape(args[1]), len(ret.meta))
-                    )
+                    untyped.append((args[0], _unescape(args[1]), pos))
             elif len(args) in [1, 2] and args[0] in ("rtype", "ytype"):
                 name = None if len(args) == 1 else _unescape(args[1])
                 yields = args[0] == "ytype"
@@ -481,12 +480,12 @@ class Parser(BaseParser):
                 elif yields:
                     # A yield made of a type alone goes after every field.
                     ytypes.setdefault(name, []).append(
-                        (desc, AFTER_ALL, Kind.YIELDS, None)
+                        (desc, (AFTER_ALL, at), Kind.YIELDS, None)
                     )
                 else:
                     # A return made of a type alone goes after every field.
                     rtypes.setdefault(name, []).append(
-                        (desc, AFTER_ALL, Kind.RETURNS, None)
+                        (desc, (AFTER_ALL, at), Kind.RETURNS, None)
                     )
             else:
                 spec = table.get(args[0])
@@ -518,10 +517,10 @@ class Parser(BaseParser):
                 for meta in ret.meta
                 if isinstance(meta, DocstringParam)
             }
-            for field, name, at in untyped:
+            for field, name, pos in untyped:
                 by_name = types if field == "type" else vartypes
                 if name not in named and name not in by_name:
-                    by_name[name] = [("", at)]
+                    by_name[name] = [("", pos)]
         assign_types(ret.meta, types, rtypes, ytypes, vartypes)
         return ParseResult(ret, problems)
 

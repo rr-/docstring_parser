@@ -15,7 +15,7 @@ from ._compose import (
     start_on_new_line,
     written_type,
 )
-from ._fields import ParamTypes, ReturnTypes, assign_types
+from ._fields import FieldPos, ParamTypes, ReturnTypes, assign_types
 from ._lines import Lines, item_description
 from ._sections import ParserCache, SectionSpec, apply
 from ._text import (
@@ -151,7 +151,7 @@ class Parser(BaseParser):
         types: ParamTypes = {}
         rtypes: ReturnTypes = {}
         # The names of @type fields with no type, and where they were read.
-        untyped: T.List[T.Tuple[str, int]] = []
+        untyped: T.List[T.Tuple[str, FieldPos]] = []
         # Whether the return fields are about yields, which they must all
         # be or none of them.
         generator: T.Optional[bool] = None
@@ -210,14 +210,13 @@ class Parser(BaseParser):
                 generator = is_generator
 
             if key in _TYPE_FIELDS:
+                pos = (len(metas), at)
                 if base == "param" and not desc:
-                    untyped.append((args[0], len(metas)))
+                    untyped.append((args[0], pos))
                 elif base == "param":
-                    types.setdefault(args[0], []).append((desc, len(metas)))
+                    types.setdefault(args[0], []).append((desc, pos))
                 else:
-                    rtypes.setdefault(None, []).append(
-                        (desc, len(metas), kind, key)
-                    )
+                    rtypes.setdefault(None, []).append((desc, pos, kind, key))
                 continue
             meta: DocstringMeta
             if base == "param":
@@ -264,9 +263,9 @@ class Parser(BaseParser):
                 for meta in metas
                 if isinstance(meta, DocstringParam)
             }
-            for name, at in untyped:
+            for name, pos in untyped:
                 if name not in named and name not in types:
-                    types[name] = [("", at)]
+                    types[name] = [("", pos)]
         assign_types(metas, types, rtypes)
         if specs:
             metas = [apply(specs.get(id(meta)), meta) for meta in metas]

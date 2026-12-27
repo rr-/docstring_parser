@@ -1,0 +1,47 @@
+# Test that type fields no item takes keep the order they are written in,
+# not grouped by kind.
+=== input
+Short.
+
+:vartype a: str
+:type b: int
+:note: Tail.
+:ytype: float
+:rtype: bool
+=== parse rest
+short_description: 'Short.'
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringParam
+  kind: attribute
+  key: 'vartype'
+  arg_name: 'a'
+  type_name: 'str'
+  is_optional: False
+- DocstringParam
+  kind: param
+  key: 'type'
+  arg_name: 'b'
+  type_name: 'int'
+  is_optional: False
+- DocstringMeta
+  description: 'Tail.'
+  kind: text
+  key: 'note'
+- DocstringReturns
+  kind: yields
+  type_name: 'float'
+  is_generator: True
+- DocstringReturns
+  kind: returns
+  type_name: 'bool'
+  is_generator: False
+=== compose rest
+Short.
+
+:vartype a: str
+:type b: int
+:note: Tail.
+:ytype: float
+:rtype: bool
