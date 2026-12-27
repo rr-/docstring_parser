@@ -191,7 +191,11 @@ class Parser(BaseParser):
                 )
                 loose.append(chunk)
                 continue
+            desc = item_description(chunk[header.end() :]).strip()
             if base == "return":
+                # An empty type field counts as neither a return nor a yield.
+                if not desc and key in _TYPE_FIELDS:
+                    continue
                 is_generator = kind is Kind.YIELDS
                 if generator is not None and generator != is_generator:
                     problems.append(
@@ -205,18 +209,15 @@ class Parser(BaseParser):
                     continue
                 generator = is_generator
 
-            desc = item_description(chunk[header.end() :]).strip()
-
             if key in _TYPE_FIELDS:
                 if base == "param" and not desc:
                     untyped.append((args[0], len(metas)))
                 elif base == "param":
                     types.setdefault(args[0], []).append((desc, len(metas)))
-                elif desc:
+                else:
                     rtypes.setdefault(None, []).append(
                         (desc, len(metas), kind, key)
                     )
-                # An empty @rtype or @ytype field is ignored, as in ReST.
                 continue
             meta: DocstringMeta
             if base == "param":

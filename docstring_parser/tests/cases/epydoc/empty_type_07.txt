@@ -1,0 +1,8 @@
+# Test that a non-empty return type field still conflicts with a yield.
+=== input
+Short.
+
+@rtype: int
+@yield: A value.
+=== parse epydoc
+ParseError: Error parsing meta information for "return".
