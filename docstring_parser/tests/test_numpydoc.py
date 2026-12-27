@@ -466,26 +466,50 @@ def test_examples_split_as_doctest_reads_them() -> None:
     assert compose(docstring) == text
 
 
-def test_several_names_give_one_param_each() -> None:
+@pytest.mark.parametrize(
+    ("first", "second"),
+    [
+        ("x", "y"),
+        ("α", "β"),
+        ("input", "输出"),
+        ("e\u0301", "β"),
+        ("*α", "**β"),
+        ("α", "..."),
+        ("x²", "y"),
+        ("α", "x²"),
+        ("x²", "α"),
+    ],
+)
+def test_several_names_give_one_param_each(first: str, second: str) -> None:
     """Test that a head listing several names gives each the same type and
     description, and composes to text that reads back the same."""
     docstring = parse(
         "Short.\n\n"
         "Parameters\n"
         "----------\n"
-        "x, y : int\n"
+        f"{first}, {second} : int\n"
         "    A point.\n"
         "*args, **kwargs\n"
         "    Rest."
     )
     names = [param.arg_name for param in docstring.params]
-    assert names == ["x", "y", "*args", "**kwargs"]
+    assert names == [first, second, "*args", "**kwargs"]
     assert docstring.params[1].type_name == "int"
     assert docstring.params[1].description == "A point."
     assert docstring.params[3].description == "Rest."
     again = parse(compose(docstring))
     assert [param.arg_name for param in again.params] == names
     assert again.params[1].type_name == "int"
+
+
+@pytest.mark.parametrize(
+    "head",
+    ["x, or else", "α, or else", "α, 2β", "α, ***β", "x², 2β", "α, β,"],
+)
+def test_name_with_comma_and_no_list_stays_one_param(head: str) -> None:
+    """Test that a head with a comma that lists no names is one param."""
+    text = f"Short.\n\nParameters\n----------\n{head} : int\n    Text."
+    assert [param.arg_name for param in parse(text).params] == [head]
 
 
 @pytest.mark.parametrize("underline", ["---", "==========", "-" * 20])

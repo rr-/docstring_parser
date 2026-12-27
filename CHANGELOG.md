@@ -160,6 +160,7 @@
 - Google, Numpydoc: Match section titles in any case, such as `ARGS:`
 - Google, Numpydoc: Read napoleon's other sections, such as `Keyword Args` and `Todo` (thanks to @BrianPugh)
 - Google, Numpydoc: Give each name in `x, y : int` its own param
+- Google, Numpydoc: Give each name its own param when names are not ASCII, as in `α, β : float` (thanks to @yqia03)
 - Google, Numpydoc: Read `...` as a name, as in `arg1, arg2, ...`
 
 # 0.18 (2026-04-14)

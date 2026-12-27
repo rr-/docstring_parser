@@ -17,14 +17,27 @@ def clean_str(string: str) -> T.Optional[str]:
 _NAME = r"(?:\*{0,2}[A-Za-z_]\w*|\.\.\.)"
 _NAMES = re.compile(rf"{_NAME}(?:[ \t]*,[ \t]*{_NAME})+")
 _NAME_SEPARATOR = re.compile(r"[ \t]*,[ \t]*")
+_ONE_NAME = re.compile(_NAME)
+
+
+def _is_name(item: str) -> bool:
+    """Tell whether one part of an item head is a name, by the ASCII
+    pattern or as a Python identifier, so ``α`` and ``x²`` both count."""
+    if _ONE_NAME.fullmatch(item):
+        return True
+    identifier = item.lstrip("*")
+    return len(item) - len(identifier) <= 2 and identifier.isidentifier()
 
 
 def split_names(name: T.Optional[str]) -> T.Optional[T.List[str]]:
     """Split an item head that lists several names, giving None for one
     that does not."""
-    if not name or "," not in name or not _NAMES.fullmatch(name):
+    if not name or "," not in name:
         return None
-    return _NAME_SEPARATOR.split(name)
+    names = _NAME_SEPARATOR.split(name)
+    if _NAMES.fullmatch(name) or all(_is_name(item) for item in names):
+        return names
+    return None
 
 
 _ESCAPE = re.compile(r"\\(.?)", flags=re.S)
