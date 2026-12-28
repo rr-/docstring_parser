@@ -214,7 +214,7 @@ class Parser(BaseParser):
                 if base == "param" and not desc:
                     untyped.append((args[0], pos))
                 elif base == "param":
-                    types.setdefault(args[0], []).append((desc, pos))
+                    types.setdefault(args[0], []).append((desc, pos, "type"))
                 else:
                     rtypes.setdefault(None, []).append((desc, pos, kind, key))
                 continue
@@ -265,7 +265,7 @@ class Parser(BaseParser):
             }
             for name, pos in untyped:
                 if name not in named and name not in types:
-                    types[name] = [("", pos)]
+                    types[name] = [("", pos, "type")]
         assign_types(metas, types, rtypes)
         if specs:
             metas = [apply(specs.get(id(meta)), meta) for meta in metas]
