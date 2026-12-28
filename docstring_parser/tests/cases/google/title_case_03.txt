@@ -1,0 +1,50 @@
+# Test that a title in another case right after a section starts a section.
+=== input
+Short.
+
+Args:
+    x (int): The x.
+Keyword args:
+    y (int): The y,
+        wrapped.
+returns:
+    int: The sum.
+=== parse google
+short_description: 'Short.'
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+- DocstringParam
+  description: 'The x.'
+  kind: param
+  key: 'param'
+  arg_name: 'x'
+  type_name: 'int'
+  is_optional: False
+- DocstringParam
+  description: |
+    The y,
+    wrapped.
+  kind: keyword
+  key: 'keyword'
+  arg_name: 'y'
+  type_name: 'int'
+  is_optional: False
+- DocstringReturns
+  description: 'The sum.'
+  kind: returns
+  key: 'returns'
+  type_name: 'int'
+  is_generator: False
+=== compose google
+Short.
+
+Args:
+    x (int): The x.
+
+Keyword Args:
+    y (int): The y,
+        wrapped.
+
+Returns:
+    int: The sum.

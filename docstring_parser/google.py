@@ -512,15 +512,19 @@ def _title(match: T.Match[str]) -> str:
     return next(group for group in match.groups() if group is not None)
 
 
-def _after_blank(text: str, match: T.Match[str]) -> bool:
-    """Tell whether a title starts the text or follows a blank line.
+def _off_prose(text: str, match: T.Match[str]) -> bool:
+    """Tell whether a title starts the text or follows a non-prose line.
 
-    A title written in another case than declared starts a section only
-    there, so that prose such as ``For`` and ``example:`` on the next line
-    stays prose.
+    That is a blank line, or an indented one such as the last line of the
+    section before it. A title written in another case than declared starts
+    a section only there, so that prose such as ``For`` and ``example:`` on
+    the next line stays prose.
     """
     start = match.start()
-    return start < 2 or text.startswith("\n\n", start - 2)
+    if start < 2:
+        return True
+    line = text.rfind("\n", 0, start - 1) + 1
+    return text[line].isspace()
 
 
 def default_sections() -> T.List[SectionSpec]:
@@ -861,7 +865,7 @@ class Parser(BaseParser):
         matches = [
             match
             for match in self._find_titles(text)
-            if _title(match) in self.sections or _after_blank(text, match)
+            if _title(match) in self.sections or _off_prose(text, match)
         ]
         if not matches:
             if deprecations and text.endswith("\n"):
