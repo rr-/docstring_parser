@@ -1,0 +1,30 @@
+# Test that example snippets survive in styles without examples.
+=== input
+Short.
+
+Examples:
+    >>> add(1, 2)
+    3
+
+    With a name:
+
+    >>> x = add(
+    ...     1, 2)
+=== convert google rest
+Short.
+
+:examples: >>> add(1, 2)
+    3
+:examples: With a name:
+
+    >>> x = add(
+    ...     1, 2)
+=== convert google epydoc
+Short.
+
+@examples: >>> add(1, 2)
+    3
+@examples: With a name:
+
+    >>> x = add(
+    ...     1, 2)

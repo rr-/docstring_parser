@@ -136,7 +136,10 @@ def field_text(meta: DocstringMeta) -> str:
 
 def field_description(meta: DocstringMeta) -> T.Optional[str]:
     """Return a text meta's description, as in a field: for a method,
-    its name and then its description."""
+    its name and then its description, and for an example, its text and
+    then its snippet."""
+    if isinstance(meta, DocstringExample):
+        return examples_text([meta]) or None
     if meta.kind is Kind.METHOD:
         lines = [part for part in (meta.name, meta.description) if part]
         return "\n".join(lines) or None
