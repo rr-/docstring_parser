@@ -14,7 +14,6 @@ endings are made plain newlines first.
 """
 
 import bisect
-import os
 import typing as T
 
 
@@ -79,7 +78,12 @@ def dedent(text: str) -> str:
         for line in lines
         if line.strip()
     ]
-    cut = len(os.path.commonprefix(indents)) if indents else 0
+    # The indents sorting first and last share only what all of them share.
+    cut = 0
+    if indents:
+        first, last = min(indents), max(indents)
+        while cut < len(first) and first[cut] == last[cut]:
+            cut += 1
     return "\n".join(line[cut:] if line.strip() else "" for line in lines)
 
 
