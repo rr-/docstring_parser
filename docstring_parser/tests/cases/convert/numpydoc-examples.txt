@@ -1,0 +1,25 @@
+# Test that example snippets survive in styles without examples, even
+# with output lines that look like fields.
+=== input
+Short.
+
+Examples
+--------
+Only text.
+
+>>> print(":param x: y")
+:param x: y
+=== convert numpydoc rest
+Short.
+
+:examples: Only text.
+
+    >>> print(":param x: y")
+    :param x: y
+=== convert numpydoc epydoc
+Short.
+
+@examples: Only text.
+
+    >>> print(":param x: y")
+    :param x: y
