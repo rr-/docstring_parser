@@ -115,6 +115,7 @@
 - Google: Read a return type wrapped in backticks, such as `` `dict[str, Any]` `` (thanks to @leninworld)
 - Google: Keep lines indented below the first line of a section such as `Examples` or `Note` (thanks to @menttii)
 - Google: Read a title in another case right after a section, as in `Keyword args:` below `Args:` (thanks to @tokenlesss)
+- Google: Read params written as a list, as in `- x (int): text`, without the marker in the name (thanks to @Ibrahem-al)
 - Numpydoc: Fix the type hint of `NumpydocParser`'s `sections` argument
 - Numpydoc: Compose sections such as See Also with their own titles
 - Numpydoc: Stop adding a blank line each round trip without a long description

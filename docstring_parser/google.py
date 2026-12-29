@@ -395,6 +395,27 @@ def _has_param_head(item: str) -> bool:
     return len(_BRACKETED.sub("", head).split()) <= 2
 
 
+# The marker of a list item, as in ``- x (int): text``.
+_BULLET = re.compile(r"[-*+\u2022][ \t]+")
+
+
+def _is_bulleted(items: T.List[str]) -> bool:
+    """Tell whether params are written as a list, as in ``- x: text``.
+
+    Each item with a head has a marker then. A list below an item with no
+    marker belongs to that item's description.
+    """
+    marker = _BULLET.match(items[0])
+    return (
+        marker is not None
+        and _has_param_head(items[0][marker.end() :])
+        and all(
+            _BULLET.match(item) is not None or not _has_param_head(item)
+            for item in items[1:]
+        )
+    )
+
+
 _VERSION = re.compile(r"v?\d+\.[0-9a-z.]+(?=\s|\Z)", flags=re.I)
 
 
@@ -984,6 +1005,15 @@ class Parser(BaseParser):
                     ret.meta.append(self._prose_meta(cleandoc(chunk), title))
                     continue
             elif kind in PARAM_KINDS:
+                if _is_bulleted(parts):
+                    # Read each marker as part of the indent.
+                    _re = "^" + indent + _BULLET.pattern + r"(?=\S)"
+                    c_matches = list(re.finditer(_re, chunk, flags=re.M))
+                    c_ends = [m.start() for m in c_matches[1:]] + [len(chunk)]
+                    parts = [
+                        chunk[c_match.end() : c_end].strip("\n")
+                        for c_match, c_end in zip(c_matches, c_ends)
+                    ]
                 heads = [_has_param_head(part) for part in parts]
             else:
                 heads = []

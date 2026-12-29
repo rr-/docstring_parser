@@ -1,0 +1,37 @@
+# Test that a list below a param with no marker is not read as params in a list.
+=== input
+Short description
+
+Args:
+    x: One of
+    - the first value
+    - the second value
+    y: description
+=== parse google
+short_description: 'Short description'
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+- DocstringParam
+  description: |
+    One of
+    - the first value
+    - the second value
+  kind: param
+  key: 'param'
+  arg_name: 'x'
+  is_optional: False
+- DocstringParam
+  description: 'description'
+  kind: param
+  key: 'param'
+  arg_name: 'y'
+  is_optional: False
+=== compose google
+Short description
+
+Args:
+    x: One of
+        - the first value
+        - the second value
+    y: description
