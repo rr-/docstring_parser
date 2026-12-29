@@ -218,7 +218,10 @@ _FIELD = re.compile(
     rf"|\n[ \t]*\n(?=[^ \t\n:]|:(?!{_STARTS_FIELD}))|\Z)",
     flags=re.S | re.M,
 )
-_TYPE_FIELD = re.compile(r":(?:[ry]|var)?type\b")
+_TYPE_FIELD = re.compile(r":(?:[ry]|var|param)?type(?=:?(?:\s|\Z))")
+# The fields that give a type by name. Sphinx reads
+# ``:paramtype x:`` as ``:type x:``.
+_NAMED_TYPE_FIELDS = frozenset({"type", "paramtype", "vartype"})
 _UNINDENTED = re.compile(r"\n(?=[^ \t\n])")
 _NOT_INLINE = re.compile(r"[\s:]")
 # The directives ReST reads, as Sphinx writes them:
@@ -451,12 +454,12 @@ class Parser(BaseParser):
             desc = item_description(desc_chunk).strip()
 
             # Add special handling for :type a: typename
-            if len(args) == 2 and args[0] in ("type", "vartype"):
+            if len(args) == 2 and args[0] in _NAMED_TYPE_FIELDS:
                 pos = (len(ret.meta), at)
                 if desc:
-                    by_name = types if args[0] == "type" else vartypes
+                    by_name = vartypes if args[0] == "vartype" else types
                     by_name.setdefault(_unescape(args[1]), []).append(
-                        (_unescape(desc), pos)
+                        (_unescape(desc), pos, args[0])
                     )
                 else:
                     untyped.append((args[0], _unescape(args[1]), pos))
@@ -518,9 +521,9 @@ class Parser(BaseParser):
                 if isinstance(meta, DocstringParam)
             }
             for field, name, pos in untyped:
-                by_name = types if field == "type" else vartypes
+                by_name = vartypes if field == "vartype" else types
                 if name not in named and name not in by_name:
-                    by_name[name] = [("", pos)]
+                    by_name[name] = [("", pos, field)]
         assign_types(ret.meta, types, rtypes, ytypes, vartypes)
         return ParseResult(ret, problems)
 
@@ -619,10 +622,10 @@ def _param_key(meta: DocstringParam) -> str:
 def _type_key(meta: DocstringParam) -> str:
     """Return the name of a param's type field: ``vartype`` for one
     written as ``:ivar:``, ``:var:``, ``:cvar:`` or a ``:vartype:`` alone,
-    as Sphinx reads it."""
+    as Sphinx reads it, and ``paramtype`` for a ``:paramtype:`` alone."""
     if meta.key in ATTRIBUTE_FIELD_KEYWORDS or meta.key == "vartype":
         return "vartype"
-    return "type"
+    return "paramtype" if meta.key == "paramtype" else "type"
 
 
 def _as_directive(meta: DocstringMeta) -> bool:
@@ -718,7 +721,7 @@ def compose(
                 # Parsing a parameter type removes one layer of ReST escapes.
                 type_name = type_name.replace("\\", "\\\\")
             if meta.description is None and (
-                meta.key in ("type", "vartype")
+                meta.key in _NAMED_TYPE_FIELDS
                 or (type_name and meta.key is None)
             ):
                 # A type field alone, which reads back as a param, or an

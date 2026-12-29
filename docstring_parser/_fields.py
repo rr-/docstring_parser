@@ -8,8 +8,9 @@ from .common import DocstringMeta, DocstringParam, DocstringReturns, Kind
 # Metadata insertion index and source offset of a type field.
 FieldPos = T.Tuple[int, int]
 
-# Each name's type fields, in order: the type and its position.
-ParamTypes = T.Dict[str, T.List[T.Tuple[str, FieldPos]]]
+# Each name's type fields, in order: the type, its position and the key of
+# the param that a type left over makes.
+ParamTypes = T.Dict[str, T.List[T.Tuple[str, FieldPos, str]]]
 # The same for return types, with the kind and key of a return that a type
 # left over makes.
 ReturnTypes = T.Dict[
@@ -85,12 +86,12 @@ def assign_types(
                 meta.type_name = text
 
     extra: T.List[T.Tuple[FieldPos, DocstringMeta]] = []
-    for tag, kind, key, table in (
-        (True, Kind.PARAM, "type", types),
-        ("var", Kind.ATTRIBUTE, "vartype", vartypes),
+    for tag, kind, table in (
+        (True, Kind.PARAM, types),
+        ("var", Kind.ATTRIBUTE, vartypes),
     ):
         for name, found in table.items():
-            for text, at in found[taken.get((tag, name), 0) :]:
+            for text, at, key in found[taken.get((tag, name), 0) :]:
                 spec = type_spec(text)
                 param = DocstringParam(
                     None,

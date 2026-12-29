@@ -1,0 +1,71 @@
+# Test that :paramtype: types a param or keyword as :type: does, as Sphinx
+# reads it and Azure SDK docstrings write it.
+=== input
+Send a request.
+
+:param url: The URL.
+:type url: str
+:keyword timeout: Seconds to wait.
+:paramtype timeout: float or None
+:keyword retries: How often to retry.
+:paramtype retries: int, optional
+:returns: The body.
+:rtype: bytes
+=== parse rest
+short_description: 'Send a request.'
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringParam
+  description: 'The URL.'
+  kind: param
+  key: 'param'
+  arg_name: 'url'
+  type_name: 'str'
+  is_optional: False
+- DocstringParam
+  description: 'Seconds to wait.'
+  kind: keyword
+  key: 'keyword'
+  arg_name: 'timeout'
+  type_name: 'float or None'
+  is_optional: False
+- DocstringParam
+  description: 'How often to retry.'
+  kind: keyword
+  key: 'keyword'
+  arg_name: 'retries'
+  type_name: 'int'
+  is_optional: True
+  raw_type_name: 'int, optional'
+- DocstringReturns
+  description: 'The body.'
+  kind: returns
+  key: 'returns'
+  type_name: 'bytes'
+  is_generator: False
+=== compose rest
+Send a request.
+
+:param str url: The URL.
+:keyword timeout: Seconds to wait.
+:type timeout: float or None
+:keyword retries: How often to retry.
+:type retries: int, optional
+:returns: The body.
+:rtype: bytes
+=== compose rest expanded
+Send a request.
+
+:param url:
+    The URL.
+:type url: str
+:keyword timeout:
+    Seconds to wait.
+:type timeout: float or None
+:keyword retries:
+    How often to retry.
+:type retries: int, optional
+:returns:
+    The body.
+:rtype: bytes

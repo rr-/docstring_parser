@@ -65,6 +65,7 @@
 - ReST: Keep blank lines and relative indents in field descriptions
 - ReST: Keep `:type x:` and `:rtype name:` fields that describe nothing else
 - ReST: Read `:ivar:`, `:var:` and `:cvar:` as attributes typed by `:vartype:`
+- ReST: Read `:paramtype x:` as `:type x:`, as Sphinx does (thanks to @leninworld)
 - ReST: Read an empty `:type x:` as no type
 - ReST: Compose and read a return's name through `:rtype name:`
 - ReST: Read and compose `:ytype:` as the type of the yields

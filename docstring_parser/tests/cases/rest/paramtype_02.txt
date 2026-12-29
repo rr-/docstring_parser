@@ -1,0 +1,82 @@
+# Test that a :paramtype: no field takes is kept, that one with no type
+# keeps its name, that an attribute takes one as it takes a :type:, and
+# that an unindented line ends it but not a field whose name only starts
+# with it.
+=== input
+Send a request.
+
+:keyword a: First.
+:paramtype b: int
+:paramtype c:
+:ivar d: An attribute.
+:paramtype d: list of str
+:paramtype:note e: A note
+on two lines.
+:paramtype a: str
+More text.
+=== parse rest
+short_description: 'Send a request.'
+long_description: 'More text.'
+blank_after_short_description: True
+blank_after_long_description: True
+style: rest
+- DocstringParam
+  description: 'First.'
+  kind: keyword
+  key: 'keyword'
+  arg_name: 'a'
+  type_name: 'str'
+  is_optional: False
+- DocstringParam
+  kind: param
+  key: 'paramtype'
+  arg_name: 'b'
+  type_name: 'int'
+  is_optional: False
+- DocstringParam
+  kind: param
+  key: 'paramtype'
+  arg_name: 'c'
+  is_optional: False
+- DocstringParam
+  description: 'An attribute.'
+  kind: attribute
+  key: 'ivar'
+  arg_name: 'd'
+  type_name: 'list of str'
+  is_optional: False
+- DocstringMeta
+  description: |
+    A note
+    on two lines.
+  kind: text
+  key: 'paramtype:note'
+  name: 'e'
+=== compose rest
+Send a request.
+
+More text.
+
+:keyword str a: First.
+:paramtype b: int
+:paramtype c:
+:ivar d: An attribute.
+:vartype d: list of str
+:paramtype:note e: A note
+    on two lines.
+=== compose rest expanded
+Send a request.
+
+More text.
+
+:keyword a:
+    First.
+:type a: str
+:paramtype b: int
+:paramtype c:
+:ivar d:
+    An attribute.
+:vartype d: list of str
+:paramtype:note e:
+    A note
+    on two lines.

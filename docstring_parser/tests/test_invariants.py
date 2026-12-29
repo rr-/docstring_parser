@@ -36,6 +36,7 @@ TYPE_MARKS = {"optional", "default"}
 SYNTAX = {
     DocstringStyle.REST: {
         "type",
+        "paramtype",
         "rtype",
         "ytype",
         "vartype",
