@@ -1,0 +1,35 @@
+# Test parsing listed params with a docblockr head, as argparse writes them.
+=== input
+Short description
+
+Keyword Arguments:
+
+    - mode -- description 1, which
+        goes on
+    - bufsize -- description 2
+=== parse google
+short_description: 'Short description'
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+- DocstringParam
+  description: |
+    description 1, which
+    goes on
+  kind: keyword
+  key: 'keyword'
+  arg_name: 'mode'
+  is_optional: False
+- DocstringParam
+  description: 'description 2'
+  kind: keyword
+  key: 'keyword'
+  arg_name: 'bufsize'
+  is_optional: False
+=== compose google
+Short description
+
+Keyword Args:
+    mode: description 1, which
+        goes on
+    bufsize: description 2

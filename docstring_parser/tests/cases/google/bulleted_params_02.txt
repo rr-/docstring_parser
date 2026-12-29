@@ -1,0 +1,44 @@
+# Test parsing listed params that have only a name, a type or several names.
+=== input
+Short description
+
+Args:
+    * x
+    * y (int)
+    * z, w: description
+=== parse google
+short_description: 'Short description'
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+- DocstringParam
+  kind: param
+  key: 'param'
+  arg_name: 'x'
+  is_optional: False
+- DocstringParam
+  kind: param
+  key: 'param'
+  arg_name: 'y'
+  type_name: 'int'
+  is_optional: False
+- DocstringParam
+  description: 'description'
+  kind: param
+  key: 'param'
+  arg_name: 'z'
+  is_optional: False
+- DocstringParam
+  description: 'description'
+  kind: param
+  key: 'param'
+  arg_name: 'w'
+  is_optional: False
+=== compose google
+Short description
+
+Args:
+    x:
+    y (int):
+    z: description
+    w: description

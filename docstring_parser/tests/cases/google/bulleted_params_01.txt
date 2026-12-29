@@ -1,0 +1,48 @@
+# Test parsing params written as a list, with no marker in the names.
+=== input
+Short description
+
+Args:
+    - x (int): description 1
+      goes on
+    - y: One of
+        - a: description 2
+    - *args (str): description 3
+=== parse google
+short_description: 'Short description'
+blank_after_short_description: True
+blank_after_long_description: False
+style: google
+- DocstringParam
+  description: |
+    description 1
+    goes on
+  kind: param
+  key: 'param'
+  arg_name: 'x'
+  type_name: 'int'
+  is_optional: False
+- DocstringParam
+  description: |
+    One of
+    - a: description 2
+  kind: param
+  key: 'param'
+  arg_name: 'y'
+  is_optional: False
+- DocstringParam
+  description: 'description 3'
+  kind: param
+  key: 'param'
+  arg_name: '*args'
+  type_name: 'str'
+  is_optional: False
+=== compose google
+Short description
+
+Args:
+    x (int): description 1
+        goes on
+    y: One of
+        - a: description 2
+    *args (str): description 3
