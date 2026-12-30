@@ -2,6 +2,7 @@
 
 import random
 import re
+import typing as T
 
 import pytest
 
@@ -25,7 +26,10 @@ CASES = sorted(CASES_DIR.rglob("*.txt"))
 
 @pytest.mark.parametrize("style", list(DocstringStyle), ids=lambda s: s.name)
 def test_try_parse_agrees_with_parse(style: DocstringStyle) -> None:
-    """Test that try_parse gives what parse gives, or what parse raises."""
+    """Test that try_parse gives what parse gives, or what parse raises.
+
+    In auto mode, it may also give problems that parse says nothing of.
+    """
     for path in CASES:
         text = read_case(path).input
         result = try_parse(text, style)
@@ -36,6 +40,8 @@ def test_try_parse_agrees_with_parse(style: DocstringStyle) -> None:
             assert ex.problems == result.problems, path
             assert str(ex).startswith(result.problems[0].message), path
         else:
+            if style == DocstringStyle.AUTO and result.problems:
+                continue
             assert result.problems == [], path
             assert dump(result.docstring) == dump(docstring), path
 
@@ -159,11 +165,49 @@ def test_parser_try_parse() -> None:
     assert dump(result.docstring) == dump(expected.docstring)
 
 
-def test_auto_prefers_style_with_no_problems() -> None:
-    """Test that auto mode keeps a style that reads the text cleanly."""
-    result = try_parse("Short.\n\n:param x: X.\n:bad\n")
+@pytest.mark.parametrize(
+    "text, style, names, line",
+    [
+        ("Short.\n\n:param x: X.\n:bad\n", DocstringStyle.REST, ["x"], 4),
+        ("Short.\n\n@param x: X.\n@bad\n", DocstringStyle.EPYDOC, ["x"], 4),
+        (
+            "Short.\n\nArgs:\n    x bad\n    y: Y.\n",
+            DocstringStyle.GOOGLE,
+            ["y"],
+            4,
+        ),
+        ("Short.\n\nArgs:\n    x bad\n", DocstringStyle.GOOGLE, [], 4),
+    ],
+)
+def test_auto_keeps_style_with_problems(
+    text: str, style: DocstringStyle, names: T.List[str], line: int
+) -> None:
+    """Test that auto mode keeps the style that a broken item is in, rather
+    than one that finds no items and so no problems."""
+    result = try_parse(text)
+    assert result.docstring.style == style
+    assert [p.arg_name for p in result.docstring.params] == names
+    assert [p.line for p in result.problems] == [line]
+
+
+def test_auto_prefers_fewest_problems() -> None:
+    """Test that auto mode breaks a tie by the number of problems."""
+    text = "Short.\n\n:param x: X.\n\nArgs:\n    x bad\n"
+    assert len(try_parse(text, "google").problems) == 1
+    result = try_parse(text)
+    assert result.problems == []
+    assert result.docstring.style == DocstringStyle.REST
+
+
+def test_auto_counts_items_read_with_a_problem_once() -> None:
+    """Test that auto mode counts a section read despite its problem as
+    one item, not two."""
+    text = "Short.\n\nArgs:\n    x: X.\n\nParameters\n-\ny\n    Y.\n"
+    assert len(try_parse(text, "numpydoc").docstring.params) == 1
+    result = try_parse(text)
     assert result.problems == []
     assert result.docstring.style == DocstringStyle.GOOGLE
+    assert [p.arg_name for p in result.docstring.params] == ["x"]
 
 
 def test_empty_text_has_no_problems() -> None:
@@ -210,4 +254,6 @@ def test_only_problems_or_parse_error(style: DocstringStyle) -> None:
         except ParseError as ex:
             assert ex.problems == result.problems, path
         else:
-            assert result.problems == [], path
+            # In auto mode, parse returns a style that raises nothing.
+            if style != DocstringStyle.AUTO:
+                assert result.problems == [], path

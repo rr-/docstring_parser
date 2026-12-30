@@ -74,8 +74,9 @@ def try_parse(
     It takes what :func:`parse` takes and never raises for the docstring's
     text. The text of a part that cannot be read goes to the long
     description, and the result lists a problem for it, with its line in
-    the docstring. In auto mode, a style that reads the docstring with no
-    problems wins. An exception raised by a ``parse_item`` hook is the
+    the docstring. In auto mode, the style that finds most items wins, even
+    if it cannot read them all, so there may be problems where :func:`parse`
+    raises nothing. An exception raised by a ``parse_item`` hook is the
     hook's own, and propagates.
 
     :returns: the docstring and its problems

@@ -48,6 +48,20 @@ dropped. `ParseError.problems` holds the same list.
 ['missing-colon']
 ```
 
+With the `auto` style, `parse` picks among the styles that raise nothing,
+even if they find no items. `try_parse` picks the style that finds the
+most, so it can keep items that `parse` leaves in the text, and report
+problems where `parse` does not raise. When it reports none, both return
+the same.
+
+```python
+>>> text = "Short.\n\nArgs:\n    x (int) the x.\n    y: Y."
+>>> parse(text).params
+[]
+>>> [p.arg_name for p in try_parse(text).docstring.params]
+['y']
+```
+
 A problem's `line` counts from 1 in the docstring as written. Its `code`
 stays the same between releases; its `message` may change. The codes are
 listed [below](#problem-codes).
