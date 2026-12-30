@@ -78,3 +78,10 @@ def test_compose_return_type_style_defaults_to_field() -> None:
     assert compose(docstring) == compose(
         docstring, return_type_style=ReturnTypeStyle.FIELD
     )
+
+
+@pytest.mark.parametrize("field", ["keyword", "kwarg", "kwparam"])
+def test_compose_keeps_keyword_fields(field: str) -> None:
+    """Test that compose does not turn a keyword argument into a param."""
+    source = f":{field} timeout: Seconds."
+    assert compose(parse(source)) == source

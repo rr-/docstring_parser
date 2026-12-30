@@ -574,8 +574,10 @@ def _fits_inline(type_name: T.Optional[str]) -> bool:
     return not type_name or not _NOT_INLINE.search(type_name)
 
 
-_PARAM_FIELD_OF_KIND = {Kind.ATTRIBUTE: "attribute"}
-_OWN_PARAM_FIELDS = frozenset(PARAM_KEYWORDS | ATTRIBUTE_FIELD_KEYWORDS)
+_PARAM_FIELD_OF_KIND = {Kind.ATTRIBUTE: "attribute", Kind.KEYWORD: "keyword"}
+_OWN_PARAM_FIELDS = frozenset(
+    PARAM_KEYWORDS | ATTRIBUTE_FIELD_KEYWORDS | {"kwarg", "kwparam"}
+)
 
 
 def _attribute_directive(meta: DocstringParam, indent: str) -> str:
