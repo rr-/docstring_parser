@@ -296,12 +296,15 @@ def type_spec(type_name: T.Optional[str]) -> TypeSpec:
 # literal, a name, a call, or a quoted or bracketed expression, maybe
 # followed by a remark in parentheses or a condition. So "The default is to
 # use all of them." states no default, and neither does "the default
-# :meth:`run`" or "the NumPy default is used". A plain lowercase word is no
-# value either if its sentence goes on in the next line, which then starts in
-# lowercase or with a backtick, as in "Defaults to the\nlast axis".
+# :meth:`run`", "the NumPy default is used" or "if no default is given",
+# though "the default is passed()" and "given.value" state one. A plain
+# lowercase word is no value either if its sentence goes on in the next line,
+# which then starts in lowercase or with a backtick, as in "Defaults to
+# the\nlast axis".
 DEFAULT_IN_DESCRIPTION = re.compile(
     r"(?<!\w)(?:defaults\s+to|default\s+(?:value\s+)?is|default:|default\s*=)"
-    r"(?!(?<=is)\s+used\b)\s*"
+    r"(?!(?<=is)\s+(?:used\b"
+    r"|(?-i:(?:given|passed|provided|specified)\b(?!\(|\.[a-z_]))))\s*"
     r"(?!(?-i:[a-z]+[ \t]*\n[ \t]*(?!(?:if|when|unless)\b)[a-z`]))"
     r"(?P<value>"
     r"``[^`\n]+``|`[^`\n]+`"

@@ -44,6 +44,7 @@
 - General: Keep a default with a signed exponent, such as `1e-5`, whole when read from a description (thanks to @lw-liuwang)
 - General: Stop reading a word of a sentence as a default, as in `Defaults to the` at the end of a line or `the default is used` (thanks to @noegng)
 - General: Stop reading part of a number or name as a default, as in `Defaults to 0.5 seconds` (thanks to @tm-droid)
+- General: Stop reading `given`, `passed`, `provided` or `specified` after `default is` as a default, as in `if no default is given` (thanks to @conorbronsdon)
 - General: Read marks in parentheses in a type, as in `int, optional (default=3)` (thanks to @tm-droid)
 - General: Add `raw_type_name` to params, the type as written
 - General: Keep class attributes named like a param in `parse_from_object()`
