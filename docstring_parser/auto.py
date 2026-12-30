@@ -18,6 +18,9 @@ _FIELD_LINE = re.compile(
     flags=re.M,
 )
 
+# Problems with an item that is still read, and so already in the meta.
+_READ_ANYWAY = frozenset({"bad-underline"})
+
 
 def _has_no_fields(text: str) -> bool:
     """Tell whether no style can find a field or a section in the text.
@@ -29,6 +32,12 @@ def _has_no_fields(text: str) -> bool:
     if "\r" in text:
         text = text.replace("\r\n", "\n").replace("\r", "\n")
     return _FIELD_LINE.search(text) is None
+
+
+def _found(result: ParseResult) -> int:
+    """Count the items a style finds, read or not."""
+    unread = sum(p.code not in _READ_ANYWAY for p in result.problems)
+    return len(result.docstring.meta) + unread
 
 
 def detect(
@@ -69,8 +78,9 @@ def try_detect(
 ) -> ParseResult:
     """Parse a docstring in every style and keep the best result.
 
-    A result with no problems beats one with problems, and then the one
-    with most meta wins, as in :func:`detect`.
+    The style that finds most items wins, whether it can read them or not,
+    and then the one with fewest problems. A style with no problems may just
+    have found no items, so unlike in :func:`detect`, it does not always win.
 
     :param parsers: each style's ``try_parse``, ReST's first
     :param shortcut: as for :func:`detect`
@@ -79,7 +89,8 @@ def try_detect(
         return parsers[0](text)
     results = [try_parse_style(text) for try_parse_style in parsers]
     return min(
-        results, key=lambda r: (bool(r.problems), -len(r.docstring.meta))
+        results,
+        key=lambda r: (-_found(r), len(r.problems)),
     )
 
 
@@ -116,7 +127,7 @@ class Parser(BaseParser):
 
     def try_parse(self, text: T.Optional[str]) -> ParseResult:
         """Parse a docstring in the style it is written in, or the style
-        that reads most of it."""
+        that finds most items in it."""
         return try_detect(
             text,
             [parser.try_parse for parser in self._parsers],
