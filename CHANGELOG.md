@@ -57,6 +57,7 @@
 - General: Clean attribute docstrings in `parse_from_object()` as other docstrings
 - General: Add `BEHAVIOR.md`, on what the output promises, and `MIGRATING.md`, on each breaking change
 - General: Combine raises, warns and text sections separately in `combine_docstrings()`, so that one no longer replaces another (thanks to @Kelpy2004)
+- General: Stop the Python 3.15 deprecation warning from `os.path.commonprefix` (thanks to @mohamedjijakli)
 - ReST: Stop the last field from absorbing text after the field list (thanks to @apoorvdarshan)
 - ReST: Raise `ParseError`, not `IndexError`, for a field with no name
 - ReST: Indent compact continuation lines so a leading role isn't read as a field
