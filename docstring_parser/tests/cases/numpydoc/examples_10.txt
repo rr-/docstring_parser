@@ -1,0 +1,66 @@
+# Keep adjacent snippets together and end the section after trailing text.
+=== input
+Examples
+--------
+>>> run(1)
+1
+>>> run(2)
+2
+
+Use the default.
+
+Examples
+--------
+
+Examples
+--------
+>>> run()
+0
+
+The default is zero.
+=== parse numpydoc
+blank_after_short_description: False
+blank_after_long_description: False
+style: numpydoc
+- DocstringExample
+  kind: examples
+  key: 'examples'
+  snippet: |
+    >>> run(1)
+    1
+- DocstringExample
+  kind: examples
+  key: 'examples'
+  snippet: |
+    >>> run(2)
+    2
+- DocstringExample
+  description: 'Use the default.'
+  kind: examples
+  key: 'examples'
+- DocstringExample
+  kind: examples
+  key: 'examples'
+  snippet: |
+    >>> run()
+    0
+- DocstringExample
+  description: 'The default is zero.'
+  kind: examples
+  key: 'examples'
+=== compose numpydoc
+Examples
+--------
+>>> run(1)
+1
+>>> run(2)
+2
+
+Use the default.
+
+Examples
+--------
+>>> run()
+0
+
+The default is zero.

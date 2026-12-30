@@ -1,0 +1,33 @@
+# Keep a text-only example separate from the next section's snippet.
+=== input
+Examples
+--------
+Use the default.
+
+Examples
+--------
+>>> run(2)
+2
+=== parse numpydoc
+blank_after_short_description: False
+blank_after_long_description: False
+style: numpydoc
+- DocstringExample
+  description: 'Use the default.'
+  kind: examples
+  key: 'examples'
+- DocstringExample
+  kind: examples
+  key: 'examples'
+  snippet: |
+    >>> run(2)
+    2
+=== compose numpydoc
+Examples
+--------
+Use the default.
+
+Examples
+--------
+>>> run(2)
+2

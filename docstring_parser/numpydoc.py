@@ -818,6 +818,25 @@ _COMPOSE_SECTIONS = SectionTable(
 )
 
 
+def _example_groups(
+    items: T.List[DocstringExample],
+) -> T.Iterable[T.List[DocstringExample]]:
+    """Split a run of examples into the ones each section holds.
+
+    Empty examples are left out, as no text reads back as one.
+    """
+    group: T.List[DocstringExample] = []
+    for example in items:
+        if not (example.description or example.snippet):
+            continue
+        # Text alone would read back as part of the next example.
+        if group and not group[-1].snippet:
+            yield group
+            group = []
+        group.append(example)
+    yield group
+
+
 def compose(
     docstring: Docstring,
     rendering_style: RenderingStyle = RenderingStyle.COMPACT,
@@ -918,10 +937,11 @@ def compose(
 
     for title, items in section_runs(docstring, _COMPOSE_SECTIONS):
         if title == "Examples":
-            blank_line()
-            parts.append("Examples")
-            parts.append("--------")
-            parts.append(examples_text(items))
+            for group in _example_groups(items):
+                blank_line()
+                parts.append("Examples")
+                parts.append("--------")
+                parts.append(examples_text(group))
             continue
         if title is not None:
             process_sect(title, items)
