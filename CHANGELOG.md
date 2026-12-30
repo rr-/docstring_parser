@@ -80,6 +80,7 @@
 - ReST: Read `:param \*\*kwargs:` as `**kwargs`, and escape names on compose
 - ReST: Unescape types and `.. attribute::` names, and escape a trailing `_`
 - ReST: Read `:key:` as a param, and `:kwarg:` and `:kwparam:` as keywords
+- ReST: Compose `:kwarg:` and `:kwparam:` as they were, not as `:param:` (thanks to @leninworld)
 - ReST: Ignore an empty `:rtype:` or `:ytype:` instead of giving an empty type
 - ReST: Compose an empty `:return:` field typed by `:rtype:` instead of dropping it
 - ReST: Compose a return's type as `:rtype:` or `:ytype:`, not in the head of `:returns:`, which Sphinx rejects; `rest.compose(..., return_type_style=ReturnTypeStyle.INLINE)` keeps the old form

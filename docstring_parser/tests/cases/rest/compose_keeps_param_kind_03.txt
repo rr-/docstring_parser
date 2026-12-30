@@ -1,0 +1,16 @@
+# Test that converting Epydoc keeps keyword field aliases ReST also reads.
+=== input
+Assert that a code block raises an exception.
+
+@param expected_exception: The exception type to expect.
+@kwparam match: A pattern to match against the exception message.
+@type match: str | None
+@kwarg check: A callable that checks the exception.
+@type check: Callable
+=== convert epydoc rest
+Assert that a code block raises an exception.
+
+:param expected_exception: The exception type to expect.
+:kwparam match: A pattern to match against the exception message.
+:type match: str | None
+:kwarg Callable check: A callable that checks the exception.

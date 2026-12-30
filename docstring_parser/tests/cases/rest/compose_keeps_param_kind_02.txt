@@ -1,0 +1,64 @@
+# Test that composing keeps both keyword field aliases and their types.
+=== input
+Assert that a code block raises an exception.
+
+:param expected_exception: The exception type to expect.
+:kwparam str | None match: A pattern to match against the exception message.
+:kwarg check: A callable that checks the exception.
+:type check: Callable
+:kwarg message: A message to show when the assertion fails.
+:paramtype message: str
+=== parse rest
+short_description: 'Assert that a code block raises an exception.'
+blank_after_short_description: True
+blank_after_long_description: False
+style: rest
+- DocstringParam
+  description: 'The exception type to expect.'
+  kind: param
+  key: 'param'
+  arg_name: 'expected_exception'
+  is_optional: False
+- DocstringParam
+  description: 'A pattern to match against the exception message.'
+  kind: keyword
+  key: 'kwparam'
+  arg_name: 'match'
+  type_name: 'str | None'
+  is_optional: False
+- DocstringParam
+  description: 'A callable that checks the exception.'
+  kind: keyword
+  key: 'kwarg'
+  arg_name: 'check'
+  type_name: 'Callable'
+  is_optional: False
+- DocstringParam
+  description: 'A message to show when the assertion fails.'
+  kind: keyword
+  key: 'kwarg'
+  arg_name: 'message'
+  type_name: 'str'
+  is_optional: False
+=== compose rest
+Assert that a code block raises an exception.
+
+:param expected_exception: The exception type to expect.
+:kwparam match: A pattern to match against the exception message.
+:type match: str | None
+:kwarg Callable check: A callable that checks the exception.
+:kwarg str message: A message to show when the assertion fails.
+=== compose rest expanded
+Assert that a code block raises an exception.
+
+:param expected_exception:
+    The exception type to expect.
+:kwparam match:
+    A pattern to match against the exception message.
+:type match: str | None
+:kwarg check:
+    A callable that checks the exception.
+:type check: Callable
+:kwarg message:
+    A message to show when the assertion fails.
+:type message: str
