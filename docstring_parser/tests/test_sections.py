@@ -117,6 +117,18 @@ def test_google_bare_title() -> None:
     assert docstring.params[0].arg_name == "x"
 
 
+def test_google_all_bare_keeps_lone_colon() -> None:
+    """Test that a lone colon is text when every Google section is bare."""
+    sections = [SectionSpec("Inputs", Kind.PARAM, bare=True)]
+    docstring = parse(
+        "Short.\n\n:\n    x: The x.\n\nInputs\n    y: The y.",
+        DocstringStyle.GOOGLE,
+        sections=sections,
+    )
+    assert docstring.long_description == ":\n    x: The x."
+    assert [p.arg_name for p in docstring.params] == ["y"]
+
+
 def test_numpydoc_bare_title() -> None:
     """Test a Numpydoc title that has no underline, written its own way."""
     sections = [

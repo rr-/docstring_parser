@@ -686,6 +686,9 @@ class Parser(BaseParser):
         # keeps the regex engine from skipping it at its first letter.
         titles = "|".join(re.escape(t) for t in self.sections if t not in bare)
         if bare:
+            # With every section bare, no title takes a colon. An empty
+            # group would match a line that is only a colon.
+            titles = titles or "(?!)"
             titles = (
                 f"(?:({titles}){colon}|("
                 + "|".join(re.escape(t) for t in bare)
