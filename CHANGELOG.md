@@ -46,6 +46,7 @@
 - General: Stop reading part of a number or name as a default, as in `Defaults to 0.5 seconds` (thanks to @tm-droid)
 - General: Stop reading `given`, `passed`, `provided` or `specified` after `default is` as a default, as in `if no default is given` (thanks to @conorbronsdon)
 - General: Read marks in parentheses in a type, as in `int, optional (default=3)` (thanks to @tm-droid)
+- General: Keep the backticks around a part of a default in a type, as in `` default: :rc:`image.cmap` `` (thanks to @conorbronsdon)
 - General: Add `raw_type_name` to params, the type as written
 - General: Keep class attributes named like a param in `parse_from_object()`
 - General: Handle built-ins and a non-string `__doc__` in `parse_from_object()` without raising
