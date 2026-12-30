@@ -259,6 +259,16 @@
         
 
         
+            <div class="itemName"><code><a href="docstring_parser.auto.html#_found" class="internal-link" title="docstring_parser.auto._found">_found</a></code>
+            </div>
+        
+
+    </li><li class="private">
+        
+        
+        
+
+        
             <div class="itemName"><code><a href="docstring_parser.auto.html#_has_no_fields" class="internal-link" title="docstring_parser.auto._has_no_fields">_has<wbr></wbr>_no<wbr></wbr>_fields</a></code>
             </div>
         
@@ -279,6 +289,16 @@
 
         
             <div class="itemName"><code><a href="docstring_parser.auto.html#_FIELD_LINE" class="internal-link" title="docstring_parser.auto._FIELD_LINE">_FIELD<wbr></wbr>_LINE</a></code>
+            </div>
+        
+
+    </li><li class="private">
+        
+        
+        
+
+        
+            <div class="itemName"><code><a href="docstring_parser.auto.html#_READ_ANYWAY" class="internal-link" title="docstring_parser.auto._READ_ANYWAY">_READ<wbr></wbr>_ANYWAY</a></code>
             </div>
         
 
@@ -318,7 +338,7 @@
         </div>
 
         <div class="extrasDocstring">
-          <p class="class-signature"><code><span class="py-keyword">class</span> <span class="py-defname">Parser</span>(BaseParser): <a href="https://github.com/rr-/docstring_parser/tree/62259181b16977e6f38bf6177ed46169ee549ea5/docstring_parser/auto.py#L86" class="sourceLink">(source)</a></code></p><p>Constructor: <code><a href="#__init__" class="internal-link" title="docstring_parser.auto.Parser.__init__">Parser(sections)</a></code></p><p><a href="classIndex.html#docstring_parser.auto.Parser">View In Hierarchy</a></p>
+          <p class="class-signature"><code><span class="py-keyword">class</span> <span class="py-defname">Parser</span>(BaseParser): <a href="https://github.com/rr-/docstring_parser/tree/187d4bfc3749049dc2f080cf55dad98b1cbaa125/docstring_parser/auto.py#L97" class="sourceLink">(source)</a></code></p><p>Constructor: <code><a href="#__init__" class="internal-link" title="docstring_parser.auto.Parser.__init__">Parser(sections)</a></code></p><p><a href="classIndex.html#docstring_parser.auto.Parser">View In Hierarchy</a></p>
         </div>
 
         <div class="moduleDocstring">
@@ -346,7 +366,7 @@ most meta, preferring ReST, then Google, Numpydoc and Epydoc on a tie.</p>
     
     <td>Method</td>
     <td><code><a href="#try_parse" class="internal-link" title="docstring_parser.auto.Parser.try_parse">try<wbr></wbr>_parse</a></code></td>
-    <td>Parse a docstring in the style it is written in, or the style that reads most of it.</td>
+    <td>Parse a docstring in the style it is written in, or the style that finds most items in it.</td>
   </tr><tr class="classvariable">
     
     <td>Class Variable</td>
@@ -383,7 +403,7 @@ most meta, preferring ReST, then Google, Numpydoc and Epydoc on a tie.</p>
     
     
     <span class="py-keyword">def</span>&#160;<span class="py-defname">__init__</span><span class="function-signature">(<span class="rst-sig-param"><span class="rst-undocumented">self</span>, </span><span class="rst-sig-param">sections: <code><a href="https://docs.python.org/3/library/typing.html#typing.Sequence" class="intersphinx-link">T.Sequence</a>[<wbr></wbr>SectionSpec] | <a href="https://docs.python.org/3/builtins/constants.html#None" class="intersphinx-link">None</a></code> = <a href="https://docs.python.org/3/builtins/constants.html#None" class="intersphinx-link">None</a></span>):</span>
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/62259181b16977e6f38bf6177ed46169ee549ea5/docstring_parser/auto.py#L95">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/187d4bfc3749049dc2f080cf55dad98b1cbaa125/docstring_parser/auto.py#L106">
       
       (source)
     </a>
@@ -411,7 +431,7 @@ instead of its own</td></tr></table></div>
     
     
     <span class="py-keyword">def</span>&#160;<span class="py-defname">parse</span><span class="function-signature">(<span class="rst-sig-param"><span class="rst-undocumented">self</span>, </span><span class="rst-sig-param">text: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a> | <a href="https://docs.python.org/3/builtins/constants.html#None" class="intersphinx-link">None</a></code></span>) -&gt; <code>Docstring</code>:</span>
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/62259181b16977e6f38bf6177ed46169ee549ea5/docstring_parser/auto.py#L111">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/187d4bfc3749049dc2f080cf55dad98b1cbaa125/docstring_parser/auto.py#L122">
       
       (source)
     </a>
@@ -438,7 +458,7 @@ instead of its own</td></tr></table></div>
     
     
     <span class="py-keyword">def</span>&#160;<span class="py-defname">try_parse</span><span class="function-signature">(<span class="rst-sig-param"><span class="rst-undocumented">self</span>, </span><span class="rst-sig-param">text: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a> | <a href="https://docs.python.org/3/builtins/constants.html#None" class="intersphinx-link">None</a></code></span>) -&gt; <code>ParseResult</code>:</span>
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/62259181b16977e6f38bf6177ed46169ee549ea5/docstring_parser/auto.py#L117">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/187d4bfc3749049dc2f080cf55dad98b1cbaa125/docstring_parser/auto.py#L128">
       
       (source)
     </a>
@@ -451,7 +471,7 @@ instead of its own</td></tr></table></div>
   <div class="docstring functionBody">
     
     <div><p>Parse a docstring in the style it is written in, or the style
-that reads most of it.</p></div>
+that finds most items in it.</p></div>
   </div>
 </div><div class="baseclassvariable">
   
@@ -465,7 +485,7 @@ that reads most of it.</p></div>
   <div class="functionHeader">
     
     <span class="py-defname">name</span>: <code><a href="https://docs.python.org/3/builtins/stdtypes.html#str" class="intersphinx-link">str</a></code> =
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/62259181b16977e6f38bf6177ed46169ee549ea5/docstring_parser/auto.py#L93">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/187d4bfc3749049dc2f080cf55dad98b1cbaa125/docstring_parser/auto.py#L104">
       
       (source)
     </a>
@@ -492,7 +512,7 @@ that reads most of it.</p></div>
   <div class="functionHeader">
     
     <span class="py-defname">_parsers</span> =
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/62259181b16977e6f38bf6177ed46169ee549ea5/docstring_parser/auto.py#L103">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/187d4bfc3749049dc2f080cf55dad98b1cbaa125/docstring_parser/auto.py#L114">
       
       (source)
     </a>
@@ -519,7 +539,7 @@ that reads most of it.</p></div>
   <div class="functionHeader">
     
     <span class="py-defname">_shortcut</span> =
-    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/62259181b16977e6f38bf6177ed46169ee549ea5/docstring_parser/auto.py#L109">
+    <a class="sourceLink" href="https://github.com/rr-/docstring_parser/tree/187d4bfc3749049dc2f080cf55dad98b1cbaa125/docstring_parser/auto.py#L120">
       
       (source)
     </a>
@@ -546,7 +566,7 @@ that reads most of it.</p></div>
   <div class="container-fluid">
     <a href="index.html">API Documentation</a> for <a href="https://github.com/rr-/docstring_parser" class="projecthome">docstring_parser</a>,
   generated by <a href="https://github.com/twisted/pydoctor/">pydoctor</a>
-    25.10.1 at 2026-12-30 11:34:06.
+    25.10.1 at 2026-12-30 11:39:27.
   </div>
 
   <!-- Search related scripts needs to be loaded at the end of HTML 
