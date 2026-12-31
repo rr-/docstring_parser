@@ -237,7 +237,12 @@ def _type_parts(type_name: str) -> T.List[str]:
 
 
 def _strip_backticks(value: str) -> str:
-    return value.strip("`") or value
+    """Drop the backticks around a value, but keep those around a part of
+    it, as in a role or in several quoted values."""
+    inner = value.strip("`")
+    if "``" in inner or ("`" in inner and not value.startswith("``")):
+        return value
+    return inner or value
 
 
 # Whitespace a type is written with that is not a single space, which is
@@ -255,7 +260,7 @@ def type_spec(type_name: T.Optional[str]) -> TypeSpec:
       a part ending in ``?`` mark the param optional.
     - A part ``default 1``, ``default=1``, ``default: 1``, ``default is
       1``, ``defaults to 1`` or ``defaults 1`` gives the default, without
-      backticks around it, and makes the param optional too.
+      the backticks around all of it, and makes the param optional too.
     - Both marks may be in parentheses at the end of a part, as in ``int
       (optional)`` or ``int, optional (default=1)``.
     - The other parts are the type, with each run of whitespace made one
