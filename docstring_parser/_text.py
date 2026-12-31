@@ -178,8 +178,11 @@ def _split_commas(text: str) -> T.List[str]:
     closing: T.List[str] = []
     quote = ""
     escaped = False
+    backticks_end = 0
     start = 0
     for i, char in enumerate(text):
+        if i < backticks_end:
+            continue
         if quote:
             if escaped:
                 escaped = False
@@ -189,6 +192,11 @@ def _split_commas(text: str) -> T.List[str]:
                 quote = ""
         elif char in "'\"":
             quote = char
+        elif char == "`":
+            ticks = "``" if text.startswith("``", i) else "`"
+            end = text.find(ticks, i + len(ticks))
+            if end != -1:
+                backticks_end = end + len(ticks)
         elif char in _CLOSING:
             closing.append(_CLOSING[char])
         elif closing and char == closing[-1]:
