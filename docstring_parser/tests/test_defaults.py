@@ -100,6 +100,32 @@ def test_type_marks(style: DocstringStyle, type_name: str, expected) -> None:
         (r"Defaults to 'it\'s'.", r"'it\'s'"),
         (r'Defaults to "a\\".', r'"a\\"'),
         ("Defaults to [1, 2].", "[1, 2]"),
+        ("Defaults to [[1, 2], [3, 4]].", "[[1, 2], [3, 4]]"),
+        ('Default: {"a": {"b": 1}}.', '{"a": {"b": 1}}'),
+        ("Defaults to (0, (1, 2)) if unset.", "(0, (1, 2))"),
+        ("Defaults to np.zeros((3, 3)).", "np.zeros((3, 3))"),
+        ('Defaults to ["]", ","].', '["]", ","]'),
+        (r'Defaults to ["a\"]", [2]].', r'["a\"]", [2]]'),
+        ("Defaults to (the user's home).", "(the user's home)"),
+        ("Defaults to [the user's]. Else [x's].", "[the user's]"),
+        ("Defaults to (5' long).", "(5' long)"),
+        ("Defaults to (``x``'s shape).", "(``x``'s shape)"),
+        ("Defaults to (the U.S.'s size).", "(the U.S.'s size)"),
+        ("Defaults to (from '90s).", "(from '90s)"),
+        ("Defaults to (in '90s).", "(in '90s)"),
+        ("Defaults to (the 1990s, '00s).", "(the 1990s, '00s)"),
+        ("Defaults to (x in '90s)').", "(x in '90s)')"),
+        ("Defaults to [ '90s].", None),
+        ("Defaults to (the b's).", "(the b's)"),
+        ("Defaults to [the list[0]'s].", "[the list[0]'s]"),
+        ("Defaults to (x if ok else ']').", "(x if ok else ']')"),
+        ("Defaults to [r']', b']'].", "[r']', b']']"),
+        ("Defaults to [rb']', fr']', t']'].", "[rb']', fr']', t']']"),
+        ("Defaults to [[1]]. Defaults to 2.", "[[1]]"),
+        ("Defaults to [[1]. Defaults to [[5]].", "[[5]]"),
+        ("Defaults to f([1, 2).", None),
+        ("Defaults to [[1]] items.", None),
+        ("Defaults to [[1]].attr.", None),
         ("The default is to use all of them.", None),
         ("By default, nothing.", None),
         ("Unlike the default :meth:`run`.", None),
@@ -191,6 +217,8 @@ def test_long_defaults_finish_promptly() -> None:
 from docstring_parser import parse
 desc = 'default ' * 20000 + ' is (' + '(' * 20000
 doc = 'Short.\\n\\nArgs:\\n    x (int' + ', [' * 20000 + '): ' + desc
+assert parse(doc, 'google').params[0].default is None
+doc = 'Short.\\n\\nArgs:\\n    x (int): ' + 'Defaults to [' * 20000
 assert parse(doc, 'google').params[0].default is None
 """
     subprocess.run([sys.executable, "-c", code], check=True, timeout=5)
