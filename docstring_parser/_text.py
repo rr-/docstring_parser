@@ -333,6 +333,11 @@ DEFAULT_IN_DESCRIPTION = re.compile(
     flags=re.I | re.M,
 )
 _DEFAULT_OPEN = re.compile(r"[-+]?[\w.]*\w\(|[({\[]")
+# A quote after a word, as in "the user's home", is not a string
+# opener unless the word is a Python string prefix.
+_QUOTE_START = re.compile(
+    r"(?<!\w)|(?<=\b[rubft])|(?<=\br[bft])|(?<=\b[bft]r)", re.I
+)
 
 
 def _bracket_ends(
@@ -354,7 +359,7 @@ def _bracket_ends(
                 escaped = True
             elif char == quote:
                 quote = ""
-        elif char in "'\"":
+        elif char in "'\"" and _QUOTE_START.match(text, i):
             quote = char
         elif char in _CLOSING:
             stack.append(i)
