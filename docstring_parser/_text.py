@@ -334,10 +334,14 @@ DEFAULT_IN_DESCRIPTION = re.compile(
 )
 _DEFAULT_OPEN = re.compile(r"[-+]?[\w.]*\w\(|[({\[]")
 _STRING_PREFIX = re.compile(r"[rubft]|r[bft]|[bft]r", re.I)
+# In prose like "(in '90s)", the apostrophe has no mate on this line.
+_DECADE = re.compile(r"(?<=[\w,][ \t])'[0-9]{2}s\b(?![^'\n]*')")
 
 
 def _starts_string(text: str, i: int) -> bool:
     """Distinguish a string in an expression from an apostrophe in prose."""
+    if _DECADE.match(text, i):
+        return False
     # A string may start with a prefix, as in r']'. Look past the prefix
     # and spaces to see whether a value can start here.
     start = i
