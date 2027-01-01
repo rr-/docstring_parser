@@ -333,11 +333,27 @@ DEFAULT_IN_DESCRIPTION = re.compile(
     flags=re.I | re.M,
 )
 _DEFAULT_OPEN = re.compile(r"[-+]?[\w.]*\w\(|[({\[]")
-# A quote after a word, as in "the user's home", is not a string
-# opener unless the word is a Python string prefix.
-_QUOTE_START = re.compile(
-    r"(?<!\w)|(?<=\b[rubft])|(?<=\br[bft])|(?<=\b[bft]r)", re.I
-)
+_STRING_PREFIX = re.compile(r"[rubft]|r[bft]|[bft]r", re.I)
+
+
+def _starts_string(text: str, i: int) -> bool:
+    """Distinguish a string in an expression from an apostrophe in prose."""
+    # A string may start with a prefix, as in r']'. Look past the prefix
+    # and spaces to see whether a value can start here.
+    start = i
+    while start and text[start - 1].isalpha():
+        start -= 1
+    if start < i and not _STRING_PREFIX.fullmatch(text, start, i):
+        return False
+    while start and text[start - 1] in " \t":
+        start -= 1
+    if not start or text[start - 1] in "([{,:=+-*/%@&|^~<>!'\"":
+        return True
+    # A keyword can also introduce a value, as in x if ok else ']'.
+    end = start
+    while start and text[start - 1].isidentifier():
+        start -= 1
+    return text[start:end] in {"if", "else", "and", "or", "not", "in", "is"}
 
 
 def _bracket_ends(
@@ -359,7 +375,7 @@ def _bracket_ends(
                 escaped = True
             elif char == quote:
                 quote = ""
-        elif char in "'\"" and _QUOTE_START.match(text, i):
+        elif char in "'\"" and _starts_string(text, i):
             quote = char
         elif char in _CLOSING:
             stack.append(i)
