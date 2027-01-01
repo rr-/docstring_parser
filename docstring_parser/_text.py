@@ -306,33 +306,88 @@ def type_spec(type_name: T.Optional[str]) -> TypeSpec:
 # lowercase word is no value either if its sentence goes on in the next line,
 # which then starts in lowercase or with a backtick, as in "Defaults to
 # the\nlast axis".
-DEFAULT_IN_DESCRIPTION = re.compile(
+_DEFAULT_PREFIX = re.compile(
     r"(?<!\w)(?:defaults\s+to|default\s+(?:value\s+)?is|default:|default\s*=)"
     r"(?!(?<=is)\s+(?:used\b"
     r"|(?-i:(?:given|passed|provided|specified)\b(?!\(|\.[a-z_]))))\s*"
-    r"(?!(?-i:[a-z]+[ \t]*\n[ \t]*(?!(?:if|when|unless)\b)[a-z`]))"
-    r"(?P<value>"
+    r"(?!(?-i:[a-z]+[ \t]*\n[ \t]*(?!(?:if|when|unless)\b)[a-z`]))",
+    flags=re.I | re.M,
+)
+
+# A point or comma inside a number or a name does not end the value.
+_DEFAULT_SUFFIX = re.compile(
+    r"\s*(?:\.(?!(?-i:[a-z_\d]))|,(?!\d)|[;)]|$)"
+    r"|\s+(?:\(|(?:if|when|unless)\b)",
+    flags=re.I | re.M,
+)
+
+# Also exposed as PARAM_DEFAULT_REGEX_IN_DESC in numpydoc.
+DEFAULT_IN_DESCRIPTION = re.compile(
+    _DEFAULT_PREFIX.pattern + r"(?P<value>"
     r"``[^`\n]+``|`[^`\n]+`"
     r"|'(?:[^'\\\n]|\\.)*'|\"(?:[^\"\\\n]|\\.)*\""
     r"|\([^()\n]*\)|\[[^\[\]\n]*\]|\{[^{}\n]*\}"
     r"|[-+]?(?:\d+(?:\.\d*)?|\.\d+)e[-+]\d+"
     r"|[-+]?[\w.]*\w(?:\([^()\n]*\))?"
-    r")"
-    # A point or comma inside a number or a name does not end the value.
-    r"(?=\s*(?:\.(?!(?-i:[a-z_\d]))|,(?!\d)|[;)]|$)"
-    r"|\s+(?:\(|(?:if|when|unless)\b))",
+    r")(?=" + _DEFAULT_SUFFIX.pattern + r")",
     flags=re.I | re.M,
 )
+_DEFAULT_OPEN = re.compile(r"[-+]?[\w.]*\w\(|[({\[]")
+
+
+def _bracket_ends(
+    text: str, start: int, ends: T.Dict[int, T.Optional[int]]
+) -> None:
+    """Pair brackets in one expression. Remember even the unclosed ones
+    so repeated "Defaults to [" cannot make us scan the same tail again."""
+    stack: T.List[int] = []
+    quote = ""
+    escaped = False
+    for i in range(start, len(text)):
+        char = text[i]
+        if char == "\n":
+            return
+        elif quote:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == quote:
+                quote = ""
+        elif char in "'\"":
+            quote = char
+        elif char in _CLOSING:
+            stack.append(i)
+            ends[i] = None
+        elif char in ")]}":
+            opening = stack.pop()
+            if char != _CLOSING[text[opening]]:
+                return
+            ends[opening] = i + 1
+            if not stack:
+                return
 
 
 def default_in(description: T.Optional[str]) -> T.Optional[str]:
     """Find the default that a description states, if any."""
     if not description:
         return None
-    match = DEFAULT_IN_DESCRIPTION.search(description)
-    if match is None:
-        return None
-    return _strip_backticks(match.group("value"))
+    ends: T.Dict[int, T.Optional[int]] = {}
+    for prefix in _DEFAULT_PREFIX.finditer(description):
+        start = prefix.end()
+        opening = _DEFAULT_OPEN.match(description, start)
+        if opening:
+            pos = opening.end() - 1
+            if pos not in ends:
+                _bracket_ends(description, pos, ends)
+            end = ends[pos]
+            if end is not None and _DEFAULT_SUFFIX.match(description, end):
+                return description[start:end]
+        else:
+            match = DEFAULT_IN_DESCRIPTION.match(description, prefix.start())
+            if match:
+                return _strip_backticks(match.group("value"))
+    return None
 
 
 def param_spec(

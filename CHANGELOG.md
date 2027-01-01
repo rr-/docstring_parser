@@ -41,6 +41,7 @@
 - General: Read optional marks and defaults in types by one rule in every style
 - General: Keep escaped quotes in parameter types when splitting off optional marks and defaults (thanks to @anticipate218)
 - General: Take a default stated in a param's description, and make the param optional
+- General: Read nested defaults such as `np.zeros((3, 3))` in parameter descriptions
 - General: Keep a default with a signed exponent, such as `1e-5`, whole when read from a description (thanks to @lw-liuwang)
 - General: Stop reading a word of a sentence as a default, as in `Defaults to the` at the end of a line or `the default is used` (thanks to @noegng)
 - General: Stop reading part of a number or name as a default, as in `Defaults to 0.5 seconds` (thanks to @tm-droid)
