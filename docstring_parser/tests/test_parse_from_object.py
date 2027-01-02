@@ -243,3 +243,20 @@ SELECT 1
     docstring = parse_from_object(WithQuery)
     assert list(docstring.attrs_by_name) == ["query"]
     assert docstring.attrs[0].description == "The query to run."
+
+
+def test_from_class_preserves_multiline_default() -> None:
+    """Keep indentation inside a nested class's string literal."""
+
+    class Config:
+        template = """items:
+        - first"""
+        """The template to render."""
+
+    attr = parse_from_object(Config).attrs_by_name["template"]
+    expected = (
+        repr(Config.template)
+        if sys.version_info >= (3, 9)
+        else Config.template
+    )
+    assert attr.default == expected
