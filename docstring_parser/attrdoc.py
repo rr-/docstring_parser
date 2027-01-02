@@ -5,7 +5,6 @@
 
 import ast
 import inspect
-import textwrap
 import typing as T
 from types import ModuleType
 
@@ -86,14 +85,14 @@ class AttributeDocstrings(ast.NodeVisitor):
         self.attr_docs = {}
         self.prev_attr = None
         try:
-            source = textwrap.dedent(inspect.getsource(component))
+            source = inspect.getsource(component)
         except (OSError, TypeError):
             # Built-in classes and modules have no source.
             pass
         else:
-            if source.startswith((" ", "\t")):
-                # A string line less indented than the class keeps dedent
-                # from removing the indent: read the class in a block.
+            if inspect.isclass(component) and source.startswith((" ", "\t")):
+                # Dedenting a nested class would also change whitespace
+                # inside multiline string literals.
                 block = ast.parse("if True:\n" + source).body[0]
                 assert isinstance(block, ast.If)
                 tree = ast.Module(body=block.body, type_ignores=[])
